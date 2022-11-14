@@ -1,5 +1,5 @@
-# IndieSpainJam 2022
-Summary
+# Fortune Decker
+Fortune Decker is a 2D top-down shooter in the survivor genre. This game combines deckbuilding and shooting providing a challenge in which you will need to survive waves of enemies using the power of your magic cards
 ## QUICK REMINDERS
 - If two people are working in the same feature, and you want to avoid code conflicts, you  can add your name before the branch name (i.e. dani/feature/player_controller)
 - Please, use the sneaky_case convention (i.e. ~~feature/playerMovement~~ feature/player_movement)
