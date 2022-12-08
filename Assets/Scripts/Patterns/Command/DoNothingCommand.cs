@@ -1,0 +1,8 @@
+public class DoNothingCommand : Command
+{
+    public override void Execute() {}
+    
+    public override void ExecuteWithParameters(params object[] parameters) {}
+
+    public override void Undo() {}
+}

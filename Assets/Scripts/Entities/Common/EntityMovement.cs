@@ -1,0 +1,35 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class EntityMovement : MonoBehaviour
+{
+    [SerializeField] [Range(0, 100)]
+    protected int speed = 50;
+
+    [SerializeField] [Range(0f, 0.5f)]
+    protected float smoothingFactor = .3f;
+
+    protected Vector2 movementVelocity;
+
+    protected Vector2 velocity = Vector2.zero;
+
+    protected Rigidbody2D rigidBody;
+
+    private void Awake() 
+    {
+        this.rigidBody = this.GetComponent<Rigidbody2D>();
+    }
+
+    public virtual void Move(float x, float y) 
+    {
+        Vector2 smoothedVelocity = Vector2.SmoothDamp(
+            movementVelocity,
+            new Vector2(x, y),
+            ref velocity,
+            smoothingFactor
+        );
+
+        rigidBody.velocity = smoothedVelocity * speed;
+    }
+}
