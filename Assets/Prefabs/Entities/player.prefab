@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 2614277698109662599}
   - component: {fileID: 7293479520294818505}
   - component: {fileID: 2147197658}
+  - component: {fileID: 2147197664}
   m_Layer: 6
   m_Name: player
   m_TagString: Player
@@ -199,6 +200,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   speed: 65
   smoothingFactor: 0.3
-  dashPower: 100
-  dashDuration: 0.2
+  dashPower: 150
+  dashDuration: 0.5
   dashCooldown: 1
+--- !u!114 &2147197664
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6218861311271838887}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9473b56a95177aa47b492cb01c11cd8d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  projectilePrefab: {fileID: 77125345702700636, guid: f746c9ee4765e7d4a8b61e3f6890e9ed, type: 3}

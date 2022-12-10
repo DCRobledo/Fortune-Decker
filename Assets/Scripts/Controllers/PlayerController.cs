@@ -11,11 +11,13 @@ public class PlayerController : MonoBehaviour
 
     private GameObject player;
 
-    private EntityMovement playerMovement;
+    private PlayerMovement playerMovement;
+    private PlayerActions playerActions;
     private EntityGraphics playerGraphics;
 
     private Command moveButton;
     private Command dashButton;
+    private Command useCardButton;
 
     private Vector2 movingDirection;
 
@@ -34,27 +36,32 @@ public class PlayerController : MonoBehaviour
         // Get the player game object and its components
         player = GameObject.Find("player");
 
-        playerMovement = player.GetComponent<EntityMovement>();
+        playerMovement = player.GetComponent<PlayerMovement>();
+        playerActions = player.GetComponent<PlayerActions>();
         playerGraphics = player.GetComponent<EntityGraphics>();
 
         // Construct command objects
         moveButton = new MoveCommand(playerMovement);
         dashButton = new DashCommand(playerMovement);
+        useCardButton = new UseCardCommand(playerActions);
     }
 
     private void OnEnable() 
     {
         // Subscribe input actions to commands
         inputActions.Player.Dash.performed += context => dashButton.Execute();
+        inputActions.Player.UseCard.performed += context => useCardButton.Execute();
 
         inputActions.Player.Movement.Enable();
         inputActions.Player.Dash.Enable();
+        inputActions.Player.UseCard.Enable();
     }
 
     private void OnDisable() 
     {
         inputActions.Player.Movement.Disable();
         inputActions.Player.Dash.Disable();
+        inputActions.Player.UseCard.Disable();
     }
 
     private void FixedUpdate() 
