@@ -669,7 +669,7 @@ PrefabInstance:
       objectReference: {fileID: 2147197657}
     - target: {fileID: 2417502786408787751, guid: 71397d4d1e0f9e94f98af5ac59566665, type: 3}
       propertyPath: m_Lens.OrthographicSize
-      value: 10
+      value: 6
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 71397d4d1e0f9e94f98af5ac59566665, type: 3}
@@ -787,7 +787,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8148989504504007035, guid: f1977586af092ca4d8e67f1b4234c058, type: 3}
       propertyPath: orthographic size
-      value: 10
+      value: 6
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f1977586af092ca4d8e67f1b4234c058, type: 3}
