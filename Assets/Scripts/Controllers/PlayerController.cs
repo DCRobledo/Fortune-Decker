@@ -11,6 +11,8 @@ public class PlayerController : MonoBehaviour
 
     private GameObject player;
 
+    private Transform aimRotator;
+
     private PlayerMovement playerMovement;
     private PlayerActions playerActions;
     private EntityGraphics playerGraphics;
@@ -20,6 +22,8 @@ public class PlayerController : MonoBehaviour
     private Command useCardButton;
 
     private Vector2 movingDirection;
+
+    public bool isGamepad;
 
 
     private void Awake() 
@@ -35,6 +39,7 @@ public class PlayerController : MonoBehaviour
     {
         // Get the player game object and its components
         player = GameObject.Find("player");
+        aimRotator = player.transform.GetChild(0);
 
         playerMovement = player.GetComponent<PlayerMovement>();
         playerActions = player.GetComponent<PlayerActions>();
@@ -53,6 +58,7 @@ public class PlayerController : MonoBehaviour
         inputActions.Player.UseCard.performed += context => useCardButton.Execute();
 
         inputActions.Player.Movement.Enable();
+        inputActions.Player.Aim.Enable();
         inputActions.Player.Dash.Enable();
         inputActions.Player.UseCard.Enable();
     }
@@ -60,8 +66,23 @@ public class PlayerController : MonoBehaviour
     private void OnDisable() 
     {
         inputActions.Player.Movement.Disable();
+        inputActions.Player.Aim.Disable();
         inputActions.Player.Dash.Disable();
         inputActions.Player.UseCard.Disable();
+    }
+
+    private void Update() 
+    {
+        // Rotate aim point
+        if(!isGamepad || !IsGamepadOnDeadZone())
+        {
+            Vector2 aimDirection = GetAimDirection();
+
+            if(aimDirection.x > 0)
+                aimRotator.transform.localRotation = Quaternion.Euler(0, 0, Mathf.Atan(aimDirection.y / aimDirection.x) * Mathf.Rad2Deg);
+            else 
+                aimRotator.transform.localRotation = Quaternion.Euler(0, 0, 180 + Mathf.Atan(aimDirection.y / aimDirection.x) * Mathf.Rad2Deg);
+        }
     }
 
     private void FixedUpdate() 
@@ -72,5 +93,33 @@ public class PlayerController : MonoBehaviour
 
         // Update animator
         playerGraphics.SetAnimatorBool("isMoving", movingDirection != Vector2.zero);
+    }
+
+    public void OnDeviceChange(PlayerInput playerInput)
+    {
+        isGamepad = playerInput.currentControlScheme == "Gamepad";
+
+        Cursor.visible = !isGamepad;
+    }
+
+    public Vector2 GetAimDirection()
+    {
+        Vector2 aimDirection = inputActions.Player.Aim.ReadValue<Vector2>();
+
+        if(!isGamepad)
+        {
+            Camera mainCamera = GameObject.FindGameObjectWithTag("MainCamera").GetComponent<Camera>();
+            Vector3 targetPosition = mainCamera.ScreenToWorldPoint(aimDirection);
+
+            aimDirection = targetPosition -  this.transform.position;
+        }
+
+        return aimDirection;
+    }
+
+    public bool IsGamepadOnDeadZone()
+    {
+        Vector2 aimDirection = inputActions.Player.Aim.ReadValue<Vector2>();
+        return !(Mathf.Abs(aimDirection.x) > .1f || Mathf.Abs(aimDirection.y) > .1f);
     }
 }

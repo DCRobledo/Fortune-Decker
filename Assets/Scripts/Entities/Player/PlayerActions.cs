@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class PlayerActions : EntityActions
 {
@@ -13,14 +14,6 @@ public class PlayerActions : EntityActions
     {
         // PLACEHOLDER
         GameObject projectile = Instantiate(projectilePrefab, this.transform.position, Quaternion.identity);
-        projectile.GetComponent<ProjectileMovement>().SetTargetDirection(GetAimDirection());
-    }
-
-    private Vector2 GetAimDirection()
-    {
-        Camera mainCamera = GameObject.FindGameObjectWithTag("MainCamera").GetComponent<Camera>();
-        Vector3 mousePosition = mainCamera.ScreenToWorldPoint(Input.mousePosition);
-
-        return mousePosition - this.transform.position;
+        projectile.GetComponent<ProjectileMovement>().SetTargetDirection(PlayerController.instance.GetAimDirection());
     }
 }
