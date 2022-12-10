@@ -13,8 +13,8 @@ GameObject:
   - component: {fileID: 2614277698109662595}
   - component: {fileID: 2614277698109662596}
   - component: {fileID: 2614277698109662599}
-  - component: {fileID: 2614277698109662598}
   - component: {fileID: 7293479520294818505}
+  - component: {fileID: 2147197658}
   m_Layer: 6
   m_Name: player
   m_TagString: Player
@@ -173,20 +173,6 @@ Animator:
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorControllerStateOnDisable: 0
---- !u!114 &2614277698109662598
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6218861311271838887}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9f3cfa2bc285cdc4489a4cba1be2b7be, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  speed: 65
-  smoothingFactor: 0.3
 --- !u!114 &7293479520294818505
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -199,3 +185,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 84e4e0cffb5a2664ebe2d029e8cee201, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &2147197658
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6218861311271838887}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b341c2f997d89b429578c76f5337610, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  speed: 65
+  smoothingFactor: 0.3
+  dashPower: 100
+  dashDuration: 0.2
+  dashCooldown: 1

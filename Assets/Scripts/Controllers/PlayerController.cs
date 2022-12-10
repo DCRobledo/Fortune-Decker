@@ -8,7 +8,6 @@ public class PlayerController : MonoBehaviour
     public static PlayerController instance;
 
     private InputActions inputActions;
-    private InputAction movement;
 
     private GameObject player;
 
@@ -16,6 +15,7 @@ public class PlayerController : MonoBehaviour
     private EntityGraphics playerGraphics;
 
     private Command moveButton;
+    private Command dashButton;
 
     private Vector2 movingDirection;
 
@@ -39,25 +39,28 @@ public class PlayerController : MonoBehaviour
 
         // Construct command objects
         moveButton = new MoveCommand(playerMovement);
+        dashButton = new DashCommand(playerMovement);
     }
 
     private void OnEnable() 
     {
-        // Subscribe actions and movement to input
-        movement = inputActions.Player.Movement;
+        // Subscribe input actions to commands
+        inputActions.Player.Dash.performed += context => dashButton.Execute();
 
-        movement.Enable();
+        inputActions.Player.Movement.Enable();
+        inputActions.Player.Dash.Enable();
     }
 
     private void OnDisable() 
     {
-        movement.Disable();
+        inputActions.Player.Movement.Disable();
+        inputActions.Player.Dash.Disable();
     }
 
     private void FixedUpdate() 
     {
         // Move player based on input direction
-        movingDirection = movement.ReadValue<Vector2>();
+        movingDirection = inputActions.Player.Movement.ReadValue<Vector2>();
         moveButton.ExecuteWithParameters(new object[] {movingDirection.x, movingDirection.y});
 
         // Update animator

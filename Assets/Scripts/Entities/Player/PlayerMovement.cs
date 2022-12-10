@@ -1,0 +1,57 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class PlayerMovement : EntityMovement
+{
+    [Header("Dash")]
+
+    [SerializeField] [Range(0, 500)]
+    private int dashPower = 100;
+
+    [SerializeField] [Range(0.1f, 5f)]
+    private float dashDuration = 0.2f;
+    
+    [SerializeField] [Range(0.1f, 5f)]
+    private float dashCooldown = 1f;
+
+    private bool canDash = true;
+    private bool isDashing = false;
+
+
+    public override void Move(float x, float y)
+    {
+        if(!isDashing)
+        {
+            base.Move(x, y);
+        }
+        
+    }
+
+    public override void Dash()
+    {
+        if(canDash)
+        {
+            StartCoroutine(DashCoroutine());
+        }
+    }
+
+    private IEnumerator DashCoroutine()
+    {
+        canDash = false;
+        isDashing = true;
+
+        rigidBody.velocity += rigidBody.velocity * (dashPower / 100);
+
+        Physics2D.IgnoreLayerCollision(LayerMask.NameToLayer("Player"), LayerMask.NameToLayer("Enemy"), true);
+
+        yield return new WaitForSeconds(dashDuration);
+        isDashing = false;
+
+        Physics2D.IgnoreLayerCollision(LayerMask.NameToLayer("Player"), LayerMask.NameToLayer("Enemy"), false);
+
+        yield return new WaitForSeconds(dashCooldown);
+
+        canDash = true;
+    }
+}

@@ -4,6 +4,8 @@ using UnityEngine;
 
 public class EntityMovement : MonoBehaviour
 {
+    [Header("Movement")]
+
     [SerializeField] [Range(0, 100)]
     protected int speed = 50;
 
@@ -16,10 +18,12 @@ public class EntityMovement : MonoBehaviour
 
     protected Rigidbody2D rigidBody;
 
+
     private void Awake() 
     {
         this.rigidBody = this.GetComponent<Rigidbody2D>();
     }
+    
 
     public virtual void Move(float x, float y) 
     {
@@ -32,4 +36,6 @@ public class EntityMovement : MonoBehaviour
 
         rigidBody.velocity = smoothedVelocity * speed;
     }
+
+    public virtual void Dash() {}
 }
