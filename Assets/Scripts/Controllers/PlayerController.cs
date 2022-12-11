@@ -61,6 +61,9 @@ public class PlayerController : MonoBehaviour
         inputActions.Player.Aim.Enable();
         inputActions.Player.Dash.Enable();
         inputActions.Player.UseCard.Enable();
+
+        // Subscribe graphics to movement events
+        PlayerMovement.dashEvent += delegate {playerGraphics.SetAnimatorTrigger("dash");};
     }
 
     private void OnDisable() 
@@ -69,6 +72,8 @@ public class PlayerController : MonoBehaviour
         inputActions.Player.Aim.Disable();
         inputActions.Player.Dash.Disable();
         inputActions.Player.UseCard.Disable();
+
+        PlayerMovement.dashEvent -= delegate {playerGraphics.SetAnimatorTrigger("dash");};
     }
 
     private void Update() 

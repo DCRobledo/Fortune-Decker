@@ -16,6 +16,11 @@ public class EntityGraphics : MonoBehaviour
         animator.SetBool(name, value);
     }
 
+    public void SetAnimatorTrigger(string name)
+    {
+        animator.SetTrigger(name);
+    }
+
     public void SetAnimatorFloat(string name, float value)
     {
         if(value != 0.0f)

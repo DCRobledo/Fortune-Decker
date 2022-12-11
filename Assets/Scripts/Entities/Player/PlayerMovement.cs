@@ -1,5 +1,5 @@
+using System;
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class PlayerMovement : EntityMovement
@@ -18,6 +18,8 @@ public class PlayerMovement : EntityMovement
     private bool canDash = true;
     private bool isDashing = false;
 
+    public static Action dashEvent;
+
 
     public override void Move(float x, float y)
     {
@@ -33,6 +35,8 @@ public class PlayerMovement : EntityMovement
         if(canDash)
         {
             StartCoroutine(DashCoroutine());
+
+            dashEvent?.Invoke();
         }
     }
 
