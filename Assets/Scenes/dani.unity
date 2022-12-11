@@ -637,7 +637,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2417502786408787748, guid: 71397d4d1e0f9e94f98af5ac59566665, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0
+      value: 0.000000016105757
       objectReference: {fileID: 0}
     - target: {fileID: 2417502786408787748, guid: 71397d4d1e0f9e94f98af5ac59566665, type: 3}
       propertyPath: m_LocalRotation.y
@@ -665,6 +665,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2417502786408787751, guid: 71397d4d1e0f9e94f98af5ac59566665, type: 3}
       propertyPath: m_Follow
+      value: 
+      objectReference: {fileID: 2147197657}
+    - target: {fileID: 2417502786408787751, guid: 71397d4d1e0f9e94f98af5ac59566665, type: 3}
+      propertyPath: m_LookAt
       value: 
       objectReference: {fileID: 2147197657}
     - target: {fileID: 2417502786408787751, guid: 71397d4d1e0f9e94f98af5ac59566665, type: 3}
@@ -763,7 +767,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8148989504504007034, guid: f1977586af092ca4d8e67f1b4234c058, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0
+      value: 0.000000016105757
       objectReference: {fileID: 0}
     - target: {fileID: 8148989504504007034, guid: f1977586af092ca4d8e67f1b4234c058, type: 3}
       propertyPath: m_LocalRotation.y

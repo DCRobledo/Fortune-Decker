@@ -76,7 +76,7 @@ public class PlayerController : MonoBehaviour
         // Rotate aim point
         if(!isGamepad || !IsGamepadOnDeadZone())
         {
-            Vector2 aimDirection = GetAimDirection();
+            Vector2 aimDirection = GetAimDirection(true);
 
             if(aimDirection.x > 0)
                 aimRotator.transform.localRotation = Quaternion.Euler(0, 0, Mathf.Atan(aimDirection.y / aimDirection.x) * Mathf.Rad2Deg);
@@ -104,7 +104,7 @@ public class PlayerController : MonoBehaviour
         Cursor.visible = !isGamepad;
     }
 
-    public Vector2 GetAimDirection()
+    public Vector2 GetAimDirection(bool normalize = false)
     {
         Vector2 aimDirection = inputActions.Player.Aim.ReadValue<Vector2>();
 
@@ -113,7 +113,12 @@ public class PlayerController : MonoBehaviour
             Camera mainCamera = GameObject.FindGameObjectWithTag("MainCamera").GetComponent<Camera>();
             Vector3 targetPosition = mainCamera.ScreenToWorldPoint(aimDirection);
 
-            aimDirection = targetPosition -  this.transform.position;
+            aimDirection = targetPosition -  player.transform.position;
+        }
+
+        if(normalize)
+        {
+            aimDirection.Normalize();
         }
 
         return aimDirection;
