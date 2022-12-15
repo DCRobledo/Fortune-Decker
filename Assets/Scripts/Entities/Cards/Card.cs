@@ -1,6 +1,8 @@
 using System;
 using UnityEngine;
 
+
+// Card enums
 public enum CardType
 {
     SHOOT,
@@ -10,21 +12,46 @@ public enum CardType
     FINAL
 }
 
+public enum CardRarity 
+{
+    COMMON,
+    INFREQUENT,
+    RARE,
+    SPECIAL,
+    WIN
+}
+
+
 [System.Serializable]
 public class Card
 {
-    [SerializeField]
-    private String name;
+    [Header("Card")]
 
-    [SerializeField]
-    private String description;
+    public String name;
 
-    [SerializeField]
-    private CardType cardType;
+    public String description;
 
+    public CardType cardType;
 
-    public CardType GetCardType()
-    {
-        return this.cardType;
-    }
+    public CardRarity rarity;
+
+    [Range(1, 4)]
+    public int level = 1;
+
+    [Range(0, 100)]
+    public int damage = 10;
+
+    [Range(1, 10)]
+    public int maxUsages = 1;
+
+    protected int usages;
+
+    [Range(0.1f, 1f)]
+    public float cooldown = 0.5f;
+
+    public Color color;
+
+    public Sprite cardSprite;
+
+    public Action cardDiscartedEvent;
 }

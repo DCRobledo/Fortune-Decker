@@ -44,13 +44,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 53795cf1b560b164fb25a33dd389e5d7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  availableCards:
-  - name: 
-    description: 
-    cardType: 0
-  - name: 
-    description: 
-    cardType: 1
-  - name: 
-    description: 
-    cardType: 2
+  shootCards: []
+  AOECards: []
+  effectCards: []
+  specialCards: []
+  finalCards: []
