@@ -1,41 +1,49 @@
 using System;
 using UnityEngine;
 
-// Shoot Card enums
-public enum ProjectileSpeed 
-{
-    SLOW,
-    MEDIUM,
-    FAST
-}
-
-public enum ProjectileRange 
-{
-    MEELE,
-    SHORT,
-    MEDIUM,
-    LONG,
-    INFINITE
-}
 
 [System.Serializable]
 public class ShootCard : Card
 {
-    [Header("Shoot Card")]
+    [SerializeField]
+    private ShootCardParameters shootCardParameters;
 
-    [Range(1, 8)]
-    public int projectiles = 1;
 
-    [Range(0f, 360f)]
-    public float angle = 0f;
+    public ShootCard(CardParameters cardParameters, ShootCardParameters shootCardParameters) : base (cardParameters)
+    {
+        this.cardType = CardType.SHOOT;
 
-    public ProjectileSpeed speed;
-    
-    public ProjectileRange range;
+        this.shootCardParameters = shootCardParameters;
+    }
 
-    public bool isPiercing;
 
-    public Sprite projectileSprite;
+    public int GetProjectiles()
+    {
+        return this.shootCardParameters.projectiles;
+    }
 
-    public GameObject projectile;
+    public float GetAngle()
+    {
+        return this.shootCardParameters.angle;
+    }
+
+    public ProjectileSpeed GetSpeed()
+    {
+        return this.shootCardParameters.speed;
+    }
+
+    public ProjectileRange GetRange()
+    {
+        return this.shootCardParameters.range;
+    }
+
+    public Sprite GetProjectileSprite()
+    {
+        return this.shootCardParameters.projectileSprite;
+    }
+
+    public GameObject GetProjectilePrefab()
+    {
+        return this.shootCardParameters.projectilePrefab;
+    }
 }

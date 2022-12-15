@@ -2,56 +2,77 @@ using System;
 using UnityEngine;
 
 
-// Card enums
-public enum CardType
-{
-    SHOOT,
-    AOE,
-    EFFECT,
-    SPECIAL,
-    FINAL
-}
-
-public enum CardRarity 
-{
-    COMMON,
-    INFREQUENT,
-    RARE,
-    SPECIAL,
-    WIN
-}
-
-
 [System.Serializable]
 public class Card
 {
-    [Header("Card")]
+    [SerializeField]
+    protected String name;
 
-    public String name;
+    protected CardType cardType;
 
-    public String description;
+    protected int usagesCount;
 
-    public CardType cardType;
-
-    public CardRarity rarity;
-
-    [Range(1, 4)]
-    public int level = 1;
-
-    [Range(0, 100)]
-    public int damage = 10;
-
-    [Range(1, 10)]
-    public int maxUsages = 1;
-
-    protected int usages;
-
-    [Range(0.1f, 1f)]
-    public float cooldown = 0.5f;
-
-    public Color color;
-
-    public Sprite cardSprite;
+    [SerializeField]
+    protected CardParameters cardParameters;
 
     public Action cardDiscartedEvent;
+
+
+    public Card() {}
+
+    public Card(CardParameters cardParameters)
+    {
+        this.cardParameters = cardParameters;
+    }
+
+
+    public String GetName()
+    {
+        return this.name;
+    }
+
+    public CardType GetCardType()
+    {
+        return this.cardType;
+    }
+
+    public int GetUsagesCount()
+    {
+        return this.usagesCount;
+    }
+
+    public String GetDescription()
+    {
+        return this.cardParameters.description;
+    }
+
+    public CardRarity GetRarity()
+    {
+        return this.cardParameters.rarity;
+    }
+
+    public int GetLevel()
+    {
+        return this.cardParameters.level;
+    }
+
+    public int GetDamage()
+    {
+        return this.cardParameters.damage;
+    }
+
+    public int GetMaxUsages()
+    {
+        return this.cardParameters.maxUsages;
+    }
+
+    public float GetCooldown()
+    {
+        return this.cardParameters.cooldown;
+    }
+
+    public Sprite GetSprite()
+    {
+        return this.cardParameters.cardSprite;
+    }
 }

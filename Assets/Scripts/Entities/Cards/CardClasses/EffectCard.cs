@@ -2,28 +2,38 @@ using System;
 using UnityEngine;
 
 
-// Effect Card enums
-public enum TargetStat 
-{
-    SPEED,
-    DAMAGE,
-    HEALTH,
-    COOLDOWN
-}
-
-
 [System.Serializable]
 public class EffectCard : Card
 {
-    [Header("Effect Card")]
+    [SerializeField]
+    private EffectCardParameters effectCardParameters;
 
-    [Range(1, 8)]
-    public int duration = 4;
 
-    [Range(0.1f, 4f)]
-    public float statModifier = 1.5f;
+    public EffectCard(CardParameters cardParameters, EffectCardParameters effectCardParameters) : base (cardParameters)
+    {
+        this.cardType = CardType.EFFECT;
 
-    public bool targetPlayer;
+        this.effectCardParameters = effectCardParameters;
+    }
 
-    public TargetStat targetStat;
+
+    public int GetDuration()
+    {
+        return this.effectCardParameters.duration;
+    }
+
+    public float GetStatModifier()
+    {
+        return this.effectCardParameters.statModifier;
+    }
+
+    public bool GetTargetPlayer()
+    {
+        return this.effectCardParameters.targetPlayer;
+    }
+
+    public TargetStat GetTargetStat()
+    {
+        return this.effectCardParameters.targetStat;
+    }
 }

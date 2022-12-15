@@ -27,6 +27,6 @@ public class CardRepositoryEditor : Editor
     private void DrawCard(Card card)
     {
         // PLACEHOLDER
-        Debug.Log(card.cardType);
+        // Debug.Log(card.cardType);
     }
 }
