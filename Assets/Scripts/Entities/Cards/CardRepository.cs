@@ -5,8 +5,7 @@ using UnityEngine;
 [System.Serializable]
 public class CardRepository : MonoBehaviour
 {
-    private static CardRepository Instance = null;
-    public static CardRepository instance { get { return (CardRepository) Instance; }}
+    public static CardRepository instance;
 
     private List<Card> availableCards;
 
@@ -24,4 +23,10 @@ public class CardRepository : MonoBehaviour
 
     [SerializeField]
     private List<FinalCard> finalCards;
+
+
+    private void Awake()
+    {
+        instance = this;
+    }
 }

@@ -317,7 +317,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   speed: 65
   smoothingFactor: 0.3
-  dashPower: 150
+  dashPower: 250
   dashDuration: 0.5
   dashCooldown: 1
 --- !u!114 &2147197664
