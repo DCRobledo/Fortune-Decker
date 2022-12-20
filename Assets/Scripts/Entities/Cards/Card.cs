@@ -3,14 +3,14 @@ using UnityEngine;
 
 
 [System.Serializable]
-public class Card
+public class Card : ICard
 {
     [SerializeField]
     protected String name;
 
     protected CardType cardType;
 
-    protected int usagesCount;
+    public int usagesCount;
 
     [SerializeField]
     protected CardParameters cardParameters;
@@ -23,6 +23,33 @@ public class Card
     public Card(CardParameters cardParameters)
     {
         this.cardParameters = cardParameters;
+
+        Init();
+    }
+
+
+    public void Execute()
+    {
+        Debug.Log("PIUM PIUM!");
+
+        this.usagesCount--;
+    }
+
+    public void Init()
+    {
+        cardDiscartedEvent += CardController.instance.DiscardActiveCard;
+
+        this.usagesCount = this.GetMaxUsages();
+    }
+
+    public bool IsExhausted()
+    {
+        return this.usagesCount <= 0;
+    }
+
+    public void Discard()
+    {
+        cardDiscartedEvent?.Invoke();
     }
 
 

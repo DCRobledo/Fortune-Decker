@@ -972,6 +972,22 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 992211344273362699, guid: dcaeff6ff3a228348bd88371efa47d02, type: 3}
+      propertyPath: deck.Array.data[0].cardParameters.maxUsages
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 992211344273362699, guid: dcaeff6ff3a228348bd88371efa47d02, type: 3}
+      propertyPath: deck.Array.data[1].cardParameters.maxUsages
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 992211344273362699, guid: dcaeff6ff3a228348bd88371efa47d02, type: 3}
+      propertyPath: deck.Array.data[2].cardParameters.maxUsages
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 992211344273362699, guid: dcaeff6ff3a228348bd88371efa47d02, type: 3}
+      propertyPath: deck.Array.data[3].cardParameters.maxUsages
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6054102116700422065, guid: dcaeff6ff3a228348bd88371efa47d02, type: 3}
       propertyPath: m_Name
       value: cardController

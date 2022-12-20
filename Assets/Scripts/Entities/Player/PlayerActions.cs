@@ -5,15 +5,35 @@ using UnityEngine.InputSystem;
 
 public class PlayerActions : EntityActions
 {
-    [Header("PLACEHOLDER")]
+    private bool isOnCoolDown;
 
-    [SerializeField]
-    private GameObject projectilePrefab;
 
     public void UseCard()
     {
-        // PLACEHOLDER
-        GameObject projectile = Instantiate(projectilePrefab, this.transform.position, Quaternion.identity);
-        projectile.GetComponent<ProjectileMovement>().SetTargetDirection(PlayerController.instance.GetAimDirection());
+        if(!isOnCoolDown)
+        {
+            Card card = CardController.instance.GetActiveCard();
+
+            if(card != null)
+            {
+                card.Execute();
+
+                if(card.IsExhausted())
+                {
+                    card.Discard();
+                }
+
+                StartCoroutine(CoolDown(card.GetCooldown()));
+            }
+        }
+    }
+
+    private IEnumerator CoolDown(float duration) 
+    {
+        isOnCoolDown = true;
+
+        yield return new WaitForSeconds(duration);
+
+        isOnCoolDown = false;
     }
 }

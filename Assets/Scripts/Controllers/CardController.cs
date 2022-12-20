@@ -27,7 +27,17 @@ public class CardController : MonoBehaviour
     {
         this.hand = GameObject.Find("hand");
 
+        InitializeDeck();
+
         ShuffleDeck();
+    }
+
+    private void InitializeDeck()
+    {
+        foreach(Card card in deck)
+        {
+            card.Init();
+        }
     }
 
     private void ShuffleDeck()
@@ -70,6 +80,8 @@ public class CardController : MonoBehaviour
 
     private void ReFillHand()
     {
+        ClearHand();
+
         for (int i = 0; i < deck.Count && i < 3; i++) 
         {
             // Instantiate CardGO
@@ -85,8 +97,37 @@ public class CardController : MonoBehaviour
         }
     }
 
+    public void DiscardActiveCard() 
+    {   
+        // Add card to discards
+        discards.Add(deck[0]);
+
+        // Remove card from deck
+        deck.RemoveAt(0);
+
+        // Remove card from hand
+        Destroy(hand.transform.GetChild(0).gameObject);
+
+        // Refill hand
+        ReFillHand();
+
+        // Shuffle deck if needed
+        if(IsDeckEmpty())
+            ShuffleDeck();
+    }
+
+    public Card GetActiveCard()
+    {
+        return deck[0];
+    }
+
     public int GetNumOfCards() 
     {
         return deck.Count + discards.Count;
+    }
+
+    private bool IsDeckEmpty()
+    {
+        return deck.Count <= 0;
     }
 }
