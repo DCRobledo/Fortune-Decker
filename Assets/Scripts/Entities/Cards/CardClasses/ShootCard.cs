@@ -11,9 +11,24 @@ public class ShootCard : Card
 
     public ShootCard(CardParameters cardParameters, ShootCardParameters shootCardParameters) : base (cardParameters)
     {
+        this.shootCardParameters = shootCardParameters;
+
+        Init();
+    }
+
+
+    public override void Execute()
+    {
+        Debug.Log("ShootCard");
+
+        base.Execute();
+    }
+
+    public override void Init()
+    {
         this.cardType = CardType.SHOOT;
 
-        this.shootCardParameters = shootCardParameters;
+        base.Init();
     }
 
 

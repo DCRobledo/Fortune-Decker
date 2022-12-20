@@ -11,10 +11,26 @@ public class AOECard : Card
 
     public AOECard(CardParameters cardParameters, AOECardParameters AOECardParameters) : base (cardParameters)
     {
-        this.cardType = CardType.AOE;
+        Init();
 
         this.AOECardParameters = AOECardParameters;
     }
+
+
+    public override void Execute()
+    {
+        Debug.Log("AOECard");
+
+        base.Execute();
+    }
+
+    public override void Init()
+    {
+        this.cardType = CardType.AOE;
+
+        base.Init();
+    }
+
 
 
     public bool GetExpand()

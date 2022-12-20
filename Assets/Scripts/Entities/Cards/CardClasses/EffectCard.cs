@@ -11,10 +11,26 @@ public class EffectCard : Card
 
     public EffectCard(CardParameters cardParameters, EffectCardParameters effectCardParameters) : base (cardParameters)
     {
-        this.cardType = CardType.EFFECT;
+        Init();
 
         this.effectCardParameters = effectCardParameters;
     }
+
+
+    public override void Execute()
+    {
+        Debug.Log("EffectCard");
+
+        base.Execute();
+    }
+
+    public override void Init()
+    {
+        this.cardType = CardType.EFFECT;
+
+        base.Init();
+    }
+
 
 
     public int GetDuration()

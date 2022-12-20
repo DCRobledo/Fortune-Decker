@@ -28,19 +28,18 @@ public class Card : ICard
     }
 
 
-    public void Execute()
+    public virtual void Execute()
     {
-        Debug.Log("PIUM PIUM!");
-
         this.usagesCount--;
     }
 
-    public void Init()
+    public virtual void Init()
     {
         cardDiscartedEvent += CardController.instance.DiscardActiveCard;
 
         this.usagesCount = this.GetMaxUsages();
     }
+
 
     public bool IsExhausted()
     {
