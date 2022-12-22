@@ -12,10 +12,17 @@ public class EffectCard : Card
         base.Init();
     }
 
+
     public override void Execute()
     {
         Debug.Log("EffectCard");
 
         base.Execute();
+    }
+
+
+    public new EffectCardSO GetData()
+    {
+        return this.dataSO as EffectCardSO;
     }
 }

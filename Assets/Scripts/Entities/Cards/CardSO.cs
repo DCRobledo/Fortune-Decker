@@ -1,9 +1,10 @@
 using System;
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "New Card", menuName = "ScritableObjects/Create New Card", order = 1)]
-public class CardSO : ScriptableObject
+public abstract class CardSO : ScriptableObject
 {
+    [Header("General Data")]
+
     public String description;
 
     public CardType cardType;

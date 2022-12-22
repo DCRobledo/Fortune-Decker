@@ -12,10 +12,17 @@ public class SpecialCard : Card
         base.Init();
     }
 
+
     public override void Execute()
     {
         Debug.Log("SpecialCard");
 
         base.Execute();
+    }
+
+
+    public new SpecialCardSO GetData()
+    {
+        return this.dataSO as SpecialCardSO;
     }
 }

@@ -21,7 +21,7 @@ public abstract class Card : ICard
     {
         cardDiscartedEvent += CardController.instance.DiscardActiveCard;
 
-        this.usagesCount = dataSO.maxUsages;
+        this.usagesCount = GetData().maxUsages;
     }
     
 
@@ -32,7 +32,7 @@ public abstract class Card : ICard
 
     public void Reset() 
     {
-        this.usagesCount = dataSO.maxUsages;
+        this.usagesCount = GetData().maxUsages;
     }
 
 

@@ -12,10 +12,17 @@ public class FinalCard : Card
         base.Init();
     }
 
+
     public override void Execute()
     {
         Debug.Log("FinalCard");
 
         base.Execute();
+    }
+
+
+    public new FinalCardSO GetData()
+    {
+        return this.dataSO as FinalCardSO;
     }
 }

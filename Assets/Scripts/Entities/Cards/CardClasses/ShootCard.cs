@@ -12,10 +12,17 @@ public class ShootCard : Card
         base.Init();
     }
 
+
     public override void Execute()
     {
         Debug.Log("ShootCard");
 
         base.Execute();
+    }
+
+
+    public new ShootCardSO GetData()
+    {
+        return this.dataSO as ShootCardSO;
     }
 }

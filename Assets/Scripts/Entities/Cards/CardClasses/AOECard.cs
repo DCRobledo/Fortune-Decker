@@ -12,10 +12,17 @@ public class AOECard : Card
         base.Init();
     }
 
+
     public override void Execute()
     {
         Debug.Log("AOECard");
 
         base.Execute();
+    }
+
+
+    public new AOECardSO GetData()
+    {
+        return this.dataSO as AOECardSO;
     }
 }
