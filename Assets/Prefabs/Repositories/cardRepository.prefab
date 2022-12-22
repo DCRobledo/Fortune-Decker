@@ -44,68 +44,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 53795cf1b560b164fb25a33dd389e5d7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  shootCards:
-  - name: regular_shot_01
-    cardParameters:
-      description: 
-      rarity: 0
-      level: 0
-      damage: 0
-      maxUsages: 0
-      cooldown: 0
-      cardSprite: {fileID: 21300000, guid: 3a3d9695349b0704fbae0a2de94ec30e, type: 3}
-    shootCardParameters:
-      projectiles: 5
-      angle: 0
-      speed: 0
-      range: 0
-      isPiercing: 0
-      projectileSprite: {fileID: 0}
-      projectilePrefab: {fileID: 0}
-  - name: piercing_shot_01
-    cardParameters:
-      description: 
-      rarity: 0
-      level: 0
-      damage: 0
-      maxUsages: 0
-      cooldown: 0
-      cardSprite: {fileID: 21300000, guid: ada44ee98468d144896319d940840b1e, type: 3}
-    shootCardParameters:
-      projectiles: 0
-      angle: 0
-      speed: 0
-      range: 0
-      isPiercing: 0
-      projectileSprite: {fileID: 0}
-      projectilePrefab: {fileID: 0}
-  AOECards:
-  - name: push_01
-    cardParameters:
-      description: 
-      rarity: 0
-      level: 0
-      damage: 0
-      maxUsages: 0
-      cooldown: 0
-      cardSprite: {fileID: 21300000, guid: 790022eb361787947a82f70f5229f47d, type: 3}
-    AOECardParameters:
-      expand: 0
-      AOESprite: {fileID: 0}
-  effectCards:
-  - name: heal_01
-    cardParameters:
-      description: 
-      rarity: 0
-      level: 0
-      damage: 0
-      maxUsages: 0
-      cooldown: 0
-      cardSprite: {fileID: 21300000, guid: 48c9f31e09427ff4d8606d22d94127c0, type: 3}
-    effectCardParameters:
-      duration: 0
-      statModifier: 0
-      targetPlayer: 0
-      targetStat: 0
-  specialCards: []
-  finalCards: []
+  availableCards:
+  - {fileID: 11400000, guid: 9092355d57563774c827a11bde092697, type: 2}
+  - {fileID: 11400000, guid: 8f2bd75e2a0b15b4d9bc5381d49b2e8a, type: 2}
+  - {fileID: 11400000, guid: 0c772d84fd29d6040982ea6b4b727161, type: 2}
