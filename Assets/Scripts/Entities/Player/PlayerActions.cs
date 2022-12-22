@@ -23,7 +23,7 @@ public class PlayerActions : EntityActions
                     card.Discard();
                 }
 
-                // StartCoroutine(CoolDown(card.GetCooldown()));
+                StartCoroutine(CoolDown(card.GetData().cooldown));
             }
         }
     }

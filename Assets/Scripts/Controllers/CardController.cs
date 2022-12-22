@@ -8,10 +8,8 @@ public class CardController : MonoBehaviour
 
     private GameObject hand;
 
-    [SerializeField]
     private List<ICard> deck = new List<ICard>();
 
-    [SerializeField]
     private List<ICard> discards = new List<ICard>();
 
     [SerializeField]
@@ -36,6 +34,7 @@ public class CardController : MonoBehaviour
 
         ShuffleDeck();
     }
+
 
     private void InitializeDeck()
     {
@@ -147,6 +146,7 @@ public class CardController : MonoBehaviour
         if(IsDeckEmpty())
             ShuffleDeck();
     }
+
 
     public ICard GetActiveCard()
     {
