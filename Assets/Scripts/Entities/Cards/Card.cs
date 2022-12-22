@@ -3,29 +3,14 @@ using UnityEngine;
 
 
 [System.Serializable]
-public class Card : ICard
+public abstract class Card : ICard
 {
-    [SerializeField]
-    protected String name;
+    protected CardSO dataSO;
 
-    protected CardType cardType;
-
-    public int usagesCount;
-
-    [SerializeField]
-    protected CardParameters cardParameters;
+    protected int usagesCount;
 
     public Action cardDiscartedEvent;
 
-
-    public Card() {}
-
-    public Card(CardParameters cardParameters)
-    {
-        this.cardParameters = cardParameters;
-
-        Init();
-    }
 
 
     public virtual void Execute()
@@ -35,11 +20,10 @@ public class Card : ICard
 
     public virtual void Init()
     {
-        cardDiscartedEvent += CardController.instance.DiscardActiveCard;
+        // cardDiscartedEvent += CardController.instance.DiscardActiveCard;
 
-        this.usagesCount = this.GetMaxUsages();
+        // this.usagesCount = GetMaxUsages();
     }
-
 
     public bool IsExhausted()
     {
@@ -51,54 +35,58 @@ public class Card : ICard
         cardDiscartedEvent?.Invoke();
     }
 
-
-    public String GetName()
+    public CardSO GetData()
     {
-        return this.name;
+        return this.dataSO;
     }
 
-    public CardType GetCardType()
-    {
-        return this.cardType;
-    }
+    // public String GetName()
+    // {
+    //     return this.name;
+    // }
 
-    public int GetUsagesCount()
-    {
-        return this.usagesCount;
-    }
+    // public CardType GetCardType()
+    // {
+    //     return this.cardType;
+    // }
 
-    public String GetDescription()
-    {
-        return this.cardParameters.description;
-    }
+    // public int GetUsagesCount()
+    // {
+    //     return this.usagesCount;
+    // }
 
-    public CardRarity GetRarity()
-    {
-        return this.cardParameters.rarity;
-    }
+    // public String GetDescription()
+    // {
+    //     return this.cardParameters.description;
+    // }
 
-    public int GetLevel()
-    {
-        return this.cardParameters.level;
-    }
+    // public CardRarity GetRarity()
+    // {
+    //     return this.cardParameters.rarity;
+    // }
 
-    public int GetDamage()
-    {
-        return this.cardParameters.damage;
-    }
+    // public int GetLevel()
+    // {
+    //     return this.cardParameters.level;
+    // }
 
-    public int GetMaxUsages()
-    {
-        return this.cardParameters.maxUsages;
-    }
+    // public int GetDamage()
+    // {
+    //     return this.cardParameters.damage;
+    // }
 
-    public float GetCooldown()
-    {
-        return this.cardParameters.cooldown;
-    }
+    // public int GetMaxUsages()
+    // {
+    //     return this.cardParameters.maxUsages;
+    // }
 
-    public Sprite GetSprite()
-    {
-        return this.cardParameters.cardSprite;
-    }
+    // public float GetCooldown()
+    // {
+    //     return this.cardParameters.cooldown;
+    // }
+
+    // public Sprite GetSprite()
+    // {
+    //     return this.cardParameters.cardSprite;
+    // }
 }

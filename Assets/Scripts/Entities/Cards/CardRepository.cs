@@ -7,26 +7,21 @@ public class CardRepository : MonoBehaviour
 {
     public static CardRepository instance;
 
-    private List<Card> availableCards;
-
     [SerializeField]
-    private List<ShootCard> shootCards;
-
-    [SerializeField]
-    private List<AOECard> AOECards;
-
-    [SerializeField]
-    private List<EffectCard> effectCards;
-
-    [SerializeField]
-    private List<SpecialCard> specialCards;
-
-    [SerializeField]
-    private List<FinalCard> finalCards;
-
+    private List<CardSO> availableCards;
 
     private void Awake()
     {
         instance = this;
+    }
+
+    public CardSO GetFirstCard()
+    {
+        return availableCards[0];
+    }
+
+    public CardSO GetRandomCard()
+    {
+        return availableCards[UnityEngine.Random.Range(0, availableCards.Count)];
     }
 }

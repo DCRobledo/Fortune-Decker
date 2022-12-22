@@ -9,10 +9,10 @@ public class CardController : MonoBehaviour
     private GameObject hand;
 
     [SerializeField]
-    private List<Card> deck;
+    private List<ICard> deck = new List<ICard>();
 
     [SerializeField]
-    private List<Card> discards;
+    private List<ICard> discards = new List<ICard>();
 
     [SerializeField]
     private GameObject cardPrefab;
@@ -27,14 +27,14 @@ public class CardController : MonoBehaviour
     {
         this.hand = GameObject.Find("hand");
 
-        InitializeDeck();
+        AddCardToDeck(true);
 
         ShuffleDeck();
     }
 
     private void InitializeDeck()
     {
-        foreach(Card card in deck)
+        foreach(ICard card in deck)
         {
             card.Init();
         }
@@ -51,7 +51,7 @@ public class CardController : MonoBehaviour
         // Shuffle the deck
         for (int i = 0; i < deck.Count; i++)
         {
-            Card tmp = deck[i];
+            ICard tmp = deck[i];
 
             int randomIndex = UnityEngine.Random.Range(i, deck.Count);
 
@@ -62,6 +62,22 @@ public class CardController : MonoBehaviour
 
         // Refill hand
         ReFillHand();
+    }
+
+    private void AddCardToDeck(bool isFirstCard = false)
+    {
+        CardSO cardSO = isFirstCard ? CardRepository.instance.GetFirstCard() : CardRepository.instance.GetRandomCard();
+
+        ICard newCard = null;
+
+        switch (cardSO.cardType)
+        {
+            case CardType.SHOOT:
+                newCard = new ShootCard(cardSO);
+            break;
+        }
+
+        deck.Add(newCard);
     }
 
     private void ClearDiscards()
@@ -88,7 +104,7 @@ public class CardController : MonoBehaviour
             GameObject handCard = GameObject.Instantiate(cardPrefab, parent:hand.transform);
 
             // Import its properties
-            handCard.GetComponent<CardGO>().ImportProperties(deck[i]);
+            handCard.GetComponent<CardGO>().ImportProperties(deck[i].GetData());
 
             // Set its transform
             handCard.transform.SetAsFirstSibling();
@@ -116,7 +132,7 @@ public class CardController : MonoBehaviour
             ShuffleDeck();
     }
 
-    public Card GetActiveCard()
+    public ICard GetActiveCard()
     {
         return deck[0];
     }

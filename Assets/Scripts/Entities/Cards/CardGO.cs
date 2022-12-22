@@ -8,12 +8,12 @@ public class CardGO : MonoBehaviour
     private string description;
     private int maxUsages;
 
-    public void ImportProperties (Card card) 
+    public void ImportProperties (CardSO cardSO) 
     {
-        this.description = card.GetDescription();
-        this.maxUsages = card.GetMaxUsages();
+        this.description = cardSO.description;
+        this.maxUsages = cardSO.maxUsages;
 
-        this.GetComponent<Image>().sprite = card.GetSprite();
+        this.GetComponent<Image>().sprite = cardSO.cardSprite;
     }
 
     public string GetDescription() { return this.description; }

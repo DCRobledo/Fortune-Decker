@@ -12,7 +12,7 @@ public class PlayerActions : EntityActions
     {
         if(!isOnCoolDown)
         {
-            Card card = CardController.instance.GetActiveCard();
+            ICard card = CardController.instance.GetActiveCard();
 
             if(card != null)
             {
@@ -23,7 +23,7 @@ public class PlayerActions : EntityActions
                     card.Discard();
                 }
 
-                StartCoroutine(CoolDown(card.GetCooldown()));
+                // StartCoroutine(CoolDown(card.GetCooldown()));
             }
         }
     }
