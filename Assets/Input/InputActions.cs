@@ -62,6 +62,33 @@ public partial class @InputActions : IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""Scroll"",
+                    ""type"": ""Value"",
+                    ""id"": ""161be342-c83d-44dc-b55d-0d1c46c3d203"",
+                    ""expectedControlType"": ""Vector2"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": true
+                },
+                {
+                    ""name"": ""NextCard"",
+                    ""type"": ""Button"",
+                    ""id"": ""462c9168-7bf5-43f3-ad28-98d37d23e79e"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""PrevCard"",
+                    ""type"": ""Button"",
+                    ""id"": ""060abb2f-80fe-455e-b2e1-c445d3dcf010"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -196,6 +223,39 @@ public partial class @InputActions : IInputActionCollection2, IDisposable
                     ""action"": ""Aim"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""aa1237e8-9625-4bb0-8d44-6db3ee974a2f"",
+                    ""path"": ""<Mouse>/scroll"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""KeyboardMouse"",
+                    ""action"": ""Scroll"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""2386f469-7316-4599-b49c-6b5df1518cd1"",
+                    ""path"": ""<Gamepad>/rightShoulder"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""Gamepad"",
+                    ""action"": ""NextCard"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""dc3cd3f6-eaf7-4827-9f61-42670204a7d6"",
+                    ""path"": ""<Gamepad>/leftShoulder"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""Gamepad"",
+                    ""action"": ""PrevCard"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         }
@@ -236,6 +296,9 @@ public partial class @InputActions : IInputActionCollection2, IDisposable
         m_Player_Dash = m_Player.FindAction("Dash", throwIfNotFound: true);
         m_Player_UseCard = m_Player.FindAction("UseCard", throwIfNotFound: true);
         m_Player_Aim = m_Player.FindAction("Aim", throwIfNotFound: true);
+        m_Player_Scroll = m_Player.FindAction("Scroll", throwIfNotFound: true);
+        m_Player_NextCard = m_Player.FindAction("NextCard", throwIfNotFound: true);
+        m_Player_PrevCard = m_Player.FindAction("PrevCard", throwIfNotFound: true);
     }
 
     public void Dispose()
@@ -299,6 +362,9 @@ public partial class @InputActions : IInputActionCollection2, IDisposable
     private readonly InputAction m_Player_Dash;
     private readonly InputAction m_Player_UseCard;
     private readonly InputAction m_Player_Aim;
+    private readonly InputAction m_Player_Scroll;
+    private readonly InputAction m_Player_NextCard;
+    private readonly InputAction m_Player_PrevCard;
     public struct PlayerActions
     {
         private @InputActions m_Wrapper;
@@ -307,6 +373,9 @@ public partial class @InputActions : IInputActionCollection2, IDisposable
         public InputAction @Dash => m_Wrapper.m_Player_Dash;
         public InputAction @UseCard => m_Wrapper.m_Player_UseCard;
         public InputAction @Aim => m_Wrapper.m_Player_Aim;
+        public InputAction @Scroll => m_Wrapper.m_Player_Scroll;
+        public InputAction @NextCard => m_Wrapper.m_Player_NextCard;
+        public InputAction @PrevCard => m_Wrapper.m_Player_PrevCard;
         public InputActionMap Get() { return m_Wrapper.m_Player; }
         public void Enable() { Get().Enable(); }
         public void Disable() { Get().Disable(); }
@@ -328,6 +397,15 @@ public partial class @InputActions : IInputActionCollection2, IDisposable
                 @Aim.started -= m_Wrapper.m_PlayerActionsCallbackInterface.OnAim;
                 @Aim.performed -= m_Wrapper.m_PlayerActionsCallbackInterface.OnAim;
                 @Aim.canceled -= m_Wrapper.m_PlayerActionsCallbackInterface.OnAim;
+                @Scroll.started -= m_Wrapper.m_PlayerActionsCallbackInterface.OnScroll;
+                @Scroll.performed -= m_Wrapper.m_PlayerActionsCallbackInterface.OnScroll;
+                @Scroll.canceled -= m_Wrapper.m_PlayerActionsCallbackInterface.OnScroll;
+                @NextCard.started -= m_Wrapper.m_PlayerActionsCallbackInterface.OnNextCard;
+                @NextCard.performed -= m_Wrapper.m_PlayerActionsCallbackInterface.OnNextCard;
+                @NextCard.canceled -= m_Wrapper.m_PlayerActionsCallbackInterface.OnNextCard;
+                @PrevCard.started -= m_Wrapper.m_PlayerActionsCallbackInterface.OnPrevCard;
+                @PrevCard.performed -= m_Wrapper.m_PlayerActionsCallbackInterface.OnPrevCard;
+                @PrevCard.canceled -= m_Wrapper.m_PlayerActionsCallbackInterface.OnPrevCard;
             }
             m_Wrapper.m_PlayerActionsCallbackInterface = instance;
             if (instance != null)
@@ -344,6 +422,15 @@ public partial class @InputActions : IInputActionCollection2, IDisposable
                 @Aim.started += instance.OnAim;
                 @Aim.performed += instance.OnAim;
                 @Aim.canceled += instance.OnAim;
+                @Scroll.started += instance.OnScroll;
+                @Scroll.performed += instance.OnScroll;
+                @Scroll.canceled += instance.OnScroll;
+                @NextCard.started += instance.OnNextCard;
+                @NextCard.performed += instance.OnNextCard;
+                @NextCard.canceled += instance.OnNextCard;
+                @PrevCard.started += instance.OnPrevCard;
+                @PrevCard.performed += instance.OnPrevCard;
+                @PrevCard.canceled += instance.OnPrevCard;
             }
         }
     }
@@ -372,5 +459,8 @@ public partial class @InputActions : IInputActionCollection2, IDisposable
         void OnDash(InputAction.CallbackContext context);
         void OnUseCard(InputAction.CallbackContext context);
         void OnAim(InputAction.CallbackContext context);
+        void OnScroll(InputAction.CallbackContext context);
+        void OnNextCard(InputAction.CallbackContext context);
+        void OnPrevCard(InputAction.CallbackContext context);
     }
 }

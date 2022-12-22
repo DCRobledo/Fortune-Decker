@@ -20,6 +20,7 @@ public class PlayerController : MonoBehaviour
     private Command moveButton;
     private Command dashButton;
     private Command useCardButton;
+    private Command changeCardButton;
 
     private Vector2 movingDirection;
 
@@ -49,6 +50,7 @@ public class PlayerController : MonoBehaviour
         moveButton = new MoveCommand(playerMovement);
         dashButton = new DashCommand(playerMovement);
         useCardButton = new UseCardCommand(playerActions);
+        changeCardButton = new ChangeCardCommand();
     }
 
     private void OnEnable() 
@@ -56,14 +58,20 @@ public class PlayerController : MonoBehaviour
         // Subscribe input actions to commands
         inputActions.Player.Dash.performed += context => dashButton.Execute();
         inputActions.Player.UseCard.performed += context => useCardButton.Execute();
+        inputActions.Player.NextCard.performed += context => changeCardButton.ExecuteWithParameters(1);
+        inputActions.Player.PrevCard.performed += context => changeCardButton.ExecuteWithParameters(-1);
+        inputActions.Player.Scroll.performed += context => changeCardButton.ExecuteWithParameters(inputActions.Player.Scroll.ReadValue<Vector2>()[1]);
 
         inputActions.Player.Movement.Enable();
         inputActions.Player.Aim.Enable();
         inputActions.Player.Dash.Enable();
         inputActions.Player.UseCard.Enable();
+        inputActions.Player.Scroll.Enable();
+        inputActions.Player.NextCard.Enable();
+        inputActions.Player.PrevCard.Enable();
 
         // Subscribe graphics to movement events
-        PlayerMovement.dashEvent += delegate {playerGraphics.SetAnimatorTrigger("dash");};
+        PlayerMovement.dashEvent += delegate { playerGraphics.SetAnimatorTrigger("dash"); };
     }
 
     private void OnDisable() 
@@ -72,8 +80,10 @@ public class PlayerController : MonoBehaviour
         inputActions.Player.Aim.Disable();
         inputActions.Player.Dash.Disable();
         inputActions.Player.UseCard.Disable();
+        inputActions.Player.NextCard.Disable();
+        inputActions.Player.PrevCard.Disable();
 
-        PlayerMovement.dashEvent -= delegate {playerGraphics.SetAnimatorTrigger("dash");};
+        PlayerMovement.dashEvent -= delegate { playerGraphics.SetAnimatorTrigger("dash"); };
     }
 
     private void Update() 

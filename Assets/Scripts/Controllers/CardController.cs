@@ -147,6 +147,37 @@ public class CardController : MonoBehaviour
             ShuffleDeck();
     }
 
+    public void ChangeActiveCard(bool forward)
+    {
+        if(forward)
+        {
+            // Move first card to last
+            SwitchCardIndex(0, 2);
+
+            // Move middle card to first
+            SwitchCardIndex(1, 0);
+
+        } 
+        else
+        {
+            // Move last card to first
+            SwitchCardIndex(2, 0);
+
+            // Move middle card to last
+            SwitchCardIndex(1, 2);
+        }
+
+        ReFillHand();
+    }
+
+    private void SwitchCardIndex(int oldIndex, int newIndex)
+    {
+        ICard tmp = deck[oldIndex];
+
+        deck[oldIndex] = deck[newIndex];
+
+        deck[newIndex] = tmp;
+    }
 
     public ICard GetActiveCard()
     {
