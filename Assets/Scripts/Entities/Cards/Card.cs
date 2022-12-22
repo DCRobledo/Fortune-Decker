@@ -12,7 +12,6 @@ public abstract class Card : ICard
     public Action cardDiscartedEvent;
 
 
-
     public virtual void Execute()
     {
         this.usagesCount--;
@@ -20,9 +19,9 @@ public abstract class Card : ICard
 
     public virtual void Init()
     {
-        // cardDiscartedEvent += CardController.instance.DiscardActiveCard;
+        cardDiscartedEvent += CardController.instance.DiscardActiveCard;
 
-        // this.usagesCount = GetMaxUsages();
+        this.usagesCount = dataSO.maxUsages;
     }
 
     public bool IsExhausted()
@@ -33,6 +32,11 @@ public abstract class Card : ICard
     public void Discard()
     {
         cardDiscartedEvent?.Invoke();
+    }
+
+    public void Reset() 
+    {
+        this.usagesCount = dataSO.maxUsages;
     }
 
     public CardSO GetData()

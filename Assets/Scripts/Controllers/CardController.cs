@@ -27,7 +27,12 @@ public class CardController : MonoBehaviour
     {
         this.hand = GameObject.Find("hand");
 
-        AddCardToDeck(true);
+        // Add starting card
+        AddCardToDeck(0);
+
+        // PLACEHOLDER
+        AddCardToDeck();
+        AddCardToDeck();
 
         ShuffleDeck();
     }
@@ -64,20 +69,28 @@ public class CardController : MonoBehaviour
         ReFillHand();
     }
 
-    private void AddCardToDeck(bool isFirstCard = false)
+    private void AddCardToDeck(int target = -1)
     {
-        CardSO cardSO = isFirstCard ? CardRepository.instance.GetFirstCard() : CardRepository.instance.GetRandomCard();
+        // Get the card data
+        CardSO cardSO = CardRepository.instance.GetCard(target);
 
-        ICard newCard = null;
-
-        switch (cardSO.cardType)
+        if (cardSO != null)
         {
-            case CardType.SHOOT:
-                newCard = new ShootCard(cardSO);
-            break;
-        }
+            // Instantiate the corresponding sub-class
+            ICard newCard = null;
 
-        deck.Add(newCard);
+            switch (cardSO.cardType)
+            {
+                case CardType.SHOOT:   newCard = new ShootCard(cardSO);   break;
+                case CardType.AOE:     newCard = new AOECard(cardSO);     break;
+                case CardType.EFFECT:  newCard = new EffectCard(cardSO);  break;
+                case CardType.SPECIAL: newCard = new SpecialCard(cardSO); break;
+                case CardType.FINAL:   newCard = new FinalCard(cardSO);   break;
+            }
+
+            // Add it to the deck
+            deck.Add(newCard);
+        }
     }
 
     private void ClearDiscards()
@@ -115,6 +128,9 @@ public class CardController : MonoBehaviour
 
     public void DiscardActiveCard() 
     {   
+        // Reset card usages
+        deck[0].Reset();
+
         // Add card to discards
         discards.Add(deck[0]);
 

@@ -10,5 +10,7 @@ public interface ICard
 
     public void Discard();
 
+    public void Reset();
+
     public CardSO GetData();
 }

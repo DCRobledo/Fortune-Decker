@@ -5,6 +5,12 @@ using UnityEngine;
 [System.Serializable]
 public class EffectCard : Card
 {
+    public EffectCard(CardSO dataSO)
+    {
+        this.dataSO = dataSO;
+
+        base.Init();
+    }
 
     public override void Execute()
     {

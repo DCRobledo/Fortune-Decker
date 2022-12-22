@@ -10,18 +10,15 @@ public class CardRepository : MonoBehaviour
     [SerializeField]
     private List<CardSO> availableCards;
 
+
     private void Awake()
     {
         instance = this;
     }
 
-    public CardSO GetFirstCard()
-    {
-        return availableCards[0];
-    }
 
-    public CardSO GetRandomCard()
+    public CardSO GetCard(int target = -1)
     {
-        return availableCards[UnityEngine.Random.Range(0, availableCards.Count)];
+        return target >= 0 ? availableCards[target] : availableCards[UnityEngine.Random.Range(0, availableCards.Count)];
     }
 }
