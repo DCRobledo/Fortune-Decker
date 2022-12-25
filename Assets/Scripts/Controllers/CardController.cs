@@ -8,9 +8,9 @@ public class CardController : MonoBehaviour
 
     private GameObject hand;
 
-    private List<ICard> deck = new List<ICard>();
+    private List<Card> deck = new List<Card>();
 
-    private List<ICard> discards = new List<ICard>();
+    private List<Card> discards = new List<Card>();
 
     [SerializeField]
     private GameObject cardPrefab;
@@ -38,7 +38,7 @@ public class CardController : MonoBehaviour
 
     private void InitializeDeck()
     {
-        foreach(ICard card in deck)
+        foreach(Card card in deck)
         {
             card.Init();
         }
@@ -55,7 +55,7 @@ public class CardController : MonoBehaviour
         // Shuffle the deck
         for (int i = 0; i < deck.Count; i++)
         {
-            ICard tmp = deck[i];
+            Card tmp = deck[i];
 
             int randomIndex = UnityEngine.Random.Range(i, deck.Count);
 
@@ -76,7 +76,7 @@ public class CardController : MonoBehaviour
         if (cardSO != null)
         {
             // Instantiate the corresponding sub-class
-            ICard newCard = null;
+            Card newCard = null;
 
             switch (cardSO.cardType)
             {
@@ -149,37 +149,50 @@ public class CardController : MonoBehaviour
 
     public void ChangeActiveCard(bool forward)
     {
-        if(forward)
+        if(hand.transform.childCount > 1)
         {
-            // Move first card to last
-            SwitchCardIndex(0, 2);
+            if(hand.transform.childCount > 2)
+            {
+                if(forward)
+                {
+                    // Move first card to last
+                    SwitchCardIndex(0, 2);
 
-            // Move middle card to first
-            SwitchCardIndex(1, 0);
+                    // Move middle card to first
+                    SwitchCardIndex(1, 0);
 
-        } 
-        else
-        {
-            // Move last card to first
-            SwitchCardIndex(2, 0);
+                } 
+                else
+                {
+                    // Move last card to first
+                    SwitchCardIndex(2, 0);
 
-            // Move middle card to last
-            SwitchCardIndex(1, 2);
+                    // Move middle card to last
+                    SwitchCardIndex(1, 2);
+                }
+            }
+
+            else
+            {
+                // Switch first and second
+                SwitchCardIndex(0, 1);
+            }
+
+            ReFillHand();
         }
-
-        ReFillHand();
+        
     }
 
     private void SwitchCardIndex(int oldIndex, int newIndex)
     {
-        ICard tmp = deck[oldIndex];
+        Card tmp = deck[oldIndex];
 
         deck[oldIndex] = deck[newIndex];
 
         deck[newIndex] = tmp;
     }
 
-    public ICard GetActiveCard()
+    public Card GetActiveCard()
     {
         return deck[0];
     }

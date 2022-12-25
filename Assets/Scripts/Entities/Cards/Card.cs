@@ -3,7 +3,7 @@ using UnityEngine;
 
 
 [System.Serializable]
-public abstract class Card : ICard
+public abstract class Card
 {
     protected CardSO dataSO;
 
@@ -25,28 +25,28 @@ public abstract class Card : ICard
     }
     
 
-    public void Discard()
+    public virtual void Discard()
     {
         cardDiscartedEvent?.Invoke();
     }
 
-    public void Reset() 
+    public virtual void Reset() 
     {
         this.usagesCount = GetData().maxUsages;
     }
 
 
-    public bool IsExhausted()
+    public virtual bool IsExhausted()
     {
         return this.usagesCount <= 0;
     }
 
-    public CardSO GetData()
+    public virtual CardSO GetData()
     {
         return this.dataSO;
     }
 
-    public int GetUsagesCount()
+    public virtual int GetUsagesCount()
     {
         return this.usagesCount;
     }

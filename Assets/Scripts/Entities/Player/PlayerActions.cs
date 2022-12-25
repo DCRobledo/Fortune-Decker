@@ -12,7 +12,7 @@ public class PlayerActions : EntityActions
     {
         if(!isOnCoolDown)
         {
-            ICard card = CardController.instance.GetActiveCard();
+            Card card = CardController.instance.GetActiveCard();
 
             if(card != null)
             {
