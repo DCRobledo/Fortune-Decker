@@ -1,5 +1,5 @@
+using System;
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -25,6 +25,8 @@ public class PlayerController : MonoBehaviour
     private Vector2 movingDirection;
 
     public bool isGamepad;
+
+    public static Action levelUpEvent;
 
 
     private void Awake() 
@@ -98,6 +100,12 @@ public class PlayerController : MonoBehaviour
             else 
                 aimRotator.transform.localRotation = Quaternion.Euler(0, 0, 180 + Mathf.Atan(aimDirection.y / aimDirection.x) * Mathf.Rad2Deg);
         }
+
+        // PLACEHOLDER
+        if (Input.GetKeyDown(KeyCode.Q))
+        {
+            LevelUp();
+        }
     }
 
     private void FixedUpdate() 
@@ -143,5 +151,10 @@ public class PlayerController : MonoBehaviour
     {
         Vector2 aimDirection = inputActions.Player.Aim.ReadValue<Vector2>();
         return !(Mathf.Abs(aimDirection.x) > .1f || Mathf.Abs(aimDirection.y) > .1f);
+    }
+
+    private void LevelUp()
+    {
+        levelUpEvent?.Invoke();
     }
 }
