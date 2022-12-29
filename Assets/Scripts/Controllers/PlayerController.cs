@@ -26,6 +26,11 @@ public class PlayerController : MonoBehaviour
     private Command navigateMenuButton;
     private Command confirmOptionButton;
 
+    private int lifes = 3;
+
+    private int experience;
+    private int experiencePerLevel;
+
     private Vector2 movingDirection;
 
     public bool isGamepad;
@@ -210,5 +215,15 @@ public class PlayerController : MonoBehaviour
     private void LevelUp()
     {
         levelUpEvent?.Invoke();
+    }
+
+    public float GetExperienceProgress()
+    {
+        return Mathf.InverseLerp(experiencePerLevel, 0, experience);
+    }
+
+    public int GetLifes()
+    {
+        return this.lifes;
     }
 }

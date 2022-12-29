@@ -1,5 +1,5 @@
+using System;
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -7,6 +7,7 @@ public class PlayerActions : EntityActions
 {
     private bool isOnCoolDown;
 
+    public static Action<Card> cardUsedEvent;
 
     public void UseCard()
     {
@@ -17,6 +18,8 @@ public class PlayerActions : EntityActions
             if(card != null)
             {
                 card.Execute();
+
+                cardUsedEvent?.Invoke(card);
 
                 if(card.IsExhausted())
                 {

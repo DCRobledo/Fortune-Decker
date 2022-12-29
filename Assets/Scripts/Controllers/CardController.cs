@@ -1,4 +1,4 @@
-using System.Collections;
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -14,6 +14,9 @@ public class CardController : MonoBehaviour
 
     [SerializeField]
     private GameObject cardPrefab;
+
+    public static Action<Card> cardAddedEvent;
+    public static Action<Card> activeCardSwitchedEvent;
 
 
     private void Awake() 
@@ -72,7 +75,11 @@ public class CardController : MonoBehaviour
         if (cardSO != null)
         {
             // Add the new card to the deck
-            deck.Add(CreateCard(cardSO));
+            Card newCard = CreateCard(cardSO);
+
+            deck.Add(newCard);
+
+            cardAddedEvent?.Invoke(newCard);
         }
     }
 
@@ -81,7 +88,11 @@ public class CardController : MonoBehaviour
         if (cardSO != null)
         {
             // Add the new card on top of the deck
-            deck.Insert(1, CreateCard(cardSO));
+            Card newCard = CreateCard(cardSO);
+
+            deck.Insert(1, newCard);
+
+            cardAddedEvent?.Invoke(newCard);
 
             // Discard active card
             GetActiveCard().Discard();
@@ -159,7 +170,11 @@ public class CardController : MonoBehaviour
 
         // Shuffle deck if needed
         if(IsDeckEmpty())
+        {
             ShuffleDeck();
+        }
+            
+        activeCardSwitchedEvent?.Invoke(GetActiveCard());
     }
 
     public void ChangeActiveCard(bool forward)
@@ -194,6 +209,8 @@ public class CardController : MonoBehaviour
             }
 
             ReFillHand();
+
+            activeCardSwitchedEvent?.Invoke(GetActiveCard());
         }
         
     }
