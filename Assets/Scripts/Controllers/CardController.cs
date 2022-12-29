@@ -28,10 +28,6 @@ public class CardController : MonoBehaviour
         // Add starting card
         AddCardToDeck(0);
 
-        // PLACEHOLDER
-        AddCardToDeck();
-        AddCardToDeck();
-
         ShuffleDeck();
     }
 
@@ -75,21 +71,40 @@ public class CardController : MonoBehaviour
 
         if (cardSO != null)
         {
-            // Instantiate the corresponding sub-class
-            Card newCard = null;
-
-            switch (cardSO.cardType)
-            {
-                case CardType.SHOOT:   newCard = new ShootCard(cardSO);   break;
-                case CardType.AOE:     newCard = new AOECard(cardSO);     break;
-                case CardType.EFFECT:  newCard = new EffectCard(cardSO);  break;
-                case CardType.SPECIAL: newCard = new SpecialCard(cardSO); break;
-                case CardType.FINAL:   newCard = new FinalCard(cardSO);   break;
-            }
-
-            // Add it to the deck
-            deck.Add(newCard);
+            // Add the new card to the deck
+            deck.Add(CreateCard(cardSO));
         }
+    }
+
+    public void AddCardToDeck(CardSO cardSO)
+    {
+        if (cardSO != null)
+        {
+            // Add the new card on top of the deck
+            deck.Insert(1, CreateCard(cardSO));
+
+            // Discard active card
+            GetActiveCard().Discard();
+
+            ReFillHand();
+        }
+    }
+
+    public Card CreateCard(CardSO cardSO)
+    {
+        // Instantiate the corresponding sub-class
+        Card newCard = null;
+
+        switch (cardSO.cardType)
+        {
+            case CardType.SHOOT:   newCard = new ShootCard(cardSO);   break;
+            case CardType.AOE:     newCard = new AOECard(cardSO);     break;
+            case CardType.EFFECT:  newCard = new EffectCard(cardSO);  break;
+            case CardType.SPECIAL: newCard = new SpecialCard(cardSO); break;
+            case CardType.FINAL:   newCard = new FinalCard(cardSO);   break;
+        }
+
+        return newCard;
     }
 
     private void ClearDiscards()
@@ -205,5 +220,10 @@ public class CardController : MonoBehaviour
     private bool IsDeckEmpty()
     {
         return deck.Count <= 0;
+    }
+
+    public GameObject GetCardPrefab()
+    {
+        return this.cardPrefab;
     }
 }
