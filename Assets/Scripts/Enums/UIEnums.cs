@@ -1,5 +1,6 @@
 public enum UIType
 {
     HUD,
-    LEVEL_UP
+    LEVEL_UP,
+    PAUSE
 }

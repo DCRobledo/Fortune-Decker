@@ -44,3 +44,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6e0bc6e9722e7494198c8d06463089f1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isGamePaused: 0

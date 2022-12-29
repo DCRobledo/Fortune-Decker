@@ -6,7 +6,7 @@ public class GameController : MonoBehaviour
 {
     public static GameController instance;
 
-    public bool isGamePaused;
+    private bool isGamePaused;
 
     public Action pauseEvent;
     public Action unPauseEvent;
@@ -23,7 +23,7 @@ public class GameController : MonoBehaviour
         if(UI)
         {
             // Check for toggle
-            if(isGamePaused)
+            if(UIController.instance.IsUIActive(UIType.PAUSE))
             {
                 UnPause(true);
             }
@@ -31,24 +31,17 @@ public class GameController : MonoBehaviour
             else
             {
                 // Show pause UI
-            
+                UIController.instance.ToggleUI(UIType.PAUSE, true);
+
                 // Pause game loop
-                Time.timeScale = 0f;
-
-                pauseEvent?.Invoke();
-
-                isGamePaused = true;
+                PauseGameLoop(true);
             }
         }
 
         else
         {
             // Pause game loop
-            Time.timeScale = 0f;
-
-            pauseEvent?.Invoke();
-
-            isGamePaused = true;
+            PauseGameLoop(true);
         }
     }
 
@@ -57,16 +50,37 @@ public class GameController : MonoBehaviour
         if(UI)
         {
             // Hide pause UI
-
+            UIController.instance.ToggleUI(UIType.PAUSE, false);
         }
 
-        // Unpause game loop
-        Time.timeScale = 1f;
-
-        unPauseEvent?.Invoke();
-
-        isGamePaused = false;
+        if(!UIController.instance.IsUIActive(UIType.LEVEL_UP))
+        {
+            // Unpause game loop
+            PauseGameLoop(false);
+        }
     }
+
+    private void PauseGameLoop(bool pause)
+    {
+        if(pause)
+        {
+            Time.timeScale = 0f;
+
+            pauseEvent?.Invoke();
+
+            isGamePaused = true;
+        }
+
+        else
+        {
+            Time.timeScale = 1f;
+
+            unPauseEvent?.Invoke();
+
+            isGamePaused = false;
+        }
+    }
+
 
     public bool IsGamePaused()
     {

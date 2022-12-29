@@ -44,3 +44,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 328b4b66085044943a0604753fd0e513, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  HUD: {fileID: 0}
+  levelUpUI: {fileID: 0}
+  pauseUI: {fileID: 0}
