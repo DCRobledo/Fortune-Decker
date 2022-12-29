@@ -21,6 +21,7 @@ public class PlayerController : MonoBehaviour
     private Command dashButton;
     private Command useCardButton;
     private Command changeCardButton;
+    private Command pauseButton;
 
     private Command navigateMenuButton;
     private Command confirmOptionButton;
@@ -56,30 +57,27 @@ public class PlayerController : MonoBehaviour
         dashButton = new DashCommand(playerMovement);
         useCardButton = new UseCardCommand(playerActions);
         changeCardButton = new ChangeCardCommand();
+        pauseButton = new PauseCommand();
 
         navigateMenuButton = new NagivateMenuCommand();
         confirmOptionButton = new ConfirmOptionCommand();
     }
 
+
     private void OnEnable() 
     {
+        EnableInput();
+
         // Subscribe input actions to commands
         inputActions.Player.Dash.performed += context => dashButton.Execute();
         inputActions.Player.UseCard.performed += context => useCardButton.Execute();
         inputActions.Player.NextCard.performed += context => changeCardButton.ExecuteWithParameters(1);
         inputActions.Player.PrevCard.performed += context => changeCardButton.ExecuteWithParameters(-1);
         inputActions.Player.Scroll.performed += context => changeCardButton.ExecuteWithParameters(inputActions.Player.Scroll.ReadValue<Vector2>()[1]);
+        inputActions.Player.Pause.performed += context => pauseButton.Execute();
 
         inputActions.UI.NavigateMenu.performed += context => navigateMenuButton.ExecuteWithParameters(inputActions.UI.NavigateMenu.ReadValue<Vector2>());
         inputActions.UI.ConfirmOption.performed += context => confirmOptionButton.Execute();
-
-        inputActions.Player.Movement.Enable();
-        inputActions.Player.Aim.Enable();
-        inputActions.Player.Dash.Enable();
-        inputActions.Player.UseCard.Enable();
-        inputActions.Player.Scroll.Enable();
-        inputActions.Player.NextCard.Enable();
-        inputActions.Player.PrevCard.Enable();
 
         // UI navigation is only enabled when we open up any UI
         inputActions.UI.NavigateMenu.Enable();
@@ -88,9 +86,35 @@ public class PlayerController : MonoBehaviour
 
         // Subscribe graphics to movement events
         PlayerMovement.dashEvent += delegate { playerGraphics.SetAnimatorTrigger("dash"); };
+
+        // Subscribe pause and unpause events
+        GameController.instance.pauseEvent += DisableInput;
+        GameController.instance.unPauseEvent += EnableInput;
+    }
+
+    private void EnableInput()
+    {
+        inputActions.Player.Movement.Enable();
+        inputActions.Player.Aim.Enable();
+        inputActions.Player.Dash.Enable();
+        inputActions.Player.UseCard.Enable();
+        inputActions.Player.Scroll.Enable();
+        inputActions.Player.NextCard.Enable();
+        inputActions.Player.PrevCard.Enable();
+        inputActions.Player.Pause.Enable();
     }
 
     private void OnDisable() 
+    {
+        DisableInput();
+
+        PlayerMovement.dashEvent -= delegate { playerGraphics.SetAnimatorTrigger("dash"); };
+
+        GameController.instance.pauseEvent -= DisableInput;
+        GameController.instance.unPauseEvent -= EnableInput;
+    }
+
+    private void DisableInput()
     {
         inputActions.Player.Movement.Disable();
         inputActions.Player.Aim.Disable();
@@ -101,9 +125,20 @@ public class PlayerController : MonoBehaviour
 
         inputActions.UI.NavigateMenu.Disable();
         inputActions.UI.ConfirmOption.Disable();
-
-        PlayerMovement.dashEvent -= delegate { playerGraphics.SetAnimatorTrigger("dash"); };
     }
+
+    public void ToggleUIInput(bool setActive)
+    {
+        if(setActive)
+        {
+            inputActions.UI.Enable();
+        }
+        else
+        {
+            inputActions.UI.Disable();
+        }
+    }
+
 
     private void Update() 
     {
@@ -136,6 +171,7 @@ public class PlayerController : MonoBehaviour
         playerGraphics.SetAnimatorFloat("vertical", movingDirection.y);
         playerGraphics.SetAnimatorBool("isMoving", movingDirection != Vector2.zero);
     }
+
 
     public void OnDeviceChange(PlayerInput playerInput)
     {
@@ -170,20 +206,9 @@ public class PlayerController : MonoBehaviour
         return !(Mathf.Abs(aimDirection.x) > .1f || Mathf.Abs(aimDirection.y) > .1f);
     }
 
+
     private void LevelUp()
     {
         levelUpEvent?.Invoke();
-    }
-
-    public void ToggleUIInput(bool setActive)
-    {
-        if(setActive)
-        {
-            inputActions.UI.Enable();
-        }
-        else
-        {
-            inputActions.UI.Disable();
-        }
     }
 }

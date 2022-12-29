@@ -89,6 +89,15 @@ public partial class @InputActions : IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""Pause"",
+                    ""type"": ""Button"",
+                    ""id"": ""3a88cd4d-4399-4d89-b860-b8c167155d40"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -256,6 +265,28 @@ public partial class @InputActions : IInputActionCollection2, IDisposable
                     ""action"": ""PrevCard"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""ea7d8ce3-7d24-4606-8367-a8cf81ed6b6f"",
+                    ""path"": ""<Keyboard>/escape"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""KeyboardMouse"",
+                    ""action"": ""Pause"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""5d80e7aa-1fa7-498b-a682-f72ed72a3128"",
+                    ""path"": ""<Gamepad>/start"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""Gamepad"",
+                    ""action"": ""Pause"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         },
@@ -347,6 +378,7 @@ public partial class @InputActions : IInputActionCollection2, IDisposable
         m_Player_Scroll = m_Player.FindAction("Scroll", throwIfNotFound: true);
         m_Player_NextCard = m_Player.FindAction("NextCard", throwIfNotFound: true);
         m_Player_PrevCard = m_Player.FindAction("PrevCard", throwIfNotFound: true);
+        m_Player_Pause = m_Player.FindAction("Pause", throwIfNotFound: true);
         // UI
         m_UI = asset.FindActionMap("UI", throwIfNotFound: true);
         m_UI_NavigateMenu = m_UI.FindAction("NavigateMenu", throwIfNotFound: true);
@@ -417,6 +449,7 @@ public partial class @InputActions : IInputActionCollection2, IDisposable
     private readonly InputAction m_Player_Scroll;
     private readonly InputAction m_Player_NextCard;
     private readonly InputAction m_Player_PrevCard;
+    private readonly InputAction m_Player_Pause;
     public struct PlayerActions
     {
         private @InputActions m_Wrapper;
@@ -428,6 +461,7 @@ public partial class @InputActions : IInputActionCollection2, IDisposable
         public InputAction @Scroll => m_Wrapper.m_Player_Scroll;
         public InputAction @NextCard => m_Wrapper.m_Player_NextCard;
         public InputAction @PrevCard => m_Wrapper.m_Player_PrevCard;
+        public InputAction @Pause => m_Wrapper.m_Player_Pause;
         public InputActionMap Get() { return m_Wrapper.m_Player; }
         public void Enable() { Get().Enable(); }
         public void Disable() { Get().Disable(); }
@@ -458,6 +492,9 @@ public partial class @InputActions : IInputActionCollection2, IDisposable
                 @PrevCard.started -= m_Wrapper.m_PlayerActionsCallbackInterface.OnPrevCard;
                 @PrevCard.performed -= m_Wrapper.m_PlayerActionsCallbackInterface.OnPrevCard;
                 @PrevCard.canceled -= m_Wrapper.m_PlayerActionsCallbackInterface.OnPrevCard;
+                @Pause.started -= m_Wrapper.m_PlayerActionsCallbackInterface.OnPause;
+                @Pause.performed -= m_Wrapper.m_PlayerActionsCallbackInterface.OnPause;
+                @Pause.canceled -= m_Wrapper.m_PlayerActionsCallbackInterface.OnPause;
             }
             m_Wrapper.m_PlayerActionsCallbackInterface = instance;
             if (instance != null)
@@ -483,6 +520,9 @@ public partial class @InputActions : IInputActionCollection2, IDisposable
                 @PrevCard.started += instance.OnPrevCard;
                 @PrevCard.performed += instance.OnPrevCard;
                 @PrevCard.canceled += instance.OnPrevCard;
+                @Pause.started += instance.OnPause;
+                @Pause.performed += instance.OnPause;
+                @Pause.canceled += instance.OnPause;
             }
         }
     }
@@ -555,6 +595,7 @@ public partial class @InputActions : IInputActionCollection2, IDisposable
         void OnScroll(InputAction.CallbackContext context);
         void OnNextCard(InputAction.CallbackContext context);
         void OnPrevCard(InputAction.CallbackContext context);
+        void OnPause(InputAction.CallbackContext context);
     }
     public interface IUIActions
     {
