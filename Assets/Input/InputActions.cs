@@ -258,6 +258,54 @@ public partial class @InputActions : IInputActionCollection2, IDisposable
                     ""isPartOfComposite"": false
                 }
             ]
+        },
+        {
+            ""name"": ""UI"",
+            ""id"": ""5f1469c9-c6ff-47d7-b00b-6e3c5e7c5410"",
+            ""actions"": [
+                {
+                    ""name"": ""NavigateMenu"",
+                    ""type"": ""Value"",
+                    ""id"": ""cbf9e781-41b3-44c0-9794-a2b4fb2762a5"",
+                    ""expectedControlType"": ""Dpad"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": true
+                },
+                {
+                    ""name"": ""ConfirmOption"",
+                    ""type"": ""Button"",
+                    ""id"": ""04b891b4-389a-4eed-b3e1-83d9bece35bd"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                }
+            ],
+            ""bindings"": [
+                {
+                    ""name"": """",
+                    ""id"": ""ef1edf08-11c4-4188-9d42-1820847dd51e"",
+                    ""path"": ""<Gamepad>/dpad"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""Gamepad"",
+                    ""action"": ""NavigateMenu"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""65f6be37-1204-4bb7-ad29-b2c1a55a5cf2"",
+                    ""path"": ""<Gamepad>/buttonSouth"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""Gamepad"",
+                    ""action"": ""ConfirmOption"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                }
+            ]
         }
     ],
     ""controlSchemes"": [
@@ -299,6 +347,10 @@ public partial class @InputActions : IInputActionCollection2, IDisposable
         m_Player_Scroll = m_Player.FindAction("Scroll", throwIfNotFound: true);
         m_Player_NextCard = m_Player.FindAction("NextCard", throwIfNotFound: true);
         m_Player_PrevCard = m_Player.FindAction("PrevCard", throwIfNotFound: true);
+        // UI
+        m_UI = asset.FindActionMap("UI", throwIfNotFound: true);
+        m_UI_NavigateMenu = m_UI.FindAction("NavigateMenu", throwIfNotFound: true);
+        m_UI_ConfirmOption = m_UI.FindAction("ConfirmOption", throwIfNotFound: true);
     }
 
     public void Dispose()
@@ -435,6 +487,47 @@ public partial class @InputActions : IInputActionCollection2, IDisposable
         }
     }
     public PlayerActions @Player => new PlayerActions(this);
+
+    // UI
+    private readonly InputActionMap m_UI;
+    private IUIActions m_UIActionsCallbackInterface;
+    private readonly InputAction m_UI_NavigateMenu;
+    private readonly InputAction m_UI_ConfirmOption;
+    public struct UIActions
+    {
+        private @InputActions m_Wrapper;
+        public UIActions(@InputActions wrapper) { m_Wrapper = wrapper; }
+        public InputAction @NavigateMenu => m_Wrapper.m_UI_NavigateMenu;
+        public InputAction @ConfirmOption => m_Wrapper.m_UI_ConfirmOption;
+        public InputActionMap Get() { return m_Wrapper.m_UI; }
+        public void Enable() { Get().Enable(); }
+        public void Disable() { Get().Disable(); }
+        public bool enabled => Get().enabled;
+        public static implicit operator InputActionMap(UIActions set) { return set.Get(); }
+        public void SetCallbacks(IUIActions instance)
+        {
+            if (m_Wrapper.m_UIActionsCallbackInterface != null)
+            {
+                @NavigateMenu.started -= m_Wrapper.m_UIActionsCallbackInterface.OnNavigateMenu;
+                @NavigateMenu.performed -= m_Wrapper.m_UIActionsCallbackInterface.OnNavigateMenu;
+                @NavigateMenu.canceled -= m_Wrapper.m_UIActionsCallbackInterface.OnNavigateMenu;
+                @ConfirmOption.started -= m_Wrapper.m_UIActionsCallbackInterface.OnConfirmOption;
+                @ConfirmOption.performed -= m_Wrapper.m_UIActionsCallbackInterface.OnConfirmOption;
+                @ConfirmOption.canceled -= m_Wrapper.m_UIActionsCallbackInterface.OnConfirmOption;
+            }
+            m_Wrapper.m_UIActionsCallbackInterface = instance;
+            if (instance != null)
+            {
+                @NavigateMenu.started += instance.OnNavigateMenu;
+                @NavigateMenu.performed += instance.OnNavigateMenu;
+                @NavigateMenu.canceled += instance.OnNavigateMenu;
+                @ConfirmOption.started += instance.OnConfirmOption;
+                @ConfirmOption.performed += instance.OnConfirmOption;
+                @ConfirmOption.canceled += instance.OnConfirmOption;
+            }
+        }
+    }
+    public UIActions @UI => new UIActions(this);
     private int m_GamepadSchemeIndex = -1;
     public InputControlScheme GamepadScheme
     {
@@ -462,5 +555,10 @@ public partial class @InputActions : IInputActionCollection2, IDisposable
         void OnScroll(InputAction.CallbackContext context);
         void OnNextCard(InputAction.CallbackContext context);
         void OnPrevCard(InputAction.CallbackContext context);
+    }
+    public interface IUIActions
+    {
+        void OnNavigateMenu(InputAction.CallbackContext context);
+        void OnConfirmOption(InputAction.CallbackContext context);
     }
 }

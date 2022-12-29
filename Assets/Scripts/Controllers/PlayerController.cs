@@ -22,6 +22,9 @@ public class PlayerController : MonoBehaviour
     private Command useCardButton;
     private Command changeCardButton;
 
+    private Command navigateMenuButton;
+    private Command confirmOptionButton;
+
     private Vector2 movingDirection;
 
     public bool isGamepad;
@@ -53,6 +56,9 @@ public class PlayerController : MonoBehaviour
         dashButton = new DashCommand(playerMovement);
         useCardButton = new UseCardCommand(playerActions);
         changeCardButton = new ChangeCardCommand();
+
+        navigateMenuButton = new NagivateMenuCommand();
+        confirmOptionButton = new ConfirmOptionCommand();
     }
 
     private void OnEnable() 
@@ -64,6 +70,9 @@ public class PlayerController : MonoBehaviour
         inputActions.Player.PrevCard.performed += context => changeCardButton.ExecuteWithParameters(-1);
         inputActions.Player.Scroll.performed += context => changeCardButton.ExecuteWithParameters(inputActions.Player.Scroll.ReadValue<Vector2>()[1]);
 
+        inputActions.UI.NavigateMenu.performed += context => navigateMenuButton.ExecuteWithParameters(inputActions.UI.NavigateMenu.ReadValue<Vector2>());
+        inputActions.UI.ConfirmOption.performed += context => confirmOptionButton.Execute();
+
         inputActions.Player.Movement.Enable();
         inputActions.Player.Aim.Enable();
         inputActions.Player.Dash.Enable();
@@ -71,6 +80,11 @@ public class PlayerController : MonoBehaviour
         inputActions.Player.Scroll.Enable();
         inputActions.Player.NextCard.Enable();
         inputActions.Player.PrevCard.Enable();
+
+        // UI navigation is only enabled when we open up any UI
+        inputActions.UI.NavigateMenu.Enable();
+        inputActions.UI.ConfirmOption.Enable();
+        inputActions.UI.Disable();
 
         // Subscribe graphics to movement events
         PlayerMovement.dashEvent += delegate { playerGraphics.SetAnimatorTrigger("dash"); };
@@ -84,6 +98,9 @@ public class PlayerController : MonoBehaviour
         inputActions.Player.UseCard.Disable();
         inputActions.Player.NextCard.Disable();
         inputActions.Player.PrevCard.Disable();
+
+        inputActions.UI.NavigateMenu.Disable();
+        inputActions.UI.ConfirmOption.Disable();
 
         PlayerMovement.dashEvent -= delegate { playerGraphics.SetAnimatorTrigger("dash"); };
     }
@@ -156,5 +173,17 @@ public class PlayerController : MonoBehaviour
     private void LevelUp()
     {
         levelUpEvent?.Invoke();
+    }
+
+    public void ToggleUIInput(bool setActive)
+    {
+        if(setActive)
+        {
+            inputActions.UI.Enable();
+        }
+        else
+        {
+            inputActions.UI.Disable();
+        }
     }
 }
