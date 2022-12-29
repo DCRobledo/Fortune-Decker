@@ -38,6 +38,9 @@ public class LevelUpUI : MonoBehaviour
 
     private void OnEnable() 
     {
+        // Pause game
+        GameController.instance.Pause();
+
         // Activate gamepad input for UI
         PlayerController.instance.ToggleUIInput(true);
 
@@ -62,6 +65,10 @@ public class LevelUpUI : MonoBehaviour
 
     private void OnDisable() 
     {
+        // Unpause game
+        GameController.instance.UnPause();
+
+        // Deactivate gamepad input for UI
         PlayerController.instance.ToggleUIInput(false);
     }
 

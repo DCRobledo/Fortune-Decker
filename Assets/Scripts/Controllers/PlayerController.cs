@@ -108,7 +108,7 @@ public class PlayerController : MonoBehaviour
     private void Update() 
     {
         // Rotate aim point
-        if(!isGamepad || !IsGamepadOnDeadZone())
+        if(!GameController.instance.IsGamePaused() && (!isGamepad || !IsGamepadOnDeadZone()))
         {
             Vector2 aimDirection = GetAimDirection(true);
 
