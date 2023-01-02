@@ -10,11 +10,14 @@ public class UIController : MonoBehaviour
 
     private Canvas rootCanvas;
     
+    // This list registers all the references to the UIs' objects in the scene
     [SerializeField]
     private List<GameUI> UIList = new List<GameUI>();
 
+    // This dictionary connects each UI with its type, it is used to search for specific UIs
     private Dictionary<UIType, UIPage> UIDictionary = new Dictionary<UIType, UIPage>();
 
+    // This stack controls which UIs are active in the game
     private Stack<UIPage> UIStack = new Stack<UIPage>();
 
 
