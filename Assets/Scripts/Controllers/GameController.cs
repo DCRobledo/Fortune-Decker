@@ -23,7 +23,7 @@ public class GameController : MonoBehaviour
         if(UI)
         {
             // Check for toggle
-            if(UIController.instance.IsUIActive(UIType.PAUSE))
+            if(isGamePaused)
             {
                 UnPause(true);
             }
@@ -31,7 +31,7 @@ public class GameController : MonoBehaviour
             else
             {
                 // Show pause UI
-                UIController.instance.ToggleUI(UIType.PAUSE, true);
+                UIController.instance.PushPage(UIType.PAUSE);
 
                 // Pause game loop
                 PauseGameLoop(true);
@@ -50,10 +50,10 @@ public class GameController : MonoBehaviour
         if(UI)
         {
             // Hide pause UI
-            UIController.instance.ToggleUI(UIType.PAUSE, false);
+            UIController.instance.PopPage();
         }
 
-        if(!UIController.instance.IsUIActive(UIType.LEVEL_UP))
+        if(!isGamePaused)
         {
             // Unpause game loop
             PauseGameLoop(false);

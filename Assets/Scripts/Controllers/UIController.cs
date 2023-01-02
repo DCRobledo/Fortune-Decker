@@ -1,68 +1,145 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.EventSystems;
 
+[RequireComponent(typeof(Canvas))]
 public class UIController : MonoBehaviour
 {
     public static UIController instance;
 
+    private Canvas rootCanvas;
+    
     [SerializeField]
-    private GameObject HUD;
+    private List<GameUI> UIList = new List<GameUI>();
 
-    [SerializeField]
-    private GameObject levelUpUI;
+    private Dictionary<UIType, UIPage> UIDictionary = new Dictionary<UIType, UIPage>();
 
-    [SerializeField]
-    private GameObject pauseUI;
-
-    private Dictionary<UIType, GameObject> UIDictionary = new Dictionary<UIType, GameObject>();
+    private Stack<UIPage> UIStack = new Stack<UIPage>();
 
 
     private void Awake() 
     {
         instance = this;
+
+        rootCanvas = this.GetComponent<Canvas>();
     }
 
     private void Start() 
     {
-        UIDictionary.Add(UIType.HUD, HUD);
-        UIDictionary.Add(UIType.LEVEL_UP, levelUpUI);
-        UIDictionary.Add(UIType.PAUSE, pauseUI);
+        // Initialize the stack and populate the dictionary
+        for(int i = 0; i < UIList.Count; i++)
+        {
+            UIDictionary.Add(UIList[i].type, UIList[i].page);
+
+            if(UIList[i].activateOnStart)
+            {
+                PushPage(UIList[i].page);
+            }
+        }
     }
 
     private void OnEnable() 
     {
-        PlayerController.levelUpEvent += delegate { ToggleUI(UIType.LEVEL_UP, true); };
+        PlayerController.levelUpEvent += delegate { PushPage(UIType.LEVEL_UP); };
     }
 
     private void OnDisable() 
     {   
-        PlayerController.levelUpEvent -= delegate { ToggleUI(UIType.LEVEL_UP, true); };
+        PlayerController.levelUpEvent -= delegate { PushPage(UIType.LEVEL_UP); };
+    }
+
+    private void OnCancel()
+    {
+        if (rootCanvas.enabled && rootCanvas.gameObject.activeInHierarchy)
+        {
+            if (UIStack.Count != 0)
+            {
+                PopPage();
+            }
+        }
     }
 
 
-    public void ToggleUI(UIType UI, bool setActive)
+    public void PushPage(UIType type)
     {
-        if(UIDictionary.ContainsKey(UI) && UIDictionary[UI] != null)
+        UIPage page = GetUIPage(type);
+
+        if(page != null)
         {
-            UIDictionary[UI].SetActive(setActive);
+            PushPage(page);
+        }
+    }
+
+    public void PushPage(UIPage page)
+    {
+        page.gameObject.SetActive(true);
+
+        page.Enter();
+
+        if(UIStack.Count > 0)
+        {
+            UIPage currentPage = UIStack.Peek();
+
+            if(currentPage.ShouldExitOnNewPage())
+            {
+                currentPage.Exit();
+            }
+        }
+
+        UIStack.Push(page);
+    }
+
+    public void PopPage()
+    {
+        if(UIStack.Count > 1)
+        {
+            UIPage page = UIStack.Pop();
+
+            page.Exit();
+
+            page.gameObject.SetActive(false);
+
+
+            UIPage currentPage = UIStack.Peek();
+
+            if(currentPage.ShouldExitOnNewPage())
+            {
+                currentPage.Exit();
+
+                currentPage.gameObject.SetActive(false);
+            }
         }
 
         else
         {
-            Debug.LogWarning($"[WARNING]: {UI} doesn't exists in the UI Dictionary");
+            Debug.LogWarning("[WARNING]: You are trying to pop a page but the UI stack only contains one page!");
         }
     }
 
-    public bool IsUIActive(UIType UI)
+
+    public UIPage GetUIPage(UIType type)
     {
-        if(UIDictionary.ContainsKey(UI) && UIDictionary[UI] != null)
+        if(UIDictionary.ContainsKey(type))
         {
-            return UIDictionary[UI].activeInHierarchy;
+            return UIDictionary[type];
         }
 
-        Debug.LogWarning($"[WARNING]: {UI} doesn't exists in the UI Dictionary");
-        
-        return false;
+        else
+        {
+            Debug.LogWarning($"[WARNING]: You are trying to access {type.ToString()}, but that UI is not registered!");
+
+            return null;
+        }
+    }
+
+    public bool IsPageInStack(UIPage page)
+    {
+        return UIStack.Contains(page);
+    }
+
+    public bool IsPageOnTopOfStack(UIPage page)
+    {
+        return UIStack.Count > 0 && page == UIStack.Peek();
     }
 }
