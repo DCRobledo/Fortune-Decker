@@ -18,44 +18,38 @@ public class GameController : MonoBehaviour
     }
 
 
-    public void Pause(bool UI = false)
+    public void Pause(bool showUI = false)
     {
-        if(UI)
+        // Check for toggle
+        if(UIController.instance.IsPageOnTopOfStack(UIType.PAUSE))
         {
-            // Check for toggle
-            if(isGamePaused)
-            {
-                UnPause(true);
-            }
-
-            else
-            {
-                // Show pause UI
-                UIController.instance.PushPage(UIType.PAUSE);
-
-                // Pause game loop
-                PauseGameLoop(true);
-            }
+            UnPause();
         }
 
-        else
+        else 
         {
             // Pause game loop
             PauseGameLoop(true);
+
+            // Show pause UI
+            if(showUI)
+            {
+                UIController.instance.PushPage(UIType.PAUSE);
+            }
         }
     }
 
-    public void UnPause(bool UI = false)
+    public void UnPause()
     {
-        if(UI)
+        if(UIController.instance.IsPageOnTopOfStack(UIType.PAUSE))
         {
             // Hide pause UI
             UIController.instance.PopPage();
         }
 
-        if(!isGamePaused)
+        // Unpause game loop
+        if(!UIController.instance.IsUIActive())
         {
-            // Unpause game loop
             PauseGameLoop(false);
         }
     }

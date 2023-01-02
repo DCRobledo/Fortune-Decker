@@ -34,7 +34,7 @@ public class UIController : MonoBehaviour
 
             if(UIList[i].activateOnStart)
             {
-                PushPage(UIList[i].page);
+                PushPage(UIList[i].type);
             }
         }
     }
@@ -65,29 +65,24 @@ public class UIController : MonoBehaviour
     {
         UIPage page = GetUIPage(type);
 
-        if(page != null)
+        if(page != null && !UIStack.Contains(page))
         {
-            PushPage(page);
-        }
-    }
+            page.gameObject.SetActive(true);
 
-    public void PushPage(UIPage page)
-    {
-        page.gameObject.SetActive(true);
+            page.Enter();
 
-        page.Enter();
-
-        if(UIStack.Count > 0)
-        {
-            UIPage currentPage = UIStack.Peek();
-
-            if(currentPage.ShouldExitOnNewPage())
+            if(UIStack.Count > 0)
             {
-                currentPage.Exit();
-            }
-        }
+                UIPage currentPage = UIStack.Peek();
 
-        UIStack.Push(page);
+                if(currentPage.ShouldExitOnNewPage())
+                {
+                    currentPage.Exit();
+                }
+            }
+
+            UIStack.Push(page);
+        }
     }
 
     public void PopPage()
@@ -99,16 +94,6 @@ public class UIController : MonoBehaviour
             page.Exit();
 
             page.gameObject.SetActive(false);
-
-
-            UIPage currentPage = UIStack.Peek();
-
-            if(currentPage.ShouldExitOnNewPage())
-            {
-                currentPage.Exit();
-
-                currentPage.gameObject.SetActive(false);
-            }
         }
 
         else
@@ -133,13 +118,39 @@ public class UIController : MonoBehaviour
         }
     }
 
-    public bool IsPageInStack(UIPage page)
+    public bool IsPageInStack(UIType type)
     {
-        return UIStack.Contains(page);
+        if(UIDictionary.ContainsKey(type))
+        {
+            return UIStack.Contains(UIDictionary[type]);
+        }
+
+        else
+        {
+            Debug.LogWarning($"[WARNING]: You are trying to access {type.ToString()}, but that UI is not registered!");
+
+            return false;
+        }
     }
 
-    public bool IsPageOnTopOfStack(UIPage page)
+    public bool IsPageOnTopOfStack(UIType type)
     {
-        return UIStack.Count > 0 && page == UIStack.Peek();
+        if(UIDictionary.ContainsKey(type))
+        {
+            return UIStack.Count > 0 && UIDictionary[type] == UIStack.Peek();
+        }
+
+        else
+        {
+            Debug.LogWarning($"[WARNING]: You are trying to access {type.ToString()}, but that UI is not registered!");
+
+            return false;
+        }
+        
+    }
+
+    public bool IsUIActive()
+    {
+        return UIStack.Count > 1;
     }
 }
