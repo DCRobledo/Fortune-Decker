@@ -34,6 +34,16 @@ public class CardController : MonoBehaviour
         ShuffleDeck();
     }
 
+    private void OnEnable() 
+    {
+        PlayerActions.cardUsedEvent += UpdateActiveCardChargesText;
+    }
+
+    private void OnDisable() 
+    {
+        PlayerActions.cardUsedEvent -= UpdateActiveCardChargesText;
+    }
+
 
     private void InitializeDeck()
     {
@@ -67,6 +77,7 @@ public class CardController : MonoBehaviour
         ReFillHand();
     }
 
+
     private void AddCardToDeck(int target = -1)
     {
         // Get the card data
@@ -95,9 +106,7 @@ public class CardController : MonoBehaviour
             cardAddedEvent?.Invoke(newCard);
 
             // Discard active card
-            GetActiveCard().Discard();
-
-            ReFillHand();
+            DiscardActiveCard();
         }
     }
 
@@ -117,6 +126,7 @@ public class CardController : MonoBehaviour
 
         return newCard;
     }
+
 
     private void ClearDiscards()
     {
@@ -139,10 +149,12 @@ public class CardController : MonoBehaviour
         for (int i = 0; i < deck.Count && i < 3; i++) 
         {
             // Instantiate CardGO
-            GameObject handCard = GameObject.Instantiate(cardPrefab, parent:hand.transform);
+            GameObject handCard = GameObject.Instantiate(cardPrefab, hand.transform);
 
             // Import its properties
             handCard.GetComponent<CardGO>().ImportProperties(deck[i].GetData());
+
+            UpdateActiveCardChargesText(deck[i]);
 
             // Set its transform
             handCard.transform.SetAsFirstSibling();
@@ -150,6 +162,7 @@ public class CardController : MonoBehaviour
             handCard.transform.localRotation = Quaternion.Euler(0, 0, i * 5);
         }
     }
+
 
     public void DiscardActiveCard() 
     {   
@@ -165,14 +178,14 @@ public class CardController : MonoBehaviour
         // Remove card from hand
         Destroy(hand.transform.GetChild(0).gameObject);
 
-        // Refill hand
-        ReFillHand();
-
         // Shuffle deck if needed
         if(IsDeckEmpty())
         {
             ShuffleDeck();
         }
+
+        // Refill hand
+        ReFillHand();
             
         activeCardSwitchedEvent?.Invoke(GetActiveCard());
     }
@@ -224,9 +237,20 @@ public class CardController : MonoBehaviour
         deck[newIndex] = tmp;
     }
 
+    private void UpdateActiveCardChargesText(Card card)
+    {
+        GetActiveCardGO().UpdateChargesText(card.GetUsagesCount(), card.GetData().maxUsages);
+    }
+
+
     public Card GetActiveCard()
     {
         return deck[0];
+    }
+
+    public CardGO GetActiveCardGO()
+    {
+        return hand.transform.GetChild(hand.transform.childCount - 1).GetComponent<CardGO>();
     }
 
     public int GetNumOfCards() 

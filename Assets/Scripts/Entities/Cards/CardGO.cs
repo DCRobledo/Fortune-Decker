@@ -2,20 +2,55 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using TMPro;
 
 public class CardGO : MonoBehaviour
 {
-    private string description;
-    private int maxUsages;
+    [SerializeField]
+    private TextMeshProUGUI chargesText;
 
-    public void ImportProperties (CardSO cardSO) 
+    private string description;
+
+
+    public void ImportProperties(CardSO cardSO) 
     {
         this.description = cardSO.description;
-        this.maxUsages = cardSO.maxUsages;
+
+        UpdateChargesText(cardSO.maxUsages);
 
         this.GetComponent<Image>().sprite = cardSO.cardSprite;
     }
 
-    public string GetDescription() { return this.description; }
-    public int GetMaxUsages() { return this.maxUsages; }
+
+    public void UpdateChargesText(int maxUsages)
+    {
+        if(maxUsages > 1)
+        {
+            chargesText.text = $"{maxUsages} charges";
+        }
+
+        else
+        {
+            chargesText.text = "";
+        }
+    }
+
+    public void UpdateChargesText(int usagesCount, int maxUsages)
+    {
+        if(maxUsages > 1)
+        {
+            chargesText.text = $"{usagesCount}/{maxUsages}";
+        }
+
+        else
+        {
+            chargesText.text = "";
+        }
+    }
+
+
+    public string GetDescription() 
+    { 
+        return this.description;
+    }
 }

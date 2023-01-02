@@ -8,8 +8,8 @@ public class GameController : MonoBehaviour
 
     private bool isGamePaused;
 
-    public Action pauseEvent;
-    public Action unPauseEvent;
+    public static Action pauseEvent;
+    public static Action unPauseEvent;
 
 
     private void Awake() 

@@ -14,9 +14,6 @@ public class HUD : MonoBehaviour
     private float experienceBarMaxHeight;
 
     [SerializeField]
-    private TextMeshProUGUI cardsUsages;
-
-    [SerializeField]
     private TextMeshProUGUI numOfCards;
 
     [SerializeField]
@@ -40,21 +37,11 @@ public class HUD : MonoBehaviour
     private void OnEnable() 
     {
         CardController.cardAddedEvent += delegate { UpdateNumOfCards(); };
-        CardController.cardAddedEvent += UpdateCardUsages;
-
-        CardController.activeCardSwitchedEvent += UpdateCardUsages;
-
-        PlayerActions.cardUsedEvent += UpdateCardUsages;
     }
 
     private void OnDisable() 
     {
         CardController.cardAddedEvent -= delegate { UpdateNumOfCards(); };
-        CardController.cardAddedEvent -= UpdateCardUsages;
-
-        CardController.activeCardSwitchedEvent -= UpdateCardUsages;
-
-        PlayerActions.cardUsedEvent -= UpdateCardUsages;
     }
 
 
@@ -74,11 +61,6 @@ public class HUD : MonoBehaviour
     public void UpdateNumOfCards() 
     {
         numOfCards.text = $"{CardController.instance.GetNumOfCards()}";
-    }
-
-    public void UpdateCardUsages(Card card) 
-    {
-        cardsUsages.text = $"{card.GetUsagesCount()}/{card.GetData().maxUsages}";
     }
 
     public void UpdateExperienceBar() 

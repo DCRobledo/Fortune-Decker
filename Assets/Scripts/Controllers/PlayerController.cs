@@ -93,8 +93,8 @@ public class PlayerController : MonoBehaviour
         PlayerMovement.dashEvent += delegate { playerGraphics.SetAnimatorTrigger("dash"); };
 
         // Subscribe pause and unpause events
-        GameController.instance.pauseEvent += DisableInput;
-        GameController.instance.unPauseEvent += EnableInput;
+        GameController.pauseEvent += DisableInput;
+        GameController.unPauseEvent += EnableInput;
     }
 
     private void EnableInput()
@@ -115,8 +115,8 @@ public class PlayerController : MonoBehaviour
 
         PlayerMovement.dashEvent -= delegate { playerGraphics.SetAnimatorTrigger("dash"); };
 
-        GameController.instance.pauseEvent -= DisableInput;
-        GameController.instance.unPauseEvent -= EnableInput;
+        GameController.pauseEvent -= DisableInput;
+        GameController.unPauseEvent -= EnableInput;
     }
 
     private void DisableInput()
