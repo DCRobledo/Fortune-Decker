@@ -12,18 +12,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e1f74c82e4af76d4d9c686bf9862c9e2, type: 3}
   m_Name: regular_shot_01
   m_EditorClassIdentifier: 
-  description: Regular Shot 01
+  description: Basic attack
   cardType: 0
   rarity: 0
   level: 1
-  damage: 20
-  maxUsages: 5
-  cooldown: 1
+  damage: 10
+  maxUsages: 4
+  cooldown: 0.2
   cardSprite: {fileID: 21300000, guid: 3a3d9695349b0704fbae0a2de94ec30e, type: 3}
   projectiles: 1
   angle: 0
   speed: 1
   range: 2
-  isPiercing: 0
-  projectileSprite: {fileID: 0}
-  projectilePrefab: {fileID: 0}
+  pierceCharges: 0
+  burstDuration: 0
+  projectileSprite: {fileID: 21300000, guid: c5f746e6da5f1304a93f75532ef6b0a1, type: 3}
+  projectilePrefab: {fileID: 77125345702700636, guid: f746c9ee4765e7d4a8b61e3f6890e9ed, type: 3}

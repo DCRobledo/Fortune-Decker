@@ -226,4 +226,9 @@ public class PlayerController : MonoBehaviour
     {
         return this.lifes;
     }
+
+    public Transform GetPlayerTransform()
+    {
+        return player.transform;
+    }
 }

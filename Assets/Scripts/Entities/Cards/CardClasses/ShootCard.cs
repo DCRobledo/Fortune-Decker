@@ -15,7 +15,9 @@ public class ShootCard : Card
 
     public override void Execute()
     {
-        Debug.Log("ShootCard");
+        GameObject projectile = GameObject.Instantiate(GetData().projectilePrefab, PlayerController.instance.GetPlayerTransform());
+
+        projectile.GetComponent<ProjectileMovement>().SetTargetDirection(PlayerController.instance.GetAimDirection());
 
         base.Execute();
     }

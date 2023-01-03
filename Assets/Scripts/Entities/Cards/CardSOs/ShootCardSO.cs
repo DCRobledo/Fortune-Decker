@@ -16,7 +16,11 @@ public class ShootCardSO : CardSO
     
     public ProjectileRange range;
 
-    public bool isPiercing;
+    [Range(0, 10)]
+    public int pierceCharges;
+
+    [Range(0f, 3f)]
+    public float burstDuration;
 
     public Sprite projectileSprite;
 
