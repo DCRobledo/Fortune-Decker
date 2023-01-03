@@ -15,17 +15,22 @@ public class ShootCard : Card
 
     public override void Execute()
     {
-        // Instantiate the projectile
-        GameObject projectile = GameObject.Instantiate(GetData().projectilePrefab, PlayerController.instance.GetPlayerTransform());
+        for(int i = 0; i < GetData().projectiles; i++)
+        {
+            // Instantiate the projectile
+            GameObject projectile = GameObject.Instantiate(GetData().projectilePrefab, PlayerController.instance.GetPlayerTransform());
 
-        // Change its sprite
-        projectile.GetComponent<SpriteRenderer>().sprite = GetData().projectileSprite;
+            // Change its sprite
+            projectile.GetComponent<SpriteRenderer>().sprite = GetData().projectileSprite;
 
-        // Initialize its components
-        projectile.GetComponent<ProjectileMovement>().Init(PlayerController.instance.GetAimDirection());
-        projectile.GetComponent<ProjectileCollisions>().Init(true, GetData().pierceCharges);
+            // Initialize its components
+            projectile.GetComponent<ProjectileCollisions>().Init(true, GetData().pierceCharges);
 
-        base.Execute();
+            Vector3 targetDirection = Quaternion.Euler(0, 0, GetData().angle * (i - 1)) * PlayerController.instance.GetAimDirection();
+            projectile.GetComponent<ProjectileMovement>().Init(targetDirection);
+
+            base.Execute();
+        }
     }
 
 
