@@ -6,7 +6,14 @@ public class ProjectileMovement : EntityMovement
 {
     private Vector2 targetDirection;
 
-    public void Start()
+
+    public void Init(Vector2 targetDirection)
+    {
+        this.targetDirection = targetDirection;
+    }
+
+
+    private void Start()
     {
         // Set rotation based on target direction
         transform.localRotation = Quaternion.Euler(0, 0, Mathf.Atan(targetDirection.y / targetDirection.x) * Mathf.Rad2Deg);
@@ -26,10 +33,5 @@ public class ProjectileMovement : EntityMovement
 
         // Move
         base.Move(targetDirection.x, targetDirection.y);
-    }
-
-    public void SetTargetDirection(Vector2 targetDirection)
-    {
-        this.targetDirection = targetDirection;
     }
 }

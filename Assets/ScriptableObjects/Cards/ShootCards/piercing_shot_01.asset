@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1f74c82e4af76d4d9c686bf9862c9e2, type: 3}
+  m_Name: piercing_shot_01
+  m_EditorClassIdentifier: 
+  description: Can go through enemies
+  cardType: 0
+  rarity: 0
+  level: 1
+  damage: 5
+  maxUsages: 3
+  cooldown: 0.25
+  cardSprite: {fileID: 21300000, guid: ada44ee98468d144896319d940840b1e, type: 3}
+  projectiles: 1
+  angle: 0
+  speed: 2
+  range: 3
+  pierceCharges: 1
+  burstDuration: 0
+  projectileSprite: {fileID: 21300000, guid: 0327dc6570b8278429ba53bc424bd4af, type: 3}
+  projectilePrefab: {fileID: 77125345702700636, guid: f746c9ee4765e7d4a8b61e3f6890e9ed, type: 3}

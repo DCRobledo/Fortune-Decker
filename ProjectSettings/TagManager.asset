@@ -6,6 +6,7 @@ TagManager:
   tags:
   - Level
   - Projectile
+  - Enemy
   layers:
   - Default
   - TransparentFX
