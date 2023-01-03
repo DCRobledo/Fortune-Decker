@@ -10,22 +10,22 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e1f74c82e4af76d4d9c686bf9862c9e2, type: 3}
-  m_Name: burst_01
+  m_Name: shotgun_shot_03
   m_EditorClassIdentifier: 
-  description: Shoots a continous blast of attacks
+  description: Short-ranged quick attack
   cardType: 0
-  rarity: 1
+  rarity: 0
   level: 1
   damage: 10
   maxUsages: 3
   cooldown: 0.35
-  cardSprite: {fileID: 21300000, guid: 60591eda62828064a9c14b238b5875a9, type: 3}
+  cardSprite: {fileID: 21300000, guid: 5d7e80c584403c74ea19340a47a265a8, type: 3}
   projectiles: 1
   angle: 0
   speed: 2
   range: 2
   pierceCharges: 0
-  burstDuration: 1
-  delayBetweenProjectiles: 0.2
+  burstDuration: 0.4
+  delayBetweenProjectiles: 0.1
   projectileSprite: {fileID: 21300000, guid: b2a3aab8318d66b45834c9e2120b1fba, type: 3}
   projectilePrefab: {fileID: 77125345702700636, guid: f746c9ee4765e7d4a8b61e3f6890e9ed, type: 3}

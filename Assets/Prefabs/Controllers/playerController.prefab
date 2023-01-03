@@ -99,6 +99,30 @@ MonoBehaviour:
       m_Calls: []
     m_ActionId: b8732472-5840-4fce-919b-107ec1f21952
     m_ActionName: Player/Aim[/XInputControllerWindows/rightStick,/Mouse/position]
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 161be342-c83d-44dc-b55d-0d1c46c3d203
+    m_ActionName: Player/Scroll[/Mouse/scroll]
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 462c9168-7bf5-43f3-ad28-98d37d23e79e
+    m_ActionName: Player/NextCard
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 060abb2f-80fe-455e-b2e1-c445d3dcf010
+    m_ActionName: Player/PrevCard
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 3a88cd4d-4399-4d89-b860-b8c167155d40
+    m_ActionName: Player/Pause[/Keyboard/escape]
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: cbf9e781-41b3-44c0-9794-a2b4fb2762a5
+    m_ActionName: UI/NavigateMenu
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 04b891b4-389a-4eed-b3e1-83d9bece35bd
+    m_ActionName: UI/ConfirmOption
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: KeyboardMouse
   m_DefaultActionMap: Player
