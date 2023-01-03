@@ -4,5 +4,5 @@ using UnityEngine;
 
 public interface IEnemyFactory 
 {
-	public IEnemy CreateEnemy();
+	public EnemySO CreateEnemy();
 }

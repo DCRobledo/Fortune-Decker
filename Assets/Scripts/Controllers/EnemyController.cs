@@ -6,7 +6,11 @@ public class EnemyController : MonoBehaviour
 {
 	public static EnemyController instance;
 
+	[SerializeField]
+    private GameObject enemyPrefab;
+
 	IEnemyFactory enemyFactory;
+	List<GameObject> enemiesInGame;
 
     private void Awake() 
     {
@@ -15,12 +19,14 @@ public class EnemyController : MonoBehaviour
     }
 
 	private void Start() {
-		enemyFactory = new BasicEnemyFactory();
+		enemyFactory = new SkullEnemyFactory();
 	}
 
 	public void SpawnEnemy()
 	{
 		Debug.Log("EnemyController: SpawnEnemy");
-		enemyFactory.CreateEnemy();
+		GameObject enemyInstantiated = (Instantiate(enemyPrefab));
+		enemiesInGame.Add(enemyInstantiated);
+		enemyInstantiated.GetComponent<EnemyGO>().ImportProperties(enemyFactory.CreateEnemy());
 	}
 }

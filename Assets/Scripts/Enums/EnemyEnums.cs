@@ -1,18 +1,20 @@
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
-
-public class EnemyEnums : MonoBehaviour
+public enum EnemyType
 {
-    // Start is called before the first frame update
-    void Start()
-    {
-        
-    }
+    SKULL,
+    DEMON
+}
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
+public enum EnemySpecialAbilities
+{
+    SPAWN_ENEMIES,
+    DASH,
+    HEAL,
+    NONE
+}
+
+public enum EnemySpeed 
+{
+    SLOW,
+    MEDIUM,
+    FAST
 }
