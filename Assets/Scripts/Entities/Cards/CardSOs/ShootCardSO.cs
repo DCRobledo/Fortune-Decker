@@ -22,6 +22,9 @@ public class ShootCardSO : CardSO
     [Range(0f, 3f)]
     public float burstDuration;
 
+    [Range(0f, 1f)]
+    public float delayBetweenProjectiles;
+
     public Sprite projectileSprite;
 
     public GameObject projectilePrefab;
