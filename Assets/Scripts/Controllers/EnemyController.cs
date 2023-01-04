@@ -25,6 +25,7 @@ public class EnemyController : MonoBehaviour
 	public void SpawnEnemy()
 	{
 		Debug.Log("EnemyController: SpawnEnemy");
+		//ALL SPAWNING AND ENEMY ASSIGNATION SHOULD BE DONE IN FACTORY
 		GameObject enemyInstantiated = (Instantiate(enemyPrefab));
 		enemiesInGame.Add(enemyInstantiated);
 		enemyInstantiated.GetComponent<EnemyGO>().ImportProperties(enemyFactory.CreateEnemy());

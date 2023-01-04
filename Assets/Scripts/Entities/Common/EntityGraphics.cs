@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class EntityGraphics : MonoBehaviour
 {
-    private Animator animator;
+    protected Animator animator;
 
     private void Awake() 
     {

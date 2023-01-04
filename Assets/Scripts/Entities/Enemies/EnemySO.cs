@@ -22,6 +22,4 @@ public class EnemySO : ScriptableObject
 
     [Range(0, 100)]
     public int damage;
-
-    public Sprite enemySprite;
 }
