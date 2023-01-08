@@ -18,9 +18,9 @@ public enum CardRarity
 
 public enum ProjectileSpeed 
 {
-    SLOW,
-    MEDIUM,
-    FAST
+    SLOW = 5,
+    MEDIUM = 15,
+    FAST = 30
 }
 
 public enum ProjectileRange 

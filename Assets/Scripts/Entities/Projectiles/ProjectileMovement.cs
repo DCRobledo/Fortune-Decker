@@ -7,9 +7,10 @@ public class ProjectileMovement : EntityMovement
     private Vector2 targetDirection;
 
 
-    public void Init(Vector2 targetDirection)
+    public void Init(Vector2 targetDirection, int speed)
     {
         this.targetDirection = targetDirection;
+        this.speed = speed;
     }
 
 

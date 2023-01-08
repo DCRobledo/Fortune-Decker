@@ -41,7 +41,7 @@ public class ShootCard : Card
                 projectile.GetComponent<ProjectileCollisions>().Init(true, GetData().pierceCharges);
 
                 Vector3 targetDirection = Quaternion.Euler(0, 0, GetData().angle * (i - 1)) * PlayerController.instance.GetAimDirection();
-                projectile.GetComponent<ProjectileMovement>().Init(targetDirection);
+                projectile.GetComponent<ProjectileMovement>().Init(targetDirection, (int) GetData().speed);
             }
         }
 
