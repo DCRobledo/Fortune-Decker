@@ -46,5 +46,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   availableCards:
   - {fileID: 11400000, guid: 9092355d57563774c827a11bde092697, type: 2}
-  - {fileID: 11400000, guid: 8f2bd75e2a0b15b4d9bc5381d49b2e8a, type: 2}
-  - {fileID: 11400000, guid: 0c772d84fd29d6040982ea6b4b727161, type: 2}
+  - {fileID: 11400000, guid: 5d89ea3dae17adb469c408330629481b, type: 2}
+  - {fileID: 11400000, guid: 488c496342de13341af99a03e55da79e, type: 2}
+  - {fileID: 11400000, guid: 50c339a4a6270c244be1421599b05f86, type: 2}
+  - {fileID: 11400000, guid: 659bf4c0801fac44ba2d01037e98dd4e, type: 2}
+  - {fileID: 11400000, guid: db77996093e1ada47a063cc922d928b3, type: 2}

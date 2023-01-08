@@ -1,5 +1,5 @@
 using System;
-using System.Collections.Generic;
+using System.Collections;
 using UnityEngine;
 
 public class GameController : MonoBehaviour
@@ -10,6 +10,9 @@ public class GameController : MonoBehaviour
 
     public static Action pauseEvent;
     public static Action unPauseEvent;
+
+    [SerializeField]
+    private GameObject coroutineHandlerPrefab;
 
 
     private void Awake() 
@@ -79,5 +82,16 @@ public class GameController : MonoBehaviour
     public bool IsGamePaused()
     {
         return this.isGamePaused;
+    }
+
+    public CoroutineHandler CreateCoroutineHandler(IEnumerator coroutine, float duration)
+    {
+        GameObject coroutineHandler = GameObject.Instantiate(coroutineHandlerPrefab, this.transform);
+
+        CoroutineHandler coroutineComponent = coroutineHandler.GetComponent<CoroutineHandler>();
+
+        coroutineComponent.RunCoroutine(coroutine, duration);
+
+        return coroutineComponent;
     }
 }

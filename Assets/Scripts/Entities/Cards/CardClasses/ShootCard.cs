@@ -1,4 +1,4 @@
-using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -6,6 +6,9 @@ using UnityEngine;
 [System.Serializable]
 public class ShootCard : Card
 {
+    private CoroutineHandler burstHandler;
+
+
     public ShootCard(CardSO dataSO)
     {
         this.dataSO = dataSO;
@@ -16,36 +19,57 @@ public class ShootCard : Card
 
     public override void Execute()
     {
-        // Check if we need a handler
-        if(GetData().burstDuration > 0)
-        {
-            if(BurstHandler.instance.IsActive())
-            {
-                return;
-            }
+        Debug.Log(burstHandler == null);
 
-            BurstHandler.instance.HandleBurst(GetData());
+        if(GetData().burstDuration > 0 && burstHandler == null)
+        {
+            burstHandler = GameController.instance.CreateCoroutineHandler(Burst(), GetData().burstDuration);
         }
 
         else
         {
             for(int i = 0; i < GetData().projectiles; i++)
             {
-                // Instantiate the projectile
-                GameObject projectile = GameObject.Instantiate(GetData().projectilePrefab, PlayerController.instance.GetPlayerTransform());
-
-                // Change its sprite
-                projectile.GetComponent<SpriteRenderer>().sprite = GetData().projectileSprite;
-
-                // Initialize its components
-                projectile.GetComponent<ProjectileCollisions>().Init(true, GetData().pierceCharges);
-
-                Vector3 targetDirection = Quaternion.Euler(0, 0, GetData().angle * (i - 1)) * PlayerController.instance.GetAimDirection();
-                projectile.GetComponent<ProjectileMovement>().Init(targetDirection, (int) GetData().speed, (int) GetData().range);
+                Shoot(i);
             }
         }
 
         base.Execute();
+    }
+
+    private void Shoot(int projectileIndex = 1)
+    {
+        // Instantiate the projectile
+        GameObject projectile = GameObject.Instantiate(GetData().projectilePrefab, PlayerController.instance.GetPlayerTransform());
+
+        // Change its sprite
+        projectile.GetComponent<SpriteRenderer>().sprite = GetData().projectileSprite;
+
+        // Initialize its components
+        projectile.GetComponent<ProjectileCollisions>().Init(true, GetData().pierceCharges);
+
+        Vector3 targetDirection = Quaternion.Euler(0, 0, GetData().angle * (projectileIndex - 1)) * PlayerController.instance.GetAimDirection();
+        projectile.GetComponent<ProjectileMovement>().Init(targetDirection, (int) GetData().speed, (int) GetData().range);
+    }
+
+    private IEnumerator Burst()
+    {
+        int loopProtector = 0;
+
+        while(true)
+        {
+            if(loopProtector >= 1000)
+            {
+                Debug.LogWarning("[WARNING]: The game entered an infinite loop");
+                break;
+            }
+
+            Shoot();
+
+            loopProtector++;
+
+            yield return new WaitForSeconds(GetData().delayBetweenProjectiles);
+        }
     }
 
 

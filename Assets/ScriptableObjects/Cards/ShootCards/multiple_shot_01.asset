@@ -22,9 +22,10 @@ MonoBehaviour:
   cardSprite: {fileID: 21300000, guid: 65eb60df1caf2624193bb11013a1e56d, type: 3}
   projectiles: 2
   angle: 25
-  speed: 0
-  range: 1
+  speed: 5
+  range: 8
   pierceCharges: 0
   burstDuration: 0
+  delayBetweenProjectiles: 0
   projectileSprite: {fileID: 21300000, guid: 8212710e5f46c604a942c89df6df053c, type: 3}
   projectilePrefab: {fileID: 77125345702700636, guid: f746c9ee4765e7d4a8b61e3f6890e9ed, type: 3}
