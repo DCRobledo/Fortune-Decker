@@ -19,8 +19,6 @@ public class ShootCard : Card
 
     public override void Execute()
     {
-        Debug.Log(burstHandler == null);
-
         if(GetData().burstDuration > 0 && burstHandler == null)
         {
             burstHandler = GameController.instance.CreateCoroutineHandler(Burst(), GetData().burstDuration);
