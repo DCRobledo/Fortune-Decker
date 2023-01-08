@@ -4,18 +4,34 @@ using UnityEngine;
 
 public class ProjectileMovement : EntityMovement
 {
+    private int range;
+
+    private Vector2 initialPosition;
+
     private Vector2 targetDirection;
 
 
-    public void Init(Vector2 targetDirection, int speed)
+    public void Init(Vector2 targetDirection, int speed, int range)
     {
         this.targetDirection = targetDirection;
         this.speed = speed;
+        this.range = range;
     }
 
 
+    private void Update() 
+    {
+        if(range > 0)
+        {
+            CheckRange();
+        }
+    }
+
     private void Start()
     {
+        // Register initial position
+        this.initialPosition = this.transform.position;
+
         // Set rotation based on target direction
         transform.localRotation = Quaternion.Euler(0, 0, Mathf.Atan(targetDirection.y / targetDirection.x) * Mathf.Rad2Deg);
 
@@ -34,5 +50,14 @@ public class ProjectileMovement : EntityMovement
 
         // Move
         base.Move(targetDirection.x, targetDirection.y);
+    }
+
+    private void CheckRange()
+    {
+        // Destroy projectile if it has reached maximum range
+        if(Mathf.RoundToInt(Vector2.Distance(initialPosition, this.transform.position)) > this.range)
+        {
+            Destroy(this.gameObject);
+        }
     }
 }

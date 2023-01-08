@@ -25,11 +25,10 @@ public enum ProjectileSpeed
 
 public enum ProjectileRange 
 {
-    MEELE,
-    SHORT,
-    MEDIUM,
-    LONG,
-    INFINITE
+    SHORT = 5,
+    MEDIUM = 8,
+    LONG = 15,
+    INFINITE = -1
 }
 
 public enum TargetStat 

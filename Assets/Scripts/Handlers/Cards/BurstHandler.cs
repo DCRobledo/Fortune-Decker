@@ -56,7 +56,7 @@ public class BurstHandler : MonoBehaviour
 
         // Initialize its components
         projectile.GetComponent<ProjectileCollisions>().Init(true, data.pierceCharges);
-        projectile.GetComponent<ProjectileMovement>().Init(PlayerController.instance.GetAimDirection(), (int) data.speed);
+        projectile.GetComponent<ProjectileMovement>().Init(PlayerController.instance.GetAimDirection(), (int) data.speed,  (int) data.range);
     }
 
 
