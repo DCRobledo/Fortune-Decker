@@ -50,7 +50,7 @@ public class AOECard : Card
         AOE.GetComponent<Animator>().runtimeAnimatorController = GetData().AOEAnimator;
 
         // Initialize its components
-        AOE.GetComponent<AOECollisions>().Init(GetData().shouldCollide);
+        AOE.GetComponent<AOECollisions>().Init(GetData().shouldCollide, GetData().activateOnCollision);
     }
 
 

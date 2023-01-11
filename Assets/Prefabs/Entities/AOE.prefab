@@ -10,10 +10,10 @@ GameObject:
   m_Component:
   - component: {fileID: 5808786038972341046}
   - component: {fileID: 5808786038972341047}
-  - component: {fileID: 472727173535167828}
   - component: {fileID: 5808786038972341040}
   - component: {fileID: 5808786038972341041}
   - component: {fileID: 4731188365934217337}
+  - component: {fileID: -3213535727833669650}
   m_Layer: 0
   m_Name: AOE
   m_TagString: Untagged
@@ -88,119 +88,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!60 &472727173535167828
-PolygonCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5808786038972341042}
-  m_Enabled: 1
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_UsedByComposite: 0
-  m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.4, y: 1.4}
-    newSize: {x: 1, y: 1}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Points:
-    m_Paths:
-    - - {x: 0.53, y: -0.37}
-      - {x: 0.62, y: -0.19}
-      - {x: 0.63, y: -0.13}
-      - {x: 0.63, y: 0.14999999}
-      - {x: 0.59, y: 0.26999998}
-      - {x: 0.53, y: 0.37}
-      - {x: 0.37, y: 0.53999996}
-      - {x: 0.19, y: 0.63}
-      - {x: -0.13, y: 0.63}
-      - {x: -0.22, y: 0.61}
-      - {x: -0.41, y: 0.5}
-      - {x: -0.52, y: 0.37}
-      - {x: -0.59, y: 0.26999998}
-      - {x: -0.63, y: 0.12}
-      - {x: -0.63, y: -0.099999994}
-      - {x: -0.61, y: -0.22}
-      - {x: -0.56, y: -0.31}
-      - {x: -0.48999998, y: -0.41}
-      - {x: -0.39999998, y: -0.48999998}
-      - {x: -0.31, y: -0.56}
-      - {x: -0.17999999, y: -0.62}
-      - {x: -0.11, y: -0.63}
-      - {x: 0.14999999, y: -0.63}
-      - {x: 0.26, y: -0.58}
-      - {x: 0.31, y: -0.56}
-      - {x: 0.41, y: -0.48999998}
-    - - {x: -0.28, y: -0.48999998}
-      - {x: -0.37, y: -0.42999998}
-      - {x: -0.45999998, y: -0.34}
-      - {x: -0.52, y: -0.22999999}
-      - {x: -0.56, y: -0.08}
-      - {x: -0.57, y: 0.07}
-      - {x: -0.56, y: 0.08}
-      - {x: -0.53999996, y: 0.17}
-      - {x: -0.48, y: 0.29999998}
-      - {x: -0.42999998, y: 0.38}
-      - {x: -0.28, y: 0.5}
-      - {x: -0.22999999, y: 0.52}
-      - {x: -0.08, y: 0.56}
-      - {x: 0.07, y: 0.57}
-      - {x: 0.08, y: 0.56}
-      - {x: 0.17, y: 0.53999996}
-      - {x: 0.29999998, y: 0.48}
-      - {x: 0.38, y: 0.42999998}
-      - {x: 0.45999998, y: 0.34}
-      - {x: 0.52, y: 0.22999999}
-      - {x: 0.56, y: 0.08}
-      - {x: 0.57, y: -0.07}
-      - {x: 0.56, y: -0.08}
-      - {x: 0.53999996, y: -0.17}
-      - {x: 0.48, y: -0.29999998}
-      - {x: 0.42999998, y: -0.38}
-      - {x: 0.28, y: -0.5}
-      - {x: 0.22999999, y: -0.52}
-      - {x: 0.08, y: -0.56}
-      - {x: -0.07, y: -0.57}
-      - {x: -0.07, y: -0.56}
-    - - {x: 0.29, y: 0.17999999}
-      - {x: 0.17999999, y: 0.29999998}
-      - {x: -0.14999999, y: 0.29999998}
-      - {x: -0.26999998, y: 0.22}
-      - {x: -0.29999998, y: 0.11}
-      - {x: -0.29999998, y: -0.17}
-      - {x: -0.14, y: -0.29999998}
-      - {x: 0.099999994, y: -0.29999998}
-      - {x: 0.25, y: -0.21}
-      - {x: 0.29999998, y: -0.14}
-      - {x: 0.29999998, y: 0.099999994}
-    - - {x: -0.13, y: -0.19999999}
-      - {x: -0.19999999, y: -0.13}
-      - {x: -0.22999999, y: -0.049999997}
-      - {x: -0.24, y: 0.04}
-      - {x: -0.22999999, y: 0.049999997}
-      - {x: -0.19999999, y: 0.13}
-      - {x: -0.13, y: 0.19999999}
-      - {x: -0.049999997, y: 0.22999999}
-      - {x: 0.04, y: 0.24}
-      - {x: 0.049999997, y: 0.22999999}
-      - {x: 0.13, y: 0.19999999}
-      - {x: 0.19999999, y: 0.13}
-      - {x: 0.22999999, y: 0.049999997}
-      - {x: 0.24, y: -0.04}
-      - {x: 0.22999999, y: -0.049999997}
-      - {x: 0.19999999, y: -0.13}
-      - {x: 0.13, y: -0.19999999}
-      - {x: 0.049999997, y: -0.22999999}
-      - {x: -0.04, y: -0.24}
-      - {x: -0.049999997, y: -0.22999999}
 --- !u!95 &5808786038972341040
 Animator:
   serializedVersion: 4
@@ -245,3 +132,28 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3fe3bceb20e43d74c9ce5f375b250154, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!60 &-3213535727833669650
+PolygonCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5808786038972341042}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 1.4, y: 1.4}
+    newSize: {x: 1, y: 1}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Points:
+    m_Paths: []

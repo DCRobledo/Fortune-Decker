@@ -23,5 +23,6 @@ MonoBehaviour:
   spawnOnPlayer: 1
   attachToPlayer: 0
   shouldCollide: 0
+  activateOnCollision: 1
   AOEAnimator: {fileID: 9100000, guid: a5afc49dc62a3bf499a276b00db3a688, type: 2}
   AOEPrefab: {fileID: 5808786038972341042, guid: 1ac5d0d0fd991194f980736f426c518e, type: 3}

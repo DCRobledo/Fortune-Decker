@@ -12,6 +12,8 @@ public class AOECardSO : CardSO
 
     public bool shouldCollide;
 
+    public bool activateOnCollision;
+
     public RuntimeAnimatorController AOEAnimator;
 
     public GameObject AOEPrefab;
