@@ -15,9 +15,28 @@ public class AOECard : Card
 
     public override void Execute()
     {
-        Debug.Log("AOECard");
+        CreateAOE();
 
         base.Execute();
+    }
+
+    public void CreateAOE()
+    {
+        // Instantiate the AOE
+        Transform targetTransform = PlayerController.instance.GetPlayerTransform();
+
+        if(!GetData().spawnOnPlayer)
+        {
+            targetTransform.position = PlayerController.instance.GetAimDirection();
+        }
+
+        GameObject AOE = GameObject.Instantiate(GetData().AOEPrefab, targetTransform.position, Quaternion.identity, targetTransform);
+
+        // Change its animator
+        AOE.GetComponent<Animator>().runtimeAnimatorController = GetData().AOEAnimator;
+
+        // Initialize its components
+        AOE.GetComponent<AOECollisions>().Init(GetData().shouldCollide);
     }
 
 

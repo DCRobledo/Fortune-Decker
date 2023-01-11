@@ -6,7 +6,11 @@ public class AOECardSO : CardSO
 {
     [Header("AOE Data")]
 
-    public bool expand;
+    public bool spawnOnPlayer;
 
-    public Sprite AOESprite;
+    public bool shouldCollide;
+
+    public RuntimeAnimatorController AOEAnimator;
+
+    public GameObject AOEPrefab;
 }
