@@ -8,6 +8,8 @@ public class AOECardSO : CardSO
 
     public bool spawnOnPlayer;
 
+    public bool attachToPlayer;
+
     public bool shouldCollide;
 
     public RuntimeAnimatorController AOEAnimator;

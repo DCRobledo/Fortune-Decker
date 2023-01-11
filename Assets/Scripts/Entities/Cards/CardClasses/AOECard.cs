@@ -27,6 +27,25 @@ public class AOECard : Card
 
         GameObject AOE = GameObject.Instantiate(GetData().AOEPrefab, targetPosition, Quaternion.identity);
 
+        if(GetData().attachToPlayer)
+        {
+            AOE.transform.SetParent(PlayerController.instance.GetPlayerTransform());
+        }
+
+        // Rotate it accordingly
+        Vector2 targetDirection = PlayerController.instance.GetAimDirection();
+
+        AOE.transform.localRotation = Quaternion.Euler(0, 0, Mathf.Atan(targetDirection.y / targetDirection.x) * Mathf.Rad2Deg);
+
+        if(targetDirection.x < 0) 
+        {
+            Quaternion localRotation = AOE.transform.localRotation;
+
+            localRotation.eulerAngles += new Vector3(0, 0 , 180);
+
+            AOE.transform.localRotation = localRotation;
+        }
+
         // Change its animator
         AOE.GetComponent<Animator>().runtimeAnimatorController = GetData().AOEAnimator;
 

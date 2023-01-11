@@ -38,11 +38,11 @@ public class ProjectileMovement : EntityMovement
         // Flip if necessary
         if(targetDirection.x < 0) 
         {
-            Vector3 scale = this.transform.localScale;
+            Quaternion localRotation = this.transform.localRotation;
 
-            scale.x *= -1;
+            localRotation.eulerAngles += new Vector3(0, 0 , 180);
 
-            this.transform.localScale = scale;
+            this.transform.localRotation = localRotation;
         }
 
         // Normalize target direction
