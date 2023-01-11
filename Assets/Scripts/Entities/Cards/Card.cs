@@ -9,25 +9,21 @@ public abstract class Card
 
     protected int usagesCount;
 
-    public Action cardDiscartedEvent;
-
 
     public virtual void Execute()
     {
         this.usagesCount--;
     }
 
+
     public virtual void Init()
     {
-        cardDiscartedEvent += CardController.instance.DiscardActiveCard;
-
         this.usagesCount = GetData().maxUsages;
     }
-    
 
     public virtual void Discard()
     {
-        cardDiscartedEvent?.Invoke();
+        CardController.instance.DiscardActiveCard();
     }
 
     public virtual void Reset() 

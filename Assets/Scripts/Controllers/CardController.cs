@@ -14,8 +14,9 @@ public class CardController : MonoBehaviour
 
     [SerializeField]
     private GameObject cardPrefab;
-
+    
     public static Action<Card> cardAddedEvent;
+    public static Action<Card> cardDiscartedEvent;
     public static Action<Card> activeCardSwitchedEvent;
 
 
@@ -166,6 +167,8 @@ public class CardController : MonoBehaviour
 
     public void DiscardActiveCard() 
     {   
+        cardDiscartedEvent?.Invoke(deck[0]);
+
         // Reset card usages
         deck[0].Reset();
 
@@ -186,7 +189,7 @@ public class CardController : MonoBehaviour
 
         // Refill hand
         ReFillHand();
-            
+        
         activeCardSwitchedEvent?.Invoke(GetActiveCard());
     }
 

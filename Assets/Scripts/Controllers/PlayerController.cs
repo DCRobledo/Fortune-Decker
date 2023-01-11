@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -34,6 +35,9 @@ public class PlayerController : MonoBehaviour
     private Vector2 movingDirection;
 
     public bool isGamepad;
+
+    private Dictionary<TargetStat, int> statsEffects = new Dictionary<TargetStat, int>();
+    private Dictionary<TargetStat, int> statsValues = new Dictionary<TargetStat, int>();
 
     public static Action levelUpEvent;
 
@@ -227,6 +231,31 @@ public class PlayerController : MonoBehaviour
     {
         levelUpEvent?.Invoke();
     }
+
+
+    public void IncreasePlayerSpeed(float modifier, int duration)
+    {
+        // Store original value
+        statsValues[TargetStat.SPEED] = playerMovement.GetSpeed();
+
+        // Modify the stat
+        playerMovement.SetSpeed((int) (playerMovement.GetSpeed() * modifier));
+
+        // Record the effect in the dictionary
+        statsEffects[TargetStat.SPEED] = duration + 1;
+
+        // Create delegate for reset
+        CardController.cardDiscartedEvent += delegate 
+        {
+            statsEffects[TargetStat.SPEED]--;
+
+            if(statsEffects[TargetStat.SPEED] <= 0)
+            {
+                playerMovement.SetSpeed(statsValues[TargetStat.SPEED]);
+            }
+        };
+    }
+
 
     public float GetExperienceProgress()
     {

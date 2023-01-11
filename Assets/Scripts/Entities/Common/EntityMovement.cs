@@ -38,4 +38,15 @@ public class EntityMovement : MonoBehaviour
     }
 
     public virtual void Dash() {}
+
+
+    public int GetSpeed()
+    {
+        return this.speed;
+    }
+
+    public void SetSpeed(int speed)
+    {
+        this.speed = speed;
+    }
 }

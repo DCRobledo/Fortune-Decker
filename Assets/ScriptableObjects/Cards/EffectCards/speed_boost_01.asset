@@ -10,17 +10,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ee96b8df16dde984f915358b71b62ff8, type: 3}
-  m_Name: heal
+  m_Name: speed_boost_01
   m_EditorClassIdentifier: 
-  description: Heal
+  description: Increase player speed
   cardType: 2
   rarity: 0
   level: 1
   damage: 0
   maxUsages: 1
-  cooldown: 1
-  cardSprite: {fileID: 21300000, guid: 48c9f31e09427ff4d8606d22d94127c0, type: 3}
-  duration: 0
-  statModifier: 0
+  cooldown: 0.3
+  cardSprite: {fileID: 21300000, guid: 00d4e254b2202f84092ed40e0b93172d, type: 3}
+  duration: 2
+  targetStat: 0
+  statModifier: 2
   targetPlayer: 1
-  targetStat: 2

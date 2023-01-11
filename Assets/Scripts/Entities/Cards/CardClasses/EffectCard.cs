@@ -15,9 +15,32 @@ public class EffectCard : Card
 
     public override void Execute()
     {
-        Debug.Log("EffectCard");
+        if(GetData().targetPlayer)
+        {
+            ModifyPlayerStat();
+        }
 
         base.Execute();
+    }
+
+    private void ModifyPlayerStat()
+    {
+        switch(GetData().targetStat)
+        {
+            case TargetStat.SPEED:
+                PlayerController.instance.IncreasePlayerSpeed(GetData().statModifier, GetData().duration);
+            break;
+
+            case TargetStat.DAMAGE:
+
+            break;
+
+            case TargetStat.HEALTH:
+                
+            break;
+
+            default: break;
+        }
     }
 
 

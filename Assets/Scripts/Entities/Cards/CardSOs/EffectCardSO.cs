@@ -9,10 +9,10 @@ public class EffectCardSO : CardSO
     [Range(1, 8)]
     public int duration;
 
+    public TargetStat targetStat;
+
     [Range(0.1f, 4f)]
     public float statModifier;
 
     public bool targetPlayer;
-
-    public TargetStat targetStat;
 }
