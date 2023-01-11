@@ -23,14 +23,9 @@ public class AOECard : Card
     public void CreateAOE()
     {
         // Instantiate the AOE
-        Transform targetTransform = PlayerController.instance.GetPlayerTransform();
+        Vector2 targetPosition = GetData().spawnOnPlayer ? PlayerController.instance.GetPlayerPosition() : PlayerController.instance.GetMousePosition();
 
-        if(!GetData().spawnOnPlayer)
-        {
-            targetTransform.position = PlayerController.instance.GetAimDirection();
-        }
-
-        GameObject AOE = GameObject.Instantiate(GetData().AOEPrefab, targetTransform.position, Quaternion.identity, targetTransform);
+        GameObject AOE = GameObject.Instantiate(GetData().AOEPrefab, targetPosition, Quaternion.identity);
 
         // Change its animator
         AOE.GetComponent<Animator>().runtimeAnimatorController = GetData().AOEAnimator;

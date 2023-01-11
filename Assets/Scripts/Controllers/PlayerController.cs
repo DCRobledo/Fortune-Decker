@@ -205,6 +205,17 @@ public class PlayerController : MonoBehaviour
         return aimDirection;
     }
 
+    public Vector2 GetMousePosition()
+    {
+        Vector2 aimDirection = inputActions.Player.Aim.ReadValue<Vector2>();
+
+        Camera mainCamera = GameObject.FindGameObjectWithTag("MainCamera").GetComponent<Camera>();
+
+        Vector3 targetPosition = mainCamera.ScreenToWorldPoint(aimDirection);
+
+        return targetPosition;
+    }
+
     public bool IsGamepadOnDeadZone()
     {
         Vector2 aimDirection = inputActions.Player.Aim.ReadValue<Vector2>();
@@ -230,5 +241,10 @@ public class PlayerController : MonoBehaviour
     public Transform GetPlayerTransform()
     {
         return player.transform;
+    }
+
+    public Vector2 GetPlayerPosition()
+    {
+        return this.player.transform.position;
     }
 }
