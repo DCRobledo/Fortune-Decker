@@ -27,6 +27,8 @@ public class PlayerController : MonoBehaviour
     private Command navigateMenuButton;
     private Command confirmOptionButton;
 
+    private float extraDamage = 1f;
+
     private int lifes = 1;
 
     private int experience;
@@ -36,8 +38,8 @@ public class PlayerController : MonoBehaviour
 
     public bool isGamepad;
 
-    private Dictionary<TargetStat, int> statsEffects = new Dictionary<TargetStat, int>();
-    private Dictionary<TargetStat, int> statsValues = new Dictionary<TargetStat, int>();
+    private Dictionary<TargetStat, float> statsEffects = new Dictionary<TargetStat, float>();
+    private Dictionary<TargetStat, float> statsValues = new Dictionary<TargetStat, float>();
 
     public static Action levelUpEvent;
     public static Action<int> lifesModifiedEvent;
@@ -252,7 +254,30 @@ public class PlayerController : MonoBehaviour
 
             if(statsEffects[TargetStat.SPEED] <= 0)
             {
-                playerMovement.SetSpeed(statsValues[TargetStat.SPEED]);
+                playerMovement.SetSpeed((int) statsValues[TargetStat.SPEED]);
+            }
+        };
+    }
+
+    public void IncreasePlayerExtraDamage(float extraDamage, int duration)
+    {
+        // Store original value
+        statsValues[TargetStat.DAMAGE] = this.extraDamage;
+
+        // Modify the stat
+        this.extraDamage = extraDamage;
+
+        // Record the effect in the dictionary
+        statsEffects[TargetStat.DAMAGE] = duration + 1;
+
+        // Create delegate for reset
+        CardController.cardDiscartedEvent += delegate 
+        {
+            statsEffects[TargetStat.DAMAGE]--;
+
+            if(statsEffects[TargetStat.DAMAGE] <= 0)
+            {
+                this.extraDamage = statsValues[TargetStat.DAMAGE];
             }
         };
     }
@@ -267,6 +292,12 @@ public class PlayerController : MonoBehaviour
         }
 
         lifesModifiedEvent?.Invoke(GetLifes());
+    }
+
+
+    public float GetExtraDamage()
+    {
+        return this.extraDamage;
     }
 
     public float GetExperienceProgress()
