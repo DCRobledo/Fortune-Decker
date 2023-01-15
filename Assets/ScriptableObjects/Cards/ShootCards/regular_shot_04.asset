@@ -18,7 +18,7 @@ MonoBehaviour:
   level: 3
   damage: 35
   maxUsages: 4
-  cooldown: 0.2
+  cooldown: 0.3
   cardSprite: {fileID: 21300000, guid: 135610b805c27fe4eac3d11770d8ad5a, type: 3}
   projectiles: 1
   angle: 0
@@ -26,5 +26,6 @@ MonoBehaviour:
   range: 2
   pierceCharges: 0
   burstDuration: 0
+  delayBetweenProjectiles: 0
   projectileSprite: {fileID: 21300000, guid: c5f746e6da5f1304a93f75532ef6b0a1, type: 3}
   projectilePrefab: {fileID: 77125345702700636, guid: f746c9ee4765e7d4a8b61e3f6890e9ed, type: 3}

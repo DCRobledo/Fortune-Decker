@@ -29,7 +29,7 @@ public class PlayerController : MonoBehaviour
 
     private float extraDamage = 1f;
 
-    private int lifes = 1;
+    private int lifes = 3;
 
     private int experience;
     private int experiencePerLevel;
@@ -236,7 +236,7 @@ public class PlayerController : MonoBehaviour
     }
 
 
-    public void IncreasePlayerSpeed(float modifier, int duration)
+    public void ModifySpeed(float modifier, int duration)
     {
         // Store original value
         statsValues[TargetStat.SPEED] = playerMovement.GetSpeed();
@@ -248,43 +248,75 @@ public class PlayerController : MonoBehaviour
         statsEffects[TargetStat.SPEED] = duration + 1;
 
         // Create delegate for reset
-        CardController.cardDiscartedEvent += delegate 
+        if(duration > 0)
         {
-            statsEffects[TargetStat.SPEED]--;
-
-            if(statsEffects[TargetStat.SPEED] <= 0)
+            CardController.cardDiscartedEvent += delegate 
             {
-                playerMovement.SetSpeed((int) statsValues[TargetStat.SPEED]);
-            }
-        };
+                statsEffects[TargetStat.SPEED]--;
+
+                if(statsEffects[TargetStat.SPEED] <= 0)
+                {
+                    playerMovement.SetSpeed((int) statsValues[TargetStat.SPEED]);
+                }
+            };
+        }
     }
 
-    public void IncreasePlayerExtraDamage(float extraDamage, int duration)
+    public void ModifyExtraDamage(float modifier, int duration)
     {
         // Store original value
         statsValues[TargetStat.DAMAGE] = this.extraDamage;
 
         // Modify the stat
-        this.extraDamage = extraDamage;
+        this.extraDamage = modifier;
 
         // Record the effect in the dictionary
         statsEffects[TargetStat.DAMAGE] = duration + 1;
 
         // Create delegate for reset
-        CardController.cardDiscartedEvent += delegate 
+        if(duration > 0)
         {
-            statsEffects[TargetStat.DAMAGE]--;
-
-            if(statsEffects[TargetStat.DAMAGE] <= 0)
+            CardController.cardDiscartedEvent += delegate 
             {
-                this.extraDamage = statsValues[TargetStat.DAMAGE];
-            }
-        };
+                statsEffects[TargetStat.DAMAGE]--;
+
+                if(statsEffects[TargetStat.DAMAGE] <= 0)
+                {
+                    this.extraDamage = statsValues[TargetStat.DAMAGE];
+                }
+            };
+        }
     }
 
-    public void IncreasePlayerLifes(int lifes)
+    public void ModifyCoolDownReduction(float modifier, int duration)
     {
-        this.lifes += lifes;
+        // Store original value
+        statsValues[TargetStat.COOLDOWN] = playerActions.GetCoolDownReduction();
+
+        // Modify the stat
+        playerActions.SetCoolDownReduction((int) (playerActions.GetCoolDownReduction() + modifier));
+
+        // Record the effect in the dictionary
+        statsEffects[TargetStat.COOLDOWN] = duration + 1;
+
+        // Create delegate for reset
+        if(duration > 0)
+        {
+            CardController.cardDiscartedEvent += delegate 
+            {
+                statsEffects[TargetStat.COOLDOWN]--;
+
+                if(statsEffects[TargetStat.COOLDOWN] <= 0)
+                {
+                    playerActions.SetCoolDownReduction((int) statsValues[TargetStat.COOLDOWN]);
+                }
+            };
+        }
+    }
+
+    public void ModifyLifes(int modifier)
+    {
+        this.lifes += modifier;
 
         if(this.lifes > 3)
         {
@@ -293,7 +325,8 @@ public class PlayerController : MonoBehaviour
 
         lifesModifiedEvent?.Invoke(GetLifes());
     }
-
+    
+    
 
     public float GetExtraDamage()
     {

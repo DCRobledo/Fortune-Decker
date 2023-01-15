@@ -7,6 +7,8 @@ public class PlayerActions : EntityActions
 {
     private bool isOnCoolDown;
 
+    private float coolDownReduction;
+
     public static Action<Card> cardUsedEvent;
 
     public void UseCard()
@@ -26,7 +28,12 @@ public class PlayerActions : EntityActions
                     card.Discard();
                 }
 
-                StartCoroutine(CoolDown(card.GetData().cooldown));
+                float coolDown = card.GetData().cooldown * (1 - coolDownReduction);
+
+                if(coolDown > 0)
+                {
+                    StartCoroutine(CoolDown(card.GetData().cooldown));
+                }
             }
         }
     }
@@ -38,5 +45,16 @@ public class PlayerActions : EntityActions
         yield return new WaitForSeconds(duration);
 
         isOnCoolDown = false;
+    }
+
+
+    public float GetCoolDownReduction()
+    {
+        return this.coolDownReduction;
+    }
+
+    public void SetCoolDownReduction(float coolDownReduction)
+    {
+        this.coolDownReduction = coolDownReduction;
     }
 }

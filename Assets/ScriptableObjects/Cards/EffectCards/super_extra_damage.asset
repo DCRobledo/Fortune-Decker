@@ -12,15 +12,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ee96b8df16dde984f915358b71b62ff8, type: 3}
   m_Name: super_extra_damage
   m_EditorClassIdentifier: 
-  description: Increase player damage
+  description: Makes all your attacks lethal
   cardType: 2
-  rarity: 0
+  rarity: 3
   level: 1
   damage: 0
   maxUsages: 1
   cooldown: 0.3
-  cardSprite: {fileID: 21300000, guid: c337d194a28b0a648a3fcc1c4c3913a1, type: 3}
-  duration: 2
+  cardSprite: {fileID: 21300000, guid: 2efec08d7b356fa4da7a8d32520e4f38, type: 3}
+  duration: 0
   targetStat: 1
-  statModifier: 2
+  statModifier: 100
   targetPlayer: 1

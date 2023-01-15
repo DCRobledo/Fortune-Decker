@@ -18,7 +18,7 @@ MonoBehaviour:
   level: 1
   damage: 10
   maxUsages: 4
-  cooldown: 0.2
+  cooldown: 0.3
   cardSprite: {fileID: 21300000, guid: 3a3d9695349b0704fbae0a2de94ec30e, type: 3}
   projectiles: 1
   angle: 0

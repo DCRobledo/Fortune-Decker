@@ -28,15 +28,19 @@ public class EffectCard : Card
         switch(GetData().targetStat)
         {
             case TargetStat.SPEED:
-                PlayerController.instance.IncreasePlayerSpeed(GetData().statModifier, GetData().duration);
+                PlayerController.instance.ModifySpeed(GetData().statModifier, GetData().duration);
             break;
 
             case TargetStat.DAMAGE:
+                PlayerController.instance.ModifyExtraDamage(GetData().statModifier, GetData().duration);
+            break;
 
+            case TargetStat.COOLDOWN:
+                PlayerController.instance.ModifyCoolDownReduction(GetData().statModifier, GetData().duration);
             break;
 
             case TargetStat.HEALTH:
-                PlayerController.instance.IncreasePlayerLifes((int) GetData().statModifier);
+                PlayerController.instance.ModifyLifes((int) GetData().statModifier);
             break;
 
             default: break;

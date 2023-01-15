@@ -20,7 +20,7 @@ public abstract class CardSO : ScriptableObject
     [Range(1, 10)]
     public int maxUsages;
 
-    [Range(0.1f, 1f)]
+    [Range(0.1f, 5f)]
     public float cooldown;
 
     public Sprite cardSprite;

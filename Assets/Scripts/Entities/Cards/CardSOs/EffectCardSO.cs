@@ -6,12 +6,12 @@ public class EffectCardSO : CardSO
 {
     [Header("Effect Data")]
 
-    [Range(1, 8)]
+    [Range(0, 8)]
     public int duration;
 
     public TargetStat targetStat;
 
-    [Range(0.1f, 100f)]
+    [Range(0f, 100f)]
     public float statModifier;
 
     public bool targetPlayer;
