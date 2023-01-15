@@ -11,7 +11,7 @@ public class EffectCardSO : CardSO
 
     public TargetStat targetStat;
 
-    [Range(0.1f, 4f)]
+    [Range(0.1f, 100f)]
     public float statModifier;
 
     public bool targetPlayer;
