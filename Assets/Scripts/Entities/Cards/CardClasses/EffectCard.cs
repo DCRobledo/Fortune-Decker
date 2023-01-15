@@ -36,7 +36,7 @@ public class EffectCard : Card
             break;
 
             case TargetStat.HEALTH:
-                
+                PlayerController.instance.IncreasePlayerLifes((int) GetData().statModifier);
             break;
 
             default: break;

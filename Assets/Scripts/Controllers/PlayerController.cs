@@ -27,7 +27,7 @@ public class PlayerController : MonoBehaviour
     private Command navigateMenuButton;
     private Command confirmOptionButton;
 
-    private int lifes = 3;
+    private int lifes = 1;
 
     private int experience;
     private int experiencePerLevel;
@@ -40,6 +40,7 @@ public class PlayerController : MonoBehaviour
     private Dictionary<TargetStat, int> statsValues = new Dictionary<TargetStat, int>();
 
     public static Action levelUpEvent;
+    public static Action<int> lifesModifiedEvent;
 
 
     private void Awake() 
@@ -256,6 +257,17 @@ public class PlayerController : MonoBehaviour
         };
     }
 
+    public void IncreasePlayerLifes(int lifes)
+    {
+        this.lifes += lifes;
+
+        if(this.lifes > 3)
+        {
+            this.lifes = 3;
+        }
+
+        lifesModifiedEvent?.Invoke(GetLifes());
+    }
 
     public float GetExperienceProgress()
     {

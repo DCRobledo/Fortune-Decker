@@ -31,28 +31,32 @@ public class HUD : MonoBehaviour
 
         UpdateNumOfCards();
         UpdateExperienceBar();
-        UpdateLifes();
+        UpdateLifes(PlayerController.instance.GetLifes());
     }
 
     private void OnEnable() 
     {
         CardController.cardAddedEvent += delegate { UpdateNumOfCards(); };
+
+        PlayerController.lifesModifiedEvent += UpdateLifes;
     }
 
     private void OnDisable() 
     {
         CardController.cardAddedEvent -= delegate { UpdateNumOfCards(); };
+
+        PlayerController.lifesModifiedEvent -= UpdateLifes;
     }
 
 
-    public void UpdateLifes() 
+    public void UpdateLifes(int currentLifes) 
     {
         foreach (Transform life in lifes.GetComponentInChildren<Transform>())
         {
             life.gameObject.GetComponent<Image>().enabled = true;
         }
 
-        for (int i = lifes.childCount - 1; i >= PlayerController.instance.GetLifes(); i--)
+        for (int i = lifes.childCount - 1; i >= currentLifes; i--)
         {
             lifes.GetChild(i).gameObject.GetComponent<Image>().enabled = false;
         }
