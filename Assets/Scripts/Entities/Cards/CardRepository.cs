@@ -32,38 +32,80 @@ public class CardRepository : MonoBehaviour
         
         List<CardSO> cardSOs = new List<CardSO>();
 
-        bool[] selectorChecker = new bool[availableCards.Count];
+        List<CardSO> filteredOptionsByLevel = FilterOptionsByLevel();
 
         for(int i = 0; i < amount; i++)
         {
-            CardRarity raritySelector = GetRandomCardRarity();
+            List<CardSO> filteredOptionsByRarity = FilterOptionsByRarity(filteredOptionsByLevel);
+
+            bool[] selectorChecker = new bool[filteredOptionsByRarity.Count];
 
             int selector = 0;
 
-            int loopProtector = 0;
+            double loopProtector = 0;
 
             do
             {
-                selector = UnityEngine.Random.Range(0, availableCards.Count);
+                selector = UnityEngine.Random.Range(0, filteredOptionsByRarity.Count);
 
                 // Prevent game from freezing
                 loopProtector++;
 
-                if(loopProtector > 1000)
+                if(loopProtector > 1000000)
                 {
-                    Debug.LogWarning($"[WARNING]: You are trying to show {amount} cards but there are only {availableCards.Count} available");
+                    if(amount > filteredOptionsByRarity.Count)
+                    {
+                        Debug.LogWarning($"[WARNING]: You are trying to show {amount} cards but there are only {filteredOptionsByRarity.Count} available");
+                    }
+
+                    else
+                    {
+                        Debug.LogWarning($"[WARNING]: The game couldn't decide which card to choose and froze");
+                    }
 
                     return cardSOs;
                 }
             } 
-            while (selectorChecker[selector] || availableCards[selector].rarity != raritySelector || !CanCardAppearBasedOnLevel(availableCards[selector].level));
+            while (selectorChecker[selector]);
 
-            cardSOs.Add(availableCards[selector]);
+            cardSOs.Add(filteredOptionsByRarity[selector]);
 
             selectorChecker[selector] = true;
         }
 
         return cardSOs;
+    }
+
+    private List<CardSO> FilterOptionsByLevel()
+    {
+        List<CardSO> filteredOptions = new List<CardSO>();
+
+        foreach(CardSO option in availableCards)
+        {
+            if(CanCardAppearBasedOnLevel(option.level))
+            {
+                filteredOptions.Add(option);
+            }
+        }
+
+        return filteredOptions;
+    }
+
+    private List<CardSO> FilterOptionsByRarity(List<CardSO> options)
+    {
+        CardRarity targetRarity = GetRandomCardRarity();
+
+        List<CardSO> filteredOptions = new List<CardSO>();
+
+        foreach(CardSO option in options)
+        {
+            if(option.rarity == targetRarity)
+            {
+                filteredOptions.Add(option);
+            }
+        }
+
+        return filteredOptions;
     }
 
     private CardRarity GetRandomCardRarity()
@@ -75,15 +117,21 @@ public class CardRepository : MonoBehaviour
             return CardRarity.COMMON;
         }
 
-        else if (rnd <= 80)
+        // PLACEHOLDER: Remove when more rare cards are added
+        else
         {
             return CardRarity.INFREQUENT;
         }
 
-        else
-        {
-            return CardRarity.RARE;
-        }
+        // else if (rnd <= 80)
+        // {
+        //     return CardRarity.INFREQUENT;
+        // }
+
+        // else
+        // {
+        //     return CardRarity.RARE;
+        // }
     }
 
     private bool CanCardAppearBasedOnLevel(int cardLevel)
