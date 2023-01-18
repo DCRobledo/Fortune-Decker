@@ -31,6 +31,8 @@ public class PlayerController : MonoBehaviour
 
     private int lifes = 3;
 
+    private int playerLevel = 1;
+
     private int experience;
     private int experiencePerLevel;
 
@@ -234,6 +236,8 @@ public class PlayerController : MonoBehaviour
 
     private void LevelUp()
     {
+        playerLevel++;
+
         levelUpEvent?.Invoke();
     }
 
@@ -349,6 +353,11 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+
+    public int GetPlayerLevel()
+    {
+        return this.playerLevel;
+    }
 
     public float GetExtraDamage()
     {
