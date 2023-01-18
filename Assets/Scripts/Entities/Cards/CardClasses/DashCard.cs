@@ -15,7 +15,7 @@ public class DashCard : Card
 
     public override void Execute()
     {
-        PlayerController.instance.SetDashAnimator(GetData().dashAnimator);
+        PlayerController.instance.ModifyDash(GetData().dashAnimator, GetData().duration);
 
         base.Execute();
     }

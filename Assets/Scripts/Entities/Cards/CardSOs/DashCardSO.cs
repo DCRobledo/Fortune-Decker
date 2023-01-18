@@ -7,7 +7,10 @@ public class DashCardSO : CardSO
 {
     [Header("Dash Data")]
 
-    public bool resetOnKill;
+    public bool resetDashOnKill;
+
+    [Range(0, 8)]
+    public int duration;
 
     public TargetStat targetStat;
 

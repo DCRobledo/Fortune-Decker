@@ -70,6 +70,17 @@ public class PlayerMovement : EntityMovement
     {
         dashGO.GetComponent<Animator>().runtimeAnimatorController = animatorController;
 
+        dashGO.GetComponent<SpriteRenderer>().enabled = true;
+
         dashGO.GetComponent<CircleCollider2D>().enabled = true;
+    }
+
+    public void ResetDash()
+    {
+        dashGO.GetComponent<Animator>().runtimeAnimatorController = null;
+
+        dashGO.GetComponent<SpriteRenderer>().enabled = false;
+
+        dashGO.GetComponent<CircleCollider2D>().enabled = false;
     }
 }

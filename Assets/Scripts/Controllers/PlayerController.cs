@@ -34,6 +34,8 @@ public class PlayerController : MonoBehaviour
     private int experience;
     private int experiencePerLevel;
 
+    public int dashModifierCounter;
+
     private Vector2 movingDirection;
 
     public bool isGamepad;
@@ -325,12 +327,28 @@ public class PlayerController : MonoBehaviour
 
         lifesModifiedEvent?.Invoke(GetLifes());
     }
-    
-    
-    public void SetDashAnimator(RuntimeAnimatorController animatorController)
+        
+    public void ModifyDash(RuntimeAnimatorController animatorController, int duration)
     {
         playerMovement.SetDashAnimator(animatorController);
+        
+        dashModifierCounter = duration + 1;
+
+        // Create delegate for reset
+        if(duration > 0)
+        {
+            CardController.cardDiscartedEvent += delegate 
+            {
+                dashModifierCounter--;
+
+                if(dashModifierCounter <= 0)
+                {
+                    playerMovement.ResetDash();
+                }
+            };
+        }
     }
+
 
     public float GetExtraDamage()
     {
