@@ -19,12 +19,14 @@ MonoBehaviour:
   damage: 15
   maxUsages: 4
   cooldown: 0.2
+  destroyOnDiscard: 0
   cardSprite: {fileID: 21300000, guid: 32f275e2f78d00b4c9f06d78ac0065f5, type: 3}
   projectiles: 1
   angle: 0
-  speed: 1
+  speed: 15
   range: 2
   pierceCharges: 0
   burstDuration: 0
+  delayBetweenProjectiles: 0
   projectileSprite: {fileID: 21300000, guid: c5f746e6da5f1304a93f75532ef6b0a1, type: 3}
   projectilePrefab: {fileID: 77125345702700636, guid: f746c9ee4765e7d4a8b61e3f6890e9ed, type: 3}

@@ -14,13 +14,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   description: Stops and damages enemies in a small area
   cardType: 1
-  rarity: 0
-  level: 1
+  rarity: 1
+  level: 3
   damage: 10
   maxUsages: 1
-  cooldown: 1
-  cardSprite: {fileID: 21300000, guid: 0a9d0637754aaba48993c0605e565078, type: 3}
+  cooldown: 0.5
+  destroyOnDiscard: 0
+  cardSprite: {fileID: 21300000, guid: 41d75dc90da265c4ea18a78d434ae70a, type: 3}
   spawnOnPlayer: 0
+  attachToPlayer: 0
   shouldCollide: 0
+  activateOnCollision: 0
   AOEAnimator: {fileID: 9100000, guid: 12b85af8cafa13c4d9ced3f243a49414, type: 2}
   AOEPrefab: {fileID: 5808786038972341042, guid: 1ac5d0d0fd991194f980736f426c518e, type: 3}

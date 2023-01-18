@@ -19,6 +19,7 @@ MonoBehaviour:
   damage: 0
   maxUsages: 1
   cooldown: 0.3
+  destroyOnDiscard: 1
   cardSprite: {fileID: 21300000, guid: 2f50b37b75d48fd4cbe322662b3e6f4c, type: 3}
   duration: 0
   targetStat: 3

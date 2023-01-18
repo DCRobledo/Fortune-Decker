@@ -15,16 +15,18 @@ MonoBehaviour:
   description: Can go through enemies
   cardType: 0
   rarity: 0
-  level: 2
+  level: 3
   damage: 15
   maxUsages: 3
   cooldown: 0.2
-  cardSprite: {fileID: 21300000, guid: 8a98ec9175bf6844a9af8673cc64a889, type: 3}
+  destroyOnDiscard: 0
+  cardSprite: {fileID: 21300000, guid: 5479a256d6357ba419752cbf26808d08, type: 3}
   projectiles: 1
   angle: 0
-  speed: 2
-  range: 3
+  speed: 20
+  range: 15
   pierceCharges: 3
   burstDuration: 0
+  delayBetweenProjectiles: 0
   projectileSprite: {fileID: 21300000, guid: 0327dc6570b8278429ba53bc424bd4af, type: 3}
   projectilePrefab: {fileID: 77125345702700636, guid: f746c9ee4765e7d4a8b61e3f6890e9ed, type: 3}

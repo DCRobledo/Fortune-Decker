@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   description: Your dash damages enemies
   cardType: 3
-  rarity: 0
+  rarity: 3
   level: 1
   damage: 15
   maxUsages: 1

@@ -15,15 +15,16 @@ MonoBehaviour:
   description: Short-ranged quick attack
   cardType: 0
   rarity: 0
-  level: 1
+  level: 2
   damage: 10
-  maxUsages: 3
-  cooldown: 0.35
+  maxUsages: 8
+  cooldown: 0.1
+  destroyOnDiscard: 0
   cardSprite: {fileID: 21300000, guid: d38a21f8716154d4baada20c7b1178ad, type: 3}
   projectiles: 1
   angle: 0
-  speed: 2
-  range: 2
+  speed: 20
+  range: 5
   pierceCharges: 0
   burstDuration: 0.3
   delayBetweenProjectiles: 0.1

@@ -15,13 +15,15 @@ MonoBehaviour:
   description: Huge blast can damage many enemies
   cardType: 1
   rarity: 0
-  level: 1
+  level: 2
   damage: 10
   maxUsages: 1
-  cooldown: 1
+  cooldown: 0.5
+  destroyOnDiscard: 0
   cardSprite: {fileID: 21300000, guid: 9038d74d75a999f4fa65dca9a97050d1, type: 3}
   spawnOnPlayer: 1
   attachToPlayer: 1
   shouldCollide: 0
+  activateOnCollision: 0
   AOEAnimator: {fileID: 9100000, guid: b6daa686eecc0f34dbf6884b0b1af469, type: 2}
   AOEPrefab: {fileID: 5808786038972341042, guid: 1ac5d0d0fd991194f980736f426c518e, type: 3}
