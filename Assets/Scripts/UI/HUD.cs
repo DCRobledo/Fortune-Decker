@@ -4,9 +4,12 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 
+[DisallowMultipleComponent]
 public class HUD : MonoBehaviour
 {
     public static HUD instance;
+
+    [Header("References")]
 
     [SerializeField]
     private Image experienceBar;

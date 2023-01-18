@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using UnityEngine;
 
+[DisallowMultipleComponent]
 public class GameController : MonoBehaviour
 {
     public static GameController instance;

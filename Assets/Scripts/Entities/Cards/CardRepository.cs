@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
+[DisallowMultipleComponent]
 [System.Serializable]
 public class CardRepository : MonoBehaviour
 {

@@ -3,16 +3,22 @@ using UnityEngine;
 
 public abstract class CardSO : ScriptableObject
 {
-    [Header("General Data")]
+    [Header("General Settings")]
+
+    [Space(5)]
 
     public String description;
 
     public CardType cardType;
 
+    [Space(10)]
+
     public CardRarity rarity;
 
     [Range(1, 4)]
     public int level;
+
+    [Space(10)]
 
     [Range(0, 100)]
     public int damage;
@@ -24,6 +30,8 @@ public abstract class CardSO : ScriptableObject
     public float cooldown;
 
     public bool destroyOnDiscard;
+
+    [Space(10)]
 
     public Sprite cardSprite;
 }

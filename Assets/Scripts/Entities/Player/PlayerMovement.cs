@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class PlayerMovement : EntityMovement
 {
-    [Header("Dash")]
+    [Header("Dash Settings")]
 
     [SerializeField] [Range(0, 500)]
     private int dashPower = 100;

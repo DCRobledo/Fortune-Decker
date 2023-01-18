@@ -15,6 +15,8 @@ public class UIPage : MonoBehaviour
     [SerializeField]
     private bool exitOnNewPage;
 
+    [Header("Push/Pop Events")]
+
     [SerializeField]
     private UnityEvent pushEvent;
     [SerializeField]

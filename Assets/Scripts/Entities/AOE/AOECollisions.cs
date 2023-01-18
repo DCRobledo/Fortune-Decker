@@ -2,6 +2,8 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
+[DisallowMultipleComponent]
+[RequireComponent(typeof(PolygonCollider2D), typeof(SpriteRenderer))]
 public class AOECollisions : MonoBehaviour
 {
     private PolygonCollider2D polygonCollider2D;

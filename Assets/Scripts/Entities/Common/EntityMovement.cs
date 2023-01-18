@@ -2,9 +2,11 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
+[DisallowMultipleComponent]
+[RequireComponent(typeof(Rigidbody2D))]
 public class EntityMovement : MonoBehaviour
 {
-    [Header("Movement")]
+    [Header("Movement Settings")]
 
     [SerializeField] [Range(0, 100)]
     protected int speed = 50;

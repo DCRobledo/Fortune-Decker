@@ -4,9 +4,12 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using TMPro;
 
+[DisallowMultipleComponent]
 public class LevelUpUI : MonoBehaviour
 {
     public static LevelUpUI instance;
+
+    [Header("Child References")]
 
     [SerializeField]
     private GameObject options;
@@ -22,6 +25,8 @@ public class LevelUpUI : MonoBehaviour
 
     [SerializeField]
     private TextMeshProUGUI cardDescription;
+
+    [Header("Options Settings")]
 
     [SerializeField] [Range(1, 10)]
     private int numOfOptions = 3;

@@ -4,15 +4,23 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "New AOE Card", menuName = "ScritableObjects/Cards/Create New AOE Card", order = 1)]
 public class AOECardSO : CardSO
 {
-    [Header("AOE Data")]
+    [Space(15)]
+
+    [Header("AOE Settings")]
+
+    [Space(5)]
 
     public bool spawnOnPlayer;
 
     public bool attachToPlayer;
 
+    [Space(10)]
+
     public bool shouldCollide;
 
     public bool activateOnCollision;
+
+    [Space(10)]
 
     public RuntimeAnimatorController AOEAnimator;
 
