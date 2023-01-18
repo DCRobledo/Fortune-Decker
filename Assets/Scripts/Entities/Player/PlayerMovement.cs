@@ -15,6 +15,9 @@ public class PlayerMovement : EntityMovement
     [SerializeField] [Range(0.1f, 5f)]
     private float dashCooldown = 1f;
 
+    [SerializeField]
+    private GameObject dashGO;
+
     private bool canDash = true;
     private bool isDashing = false;
 
@@ -36,6 +39,8 @@ public class PlayerMovement : EntityMovement
         {
             StartCoroutine(DashCoroutine());
 
+            dashGO.SetActive(true);
+
             dashEvent?.Invoke();
         }
     }
@@ -50,6 +55,8 @@ public class PlayerMovement : EntityMovement
         Physics2D.IgnoreLayerCollision(LayerMask.NameToLayer("Player"), LayerMask.NameToLayer("Enemy"), true);
 
         yield return new WaitForSeconds(dashDuration);
+
+        dashGO.SetActive(false);
         isDashing = false;
 
         Physics2D.IgnoreLayerCollision(LayerMask.NameToLayer("Player"), LayerMask.NameToLayer("Enemy"), false);

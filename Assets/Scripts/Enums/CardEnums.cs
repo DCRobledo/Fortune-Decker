@@ -3,6 +3,7 @@ public enum CardType
     SHOOT,
     AOE,
     EFFECT,
+    DASH,
     FINAL
 }
 

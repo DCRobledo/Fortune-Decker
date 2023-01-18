@@ -121,6 +121,7 @@ public class CardController : MonoBehaviour
             case CardType.SHOOT:   newCard = new ShootCard(cardSO);   break;
             case CardType.AOE:     newCard = new AOECard(cardSO);     break;
             case CardType.EFFECT:  newCard = new EffectCard(cardSO);  break;
+            case CardType.DASH:    newCard = new DashCard(cardSO);  break;
             case CardType.FINAL:   newCard = new FinalCard(cardSO);   break;
         }
 
