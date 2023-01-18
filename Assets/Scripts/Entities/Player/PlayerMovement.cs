@@ -65,4 +65,11 @@ public class PlayerMovement : EntityMovement
 
         canDash = true;
     }
+
+    public void SetDashAnimator(RuntimeAnimatorController animatorController)
+    {
+        dashGO.GetComponent<Animator>().runtimeAnimatorController = animatorController;
+
+        dashGO.GetComponent<CircleCollider2D>().enabled = true;
+    }
 }

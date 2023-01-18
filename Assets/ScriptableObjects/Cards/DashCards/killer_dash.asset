@@ -22,5 +22,5 @@ MonoBehaviour:
   cardSprite: {fileID: 21300000, guid: d8520b6d43abb9e4580f4386b1f507c4, type: 3}
   resetOnKill: 1
   targetStat: 1
-  dashAnimator: {fileID: 0}
+  dashAnimator: {fileID: 9100000, guid: a0c66dfda8f539d4b81a16c216cc649d, type: 2}
   dashPrefab: {fileID: 0}

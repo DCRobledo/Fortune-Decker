@@ -327,6 +327,10 @@ public class PlayerController : MonoBehaviour
     }
     
     
+    public void SetDashAnimator(RuntimeAnimatorController animatorController)
+    {
+        playerMovement.SetDashAnimator(animatorController);
+    }
 
     public float GetExtraDamage()
     {

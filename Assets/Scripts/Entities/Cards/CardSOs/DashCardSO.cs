@@ -12,6 +12,4 @@ public class DashCardSO : CardSO
     public TargetStat targetStat;
 
     public RuntimeAnimatorController dashAnimator;
-
-    public GameObject dashPrefab;
 }
