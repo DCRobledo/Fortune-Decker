@@ -169,11 +169,14 @@ public class CardController : MonoBehaviour
     {   
         cardDiscartedEvent?.Invoke(deck[0]);
 
+        // Add card to discards if it is not one-shoot
+        if(!deck[0].IsExhausted() || !deck[0].GetData().destroyOnDiscard)
+        {
+            discards.Add(deck[0]);
+        }
+
         // Reset card usages
         deck[0].Reset();
-
-        // Add card to discards
-        discards.Add(deck[0]);
 
         // Remove card from deck
         deck.RemoveAt(0);
