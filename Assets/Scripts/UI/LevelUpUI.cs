@@ -9,7 +9,7 @@ public class LevelUpUI : MonoBehaviour
 {
     public static LevelUpUI instance;
 
-    [Header("Child References")]
+    [Header("References")]
 
     [SerializeField]
     private GameObject options;
@@ -25,6 +25,11 @@ public class LevelUpUI : MonoBehaviour
 
     [SerializeField]
     private TextMeshProUGUI cardDescription;
+
+    [SerializeField]
+    private GameObject packIndicators;
+
+    private int packSize;
 
     [Header("Options Settings")]
 
@@ -54,6 +59,34 @@ public class LevelUpUI : MonoBehaviour
         buttonOverlay.SetActive(true);
         
         cardDescription.text = "";
+
+        // Set card packs
+        int playerLevel = PlayerController.instance.GetPlayerLevel();
+
+        if(playerLevel >= 10)
+        {   
+            if(playerLevel < 15)
+            {
+                packSize = 2;
+            }
+
+            else if(playerLevel < 25)
+            {
+                packSize = 3;
+            }
+
+            else 
+            {
+                packSize = 10;
+            }
+
+            SetCardPacks();
+        }
+
+        else
+        {
+            packIndicators.SetActive(false);
+        }
 
         // Show card options
         ShowOptions();
@@ -185,12 +218,25 @@ public class LevelUpUI : MonoBehaviour
     {
         if(!buttonOverlay.activeInHierarchy)
         {
-            CardController.instance.AddCardToDeck(optionsSOs[selectedOption]);
-
+            for(int i = 0; i < packSize; i++)
+            {
+                CardController.instance.AddCardToDeck(optionsSOs[selectedOption]);
+            }
+        
             UIController.instance.PopPage();
         }
     }
 
+
+    public void SetCardPacks()
+    {
+        packIndicators.SetActive(true);
+
+        foreach(TextMeshProUGUI sizeText in packIndicators.GetComponentsInChildren<TextMeshProUGUI>())
+        {
+            sizeText.text = packSize.ToString();
+        }
+    }
 
     public void NavigateOptions(Vector2 navigationDirection)
     {   
