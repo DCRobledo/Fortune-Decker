@@ -29,7 +29,7 @@ public class LevelUpUI : MonoBehaviour
     [SerializeField]
     private GameObject packIndicators;
 
-    private int packSize;
+    private int packSize = 1;
 
     [Header("Options Settings")]
 
