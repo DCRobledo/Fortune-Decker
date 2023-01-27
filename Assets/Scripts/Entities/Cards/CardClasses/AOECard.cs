@@ -33,17 +33,20 @@ public class AOECard : Card
         }
 
         // Rotate it accordingly
-        Vector2 targetDirection = PlayerController.instance.GetAimDirection();
-
-        AOE.transform.localRotation = Quaternion.Euler(0, 0, Mathf.Atan(targetDirection.y / targetDirection.x) * Mathf.Rad2Deg);
-
-        if(targetDirection.x < 0) 
+        if(GetData().rotateToTarget)
         {
-            Quaternion localRotation = AOE.transform.localRotation;
+            Vector2 targetDirection = PlayerController.instance.GetAimDirection();
 
-            localRotation.eulerAngles += new Vector3(0, 0 , 180);
+            AOE.transform.localRotation = Quaternion.Euler(0, 0, Mathf.Atan(targetDirection.y / targetDirection.x) * Mathf.Rad2Deg);
 
-            AOE.transform.localRotation = localRotation;
+            if(targetDirection.x < 0) 
+            {
+                Quaternion localRotation = AOE.transform.localRotation;
+
+                localRotation.eulerAngles += new Vector3(0, 0 , 180);
+
+                AOE.transform.localRotation = localRotation;
+            }
         }
 
         // Change its animator

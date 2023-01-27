@@ -14,6 +14,8 @@ public class AOECardSO : CardSO
 
     public bool attachToPlayer;
 
+    public bool rotateToTarget;
+
     [Space(10)]
 
     public bool shouldCollide;

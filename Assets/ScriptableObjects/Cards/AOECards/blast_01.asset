@@ -23,6 +23,7 @@ MonoBehaviour:
   cardSprite: {fileID: 21300000, guid: 9038d74d75a999f4fa65dca9a97050d1, type: 3}
   spawnOnPlayer: 1
   attachToPlayer: 1
+  rotateToTarget: 1
   shouldCollide: 0
   activateOnCollision: 0
   AOEAnimator: {fileID: 9100000, guid: b6daa686eecc0f34dbf6884b0b1af469, type: 2}
