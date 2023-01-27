@@ -736,11 +736,6 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 4
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &2114353342 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 6218861311271838887, guid: f5ac25deacaac734da5baa95a6914b1c, type: 3}
-  m_PrefabInstance: {fileID: 2147197656}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &2139252637
 GameObject:
   m_ObjectHideFlags: 0
@@ -780,6 +775,10 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 893868482}
     m_Modifications:
+    - target: {fileID: 2147197665, guid: f5ac25deacaac734da5baa95a6914b1c, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 308154100319112886, guid: f5ac25deacaac734da5baa95a6914b1c, type: 3}
       propertyPath: m_RootOrder
       value: 0
@@ -835,22 +834,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 308154100319112886, guid: f5ac25deacaac734da5baa95a6914b1c, type: 3}
   m_PrefabInstance: {fileID: 2147197656}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &2147197665
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2114353342}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c62d30aa596652e4da31f256a3a3f0a0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  canCollideWith:
-  - Enemy
-  - Projectile
-  adaptColliderToAnimations: 0
 --- !u!1001 &2417502786373642689
 PrefabInstance:
   m_ObjectHideFlags: 0
