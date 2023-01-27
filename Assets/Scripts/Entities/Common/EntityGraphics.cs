@@ -25,9 +25,6 @@ public class EntityGraphics : MonoBehaviour
 
     public void SetAnimatorFloat(string name, float value)
     {
-        if(value != 0.0f)
-        {
-            animator.SetFloat(name, value);
-        }
+        animator.SetFloat(name, value);
     }
 }

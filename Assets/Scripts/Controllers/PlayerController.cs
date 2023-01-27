@@ -184,8 +184,12 @@ public class PlayerController : MonoBehaviour
         moveButton.ExecuteWithParameters(new object[] {movingDirection.x, movingDirection.y});
 
         // Update animator
-        playerGraphics.SetAnimatorFloat("horizontal", movingDirection.x);
-        playerGraphics.SetAnimatorFloat("vertical", movingDirection.y);
+        if(movingDirection != Vector2.zero)
+        {
+            playerGraphics.SetAnimatorFloat("horizontal", movingDirection.normalized.x);
+            playerGraphics.SetAnimatorFloat("vertical", movingDirection.normalized.y);
+        }
+        
         playerGraphics.SetAnimatorBool("isMoving", movingDirection != Vector2.zero);
     }
 
