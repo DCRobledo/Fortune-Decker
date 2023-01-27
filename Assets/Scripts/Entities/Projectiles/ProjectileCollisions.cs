@@ -2,37 +2,18 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class ProjectileCollisions : MonoBehaviour
+public class ProjectileCollisions : EntityCollisions
 {
-    private bool isPlayerProjectile = true;
-
     private int pierceCharges;
 
-
-    public void Init(bool isPlayerProjectile, int pierceCharges)
+    public void Init(bool isTrigger, bool isPlayerProjectile, int pierceCharges)
     {
-        this.isPlayerProjectile = isPlayerProjectile;
         this.pierceCharges = pierceCharges;
-    }
 
+        canCollideWith.Clear();
+        canCollideWith.Add(isPlayerProjectile ? "Enemy" : "Player");
 
-    private void OnTriggerEnter2D(Collider2D other) 
-    {
-        if(isPlayerProjectile)
-        {
-            if(other.tag.Equals("Enemy"))
-            {
-                CheckCollision();
-            }
-        }
-
-        else
-        {
-            if(other.tag.Equals("Player"))
-            {
-                CheckCollision();
-            }
-        }
+        base.Init(isTrigger, CheckCollision);
     }
 
     private void CheckCollision()

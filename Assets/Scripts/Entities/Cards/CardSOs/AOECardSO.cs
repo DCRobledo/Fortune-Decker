@@ -18,9 +18,7 @@ public class AOECardSO : CardSO
 
     [Space(10)]
 
-    public bool shouldCollide;
-
-    public bool activateOnCollision;
+    public bool isTrigger;
 
     [Space(10)]
 

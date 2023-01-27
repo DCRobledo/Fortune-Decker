@@ -11,9 +11,9 @@ GameObject:
   - component: {fileID: 77125345702700634}
   - component: {fileID: 77125345702700637}
   - component: {fileID: 1872546229}
-  - component: {fileID: 1872546230}
+  - component: {fileID: 4270551068069596542}
   - component: {fileID: 2697347386020641669}
-  - component: {fileID: 7276253729787660781}
+  - component: {fileID: 8238880249951677008}
   m_Layer: 8
   m_Name: projectile
   m_TagString: Projectile
@@ -109,8 +109,8 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
---- !u!61 &1872546230
-BoxCollider2D:
+--- !u!60 &4270551068069596542
+PolygonCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -119,7 +119,7 @@ BoxCollider2D:
   m_Enabled: 1
   m_Density: 1
   m_Material: {fileID: 0}
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
   m_Offset: {x: 0, y: 0}
@@ -132,9 +132,12 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  serializedVersion: 2
-  m_Size: {x: 1.0384616, y: 0.42307693}
-  m_EdgeRadius: 0
+  m_Points:
+    m_Paths:
+    - - {x: -0.5192308, y: 0.21153846}
+      - {x: -0.5192308, y: -0.21153846}
+      - {x: 0.5192308, y: -0.21153846}
+      - {x: 0.5192308, y: 0.21153846}
 --- !u!114 &2697347386020641669
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -149,7 +152,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   speed: 15
   smoothingFactor: 0
---- !u!114 &7276253729787660781
+--- !u!114 &8238880249951677008
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -161,3 +164,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 22c9d61f629aaf74389adc47aafa8ef3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  canCollideWith:
+  - Player
+  - Enemy
+  adaptColliderToAnimations: 1

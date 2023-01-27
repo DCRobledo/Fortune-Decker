@@ -11,12 +11,12 @@ GameObject:
   - component: {fileID: 5808786038972341046}
   - component: {fileID: 5808786038972341047}
   - component: {fileID: 5808786038972341040}
-  - component: {fileID: 5808786038972341041}
-  - component: {fileID: 4731188365934217337}
   - component: {fileID: -3213535727833669650}
-  m_Layer: 0
+  - component: {fileID: 4731188365934217337}
+  - component: {fileID: 2461392959273531238}
+  m_Layer: 9
   m_Name: AOE
-  m_TagString: Untagged
+  m_TagString: AOE
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -108,30 +108,6 @@ Animator:
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorControllerStateOnDisable: 0
---- !u!114 &5808786038972341041
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5808786038972341042}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c210dc8c149f78148ada975e240c2821, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!114 &4731188365934217337
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5808786038972341042}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3fe3bceb20e43d74c9ce5f375b250154, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!60 &-3213535727833669650
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -157,3 +133,30 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths: []
+--- !u!114 &4731188365934217337
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5808786038972341042}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3fe3bceb20e43d74c9ce5f375b250154, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &2461392959273531238
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5808786038972341042}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c62d30aa596652e4da31f256a3a3f0a0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  canCollideWith:
+  - Enemy
+  adaptColliderToAnimations: 1
