@@ -28,7 +28,8 @@ public class EffectCard : Card
         switch(GetData().targetStat)
         {
             case TargetStat.SPEED:
-                PlayerController.instance.ModifySpeed(GetData().statModifier, GetData().duration);
+                // PlayerController.instance.ModifySpeed(GetData().statModifier, GetData().duration);
+                StatsLocator.GetStatsService().ModifyStat(TargetStat.SPEED, PlayerController.instance.GetPlayerSpeed(), GetData().statModifier, GetData().duration);
             break;
 
             case TargetStat.DAMAGE:

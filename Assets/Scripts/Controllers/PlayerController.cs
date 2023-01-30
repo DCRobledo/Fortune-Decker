@@ -78,6 +78,9 @@ public class PlayerController : MonoBehaviour
 
         navigateMenuButton = new NagivateMenuCommand();
         confirmOptionButton = new ConfirmOptionCommand();
+
+        // Locate the stats modification service
+        StatsLocator.SetStatsService(new StatsProvider());
     }
 
 
@@ -246,6 +249,10 @@ public class PlayerController : MonoBehaviour
         levelUpEvent?.Invoke();
     }
 
+    public void SetPlayerSpeed(int speed)
+    {
+        playerMovement.SetSpeed(speed);
+    }
 
     public void ModifySpeed(float modifier, int duration)
     {
@@ -362,6 +369,11 @@ public class PlayerController : MonoBehaviour
     public int GetPlayerLevel()
     {
         return this.playerLevel;
+    }
+
+    public int GetPlayerSpeed()
+    {
+        return playerMovement.GetSpeed();
     }
 
     public float GetExtraDamage()
