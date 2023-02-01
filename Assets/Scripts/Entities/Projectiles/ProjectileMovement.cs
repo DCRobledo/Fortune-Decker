@@ -11,22 +11,6 @@ public class ProjectileMovement : EntityMovement
     private Vector2 targetDirection;
 
 
-    public void Init(Vector2 targetDirection, int speed, int range)
-    {
-        this.targetDirection = targetDirection;
-        this.speed = speed;
-        this.range = range;
-    }
-
-
-    private void Update() 
-    {
-        if(range > 0)
-        {
-            CheckRange();
-        }
-    }
-
     private void Start()
     {
         // Register initial position
@@ -50,6 +34,21 @@ public class ProjectileMovement : EntityMovement
 
         // Move
         base.Move(targetDirection.x, targetDirection.y);
+    }
+
+    public void Init(Vector2 targetDirection, int speed, int range)
+    {
+        this.targetDirection = targetDirection;
+        this.speed = speed;
+        this.range = range;
+    }
+
+    private void Update() 
+    {
+        if(range > 0)
+        {
+            CheckRange();
+        }
     }
 
     private void CheckRange()

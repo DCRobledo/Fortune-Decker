@@ -29,7 +29,8 @@ public class EntityMovement : MonoBehaviour
 
     public virtual void Move(float x, float y) 
     {
-        Vector2 smoothedVelocity = Vector2.SmoothDamp(
+        Vector2 smoothedVelocity = Vector2.SmoothDamp
+        (
             movementVelocity,
             new Vector2(x, y),
             ref velocity,
