@@ -5,9 +5,14 @@ using UnityEngine;
 [System.Serializable]
 public class EffectCard : Card
 {
+    private IStatsService statsService;
+
+
     public EffectCard(CardSO dataSO)
     {
         this.dataSO = dataSO;
+
+        statsService = StatsLocator.GetStatsService();
 
         base.Init();
     }
@@ -29,7 +34,7 @@ public class EffectCard : Card
         {
             case TargetStat.SPEED:
                 // PlayerController.instance.ModifySpeed(GetData().statModifier, GetData().duration);
-                StatsLocator.GetStatsService().ModifyStat(TargetStat.SPEED, PlayerController.instance.GetPlayerSpeed(), GetData().statModifier, GetData().duration);
+                statsService.ModifyStat(TargetStat.SPEED, PlayerController.instance.GetPlayerSpeed(), GetData().statModifier, GetData().duration);
             break;
 
             case TargetStat.DAMAGE:
