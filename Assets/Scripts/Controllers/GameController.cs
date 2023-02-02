@@ -18,6 +18,9 @@ public class GameController : MonoBehaviour
     [SerializeField]
     private GameObject coroutineHandlerPrefab;
 
+    public static Action enterBulletTimeEvent;
+    public static Action exitBulletTimeEvent;
+
 
     private void Awake() 
     {
@@ -90,12 +93,18 @@ public class GameController : MonoBehaviour
 
         // Start Timer
         StartCoroutine(BulletTimeTimer());
+
+        // Invoke event
+        enterBulletTimeEvent?.Invoke();
     }
 
     public void ExitBulletTime()
     {
         // Return to normal game pace
         Time.timeScale = 1f;
+
+        // Invoke event
+        exitBulletTimeEvent?.Invoke();
     }
 
     private IEnumerator BulletTimeTimer()

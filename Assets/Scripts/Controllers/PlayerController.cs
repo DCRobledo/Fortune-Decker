@@ -87,12 +87,14 @@ public class PlayerController : MonoBehaviour
 
         // Subscribe input actions to commands
         inputActions.Player.Dash.performed += context => dashButton.Execute();
-        //inputActions.Player.UseCard.performed += context => useCardButton.Execute();
-        inputActions.Player.UseCard.performed += context => UIController.instance.PushPage(UIType.BULLET_TIME);
+
+        inputActions.Player.UseCard.performed += context => useCardButton.Execute();
         inputActions.Player.UseCard.canceled += context =>  UIController.instance.PopPage(UIType.BULLET_TIME);
+
         inputActions.Player.NextCard.performed += context => changeCardButton.ExecuteWithParameters(1);
         inputActions.Player.PrevCard.performed += context => changeCardButton.ExecuteWithParameters(-1);
         inputActions.Player.Scroll.performed += context => changeCardButton.ExecuteWithParameters(inputActions.Player.Scroll.ReadValue<Vector2>()[1]);
+        
         inputActions.Player.Pause.performed += context => pauseButton.Execute();
 
         inputActions.UI.NavigateMenu.performed += context => navigateMenuButton.ExecuteWithParameters(inputActions.UI.NavigateMenu.ReadValue<Vector2>());

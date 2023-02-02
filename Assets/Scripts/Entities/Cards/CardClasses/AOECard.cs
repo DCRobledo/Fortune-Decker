@@ -15,9 +15,20 @@ public class AOECard : Card
 
     public override void Execute()
     {
-        CreateAOE();
+        if(!GetData().spawnOnPlayer)
+        {
+            UIController.instance.PushPage(UIType.BULLET_TIME);
 
-        base.Execute();
+            GameController.exitBulletTimeEvent += CreateAOE;
+            GameController.exitBulletTimeEvent += base.Execute;
+        }
+
+        else
+        {
+            CreateAOE();
+
+            base.Execute();
+        }
     }
 
     public void CreateAOE()
@@ -54,6 +65,13 @@ public class AOECard : Card
 
         // Initialize its components
         AOE.GetComponent<EntityCollisions>().Init(GetData().isTrigger, delegate { AOE.GetComponent<Animator>().SetTrigger("activate"); });
+
+        // Reset GameController events if needed
+        if(!GetData().spawnOnPlayer)
+        {
+            GameController.exitBulletTimeEvent -= CreateAOE;
+            GameController.exitBulletTimeEvent -= base.Execute;
+        }
     }
 
 
