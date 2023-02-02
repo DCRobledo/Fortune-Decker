@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 [DisallowMultipleComponent]
-public class EntityActions : MonoBehaviour
+public class EntitySkills : MonoBehaviour
 {
     
 }

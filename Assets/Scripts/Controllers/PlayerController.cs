@@ -16,7 +16,7 @@ public class PlayerController : MonoBehaviour
     private Transform aimRotator;
 
     private PlayerMovement playerMovement;
-    private PlayerActions playerActions;
+    private PlayerSkills playerSkills;
     private EntityGraphics playerGraphics;
 
     private Command moveButton;
@@ -43,8 +43,8 @@ public class PlayerController : MonoBehaviour
 
     public bool isGamepad;
 
-    private Dictionary<TargetStat, float> statsEffects = new Dictionary<TargetStat, float>();
-    private Dictionary<TargetStat, float> statsValues = new Dictionary<TargetStat, float>();
+    private Dictionary<Stat, float> statsEffects = new Dictionary<Stat, float>();
+    private Dictionary<Stat, float> statsValues = new Dictionary<Stat, float>();
 
     public static Action levelUpEvent;
     public static Action<int> lifesModifiedEvent;
@@ -66,13 +66,13 @@ public class PlayerController : MonoBehaviour
         aimRotator = player.transform.GetChild(0);
 
         playerMovement = player.GetComponent<PlayerMovement>();
-        playerActions = player.GetComponent<PlayerActions>();
+        playerSkills = player.GetComponent<PlayerSkills>();
         playerGraphics = player.GetComponent<EntityGraphics>();
 
         // Construct command objects
         moveButton = new MoveCommand(playerMovement);
         dashButton = new DashCommand(playerMovement);
-        useCardButton = new UseCardCommand(playerActions);
+        useCardButton = new UseCardCommand(playerSkills);
         changeCardButton = new ChangeCardCommand();
         pauseButton = new PauseCommand();
 
@@ -254,24 +254,24 @@ public class PlayerController : MonoBehaviour
     public void ModifySpeed(float modifier, int duration)
     {
         // Store original value
-        statsValues[TargetStat.SPEED] = playerMovement.GetSpeed();
+        statsValues[Stat.SPEED] = playerMovement.GetSpeed();
 
         // Modify the stat
         playerMovement.SetSpeed((int) (playerMovement.GetSpeed() * modifier));
 
         // Record the effect in the dictionary
-        statsEffects[TargetStat.SPEED] = duration + 1;
+        statsEffects[Stat.SPEED] = duration + 1;
 
         // Create delegate for reset
         if(duration > 0)
         {
             CardController.cardDiscartedEvent += delegate 
             {
-                statsEffects[TargetStat.SPEED]--;
+                statsEffects[Stat.SPEED]--;
 
-                if(statsEffects[TargetStat.SPEED] <= 0)
+                if(statsEffects[Stat.SPEED] <= 0)
                 {
-                    playerMovement.SetSpeed((int) statsValues[TargetStat.SPEED]);
+                    playerMovement.SetSpeed((int) statsValues[Stat.SPEED]);
                 }
             };
         }
@@ -280,24 +280,24 @@ public class PlayerController : MonoBehaviour
     public void ModifyExtraDamage(float modifier, int duration)
     {
         // Store original value
-        statsValues[TargetStat.DAMAGE] = this.extraDamage;
+        statsValues[Stat.DAMAGE] = this.extraDamage;
 
         // Modify the stat
         this.extraDamage = modifier;
 
         // Record the effect in the dictionary
-        statsEffects[TargetStat.DAMAGE] = duration + 1;
+        statsEffects[Stat.DAMAGE] = duration + 1;
 
         // Create delegate for reset
         if(duration > 0)
         {
             CardController.cardDiscartedEvent += delegate 
             {
-                statsEffects[TargetStat.DAMAGE]--;
+                statsEffects[Stat.DAMAGE]--;
 
-                if(statsEffects[TargetStat.DAMAGE] <= 0)
+                if(statsEffects[Stat.DAMAGE] <= 0)
                 {
-                    this.extraDamage = statsValues[TargetStat.DAMAGE];
+                    this.extraDamage = statsValues[Stat.DAMAGE];
                 }
             };
         }
@@ -306,24 +306,24 @@ public class PlayerController : MonoBehaviour
     public void ModifyCoolDownReduction(float modifier, int duration)
     {
         // Store original value
-        statsValues[TargetStat.COOLDOWN] = playerActions.GetCoolDownReduction();
+        statsValues[Stat.COOLDOWN] = playerSkills.GetCoolDownReduction();
 
         // Modify the stat
-        playerActions.SetCoolDownReduction((int) (playerActions.GetCoolDownReduction() + modifier));
+        playerSkills.SetCoolDownReduction((int) (playerSkills.GetCoolDownReduction() + modifier));
 
         // Record the effect in the dictionary
-        statsEffects[TargetStat.COOLDOWN] = duration + 1;
+        statsEffects[Stat.COOLDOWN] = duration + 1;
 
         // Create delegate for reset
         if(duration > 0)
         {
             CardController.cardDiscartedEvent += delegate 
             {
-                statsEffects[TargetStat.COOLDOWN]--;
+                statsEffects[Stat.COOLDOWN]--;
 
-                if(statsEffects[TargetStat.COOLDOWN] <= 0)
+                if(statsEffects[Stat.COOLDOWN] <= 0)
                 {
-                    playerActions.SetCoolDownReduction((int) statsValues[TargetStat.COOLDOWN]);
+                    playerSkills.SetCoolDownReduction((int) statsValues[Stat.COOLDOWN]);
                 }
             };
         }

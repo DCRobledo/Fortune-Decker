@@ -3,7 +3,7 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class PlayerActions : EntityActions
+public class PlayerSkills : EntitySkills
 {
     private bool isOnCoolDown;
 

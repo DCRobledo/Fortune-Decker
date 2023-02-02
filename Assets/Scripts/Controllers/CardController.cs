@@ -38,12 +38,12 @@ public class CardController : MonoBehaviour
 
     private void OnEnable() 
     {
-        PlayerActions.cardUsedEvent += UpdateActiveCardChargesText;
+        PlayerSkills.cardUsedEvent += UpdateActiveCardChargesText;
     }
 
     private void OnDisable() 
     {
-        PlayerActions.cardUsedEvent -= UpdateActiveCardChargesText;
+        PlayerSkills.cardUsedEvent -= UpdateActiveCardChargesText;
     }
 
 

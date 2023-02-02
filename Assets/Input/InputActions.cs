@@ -441,7 +441,7 @@ public partial class @InputActions : IInputActionCollection2, IDisposable
 
     // Player
     private readonly InputActionMap m_Player;
-    private IPlayerActions m_PlayerActionsCallbackInterface;
+    private IPlayerSkills m_PlayerSkillsCallbackInterface;
     private readonly InputAction m_Player_Movement;
     private readonly InputAction m_Player_Dash;
     private readonly InputAction m_Player_UseCard;
@@ -450,10 +450,10 @@ public partial class @InputActions : IInputActionCollection2, IDisposable
     private readonly InputAction m_Player_NextCard;
     private readonly InputAction m_Player_PrevCard;
     private readonly InputAction m_Player_Pause;
-    public struct PlayerActions
+    public struct PlayerSkills
     {
         private @InputActions m_Wrapper;
-        public PlayerActions(@InputActions wrapper) { m_Wrapper = wrapper; }
+        public PlayerSkills(@InputActions wrapper) { m_Wrapper = wrapper; }
         public InputAction @Movement => m_Wrapper.m_Player_Movement;
         public InputAction @Dash => m_Wrapper.m_Player_Dash;
         public InputAction @UseCard => m_Wrapper.m_Player_UseCard;
@@ -466,37 +466,37 @@ public partial class @InputActions : IInputActionCollection2, IDisposable
         public void Enable() { Get().Enable(); }
         public void Disable() { Get().Disable(); }
         public bool enabled => Get().enabled;
-        public static implicit operator InputActionMap(PlayerActions set) { return set.Get(); }
-        public void SetCallbacks(IPlayerActions instance)
+        public static implicit operator InputActionMap(PlayerSkills set) { return set.Get(); }
+        public void SetCallbacks(IPlayerSkills instance)
         {
-            if (m_Wrapper.m_PlayerActionsCallbackInterface != null)
+            if (m_Wrapper.m_PlayerSkillsCallbackInterface != null)
             {
-                @Movement.started -= m_Wrapper.m_PlayerActionsCallbackInterface.OnMovement;
-                @Movement.performed -= m_Wrapper.m_PlayerActionsCallbackInterface.OnMovement;
-                @Movement.canceled -= m_Wrapper.m_PlayerActionsCallbackInterface.OnMovement;
-                @Dash.started -= m_Wrapper.m_PlayerActionsCallbackInterface.OnDash;
-                @Dash.performed -= m_Wrapper.m_PlayerActionsCallbackInterface.OnDash;
-                @Dash.canceled -= m_Wrapper.m_PlayerActionsCallbackInterface.OnDash;
-                @UseCard.started -= m_Wrapper.m_PlayerActionsCallbackInterface.OnUseCard;
-                @UseCard.performed -= m_Wrapper.m_PlayerActionsCallbackInterface.OnUseCard;
-                @UseCard.canceled -= m_Wrapper.m_PlayerActionsCallbackInterface.OnUseCard;
-                @Aim.started -= m_Wrapper.m_PlayerActionsCallbackInterface.OnAim;
-                @Aim.performed -= m_Wrapper.m_PlayerActionsCallbackInterface.OnAim;
-                @Aim.canceled -= m_Wrapper.m_PlayerActionsCallbackInterface.OnAim;
-                @Scroll.started -= m_Wrapper.m_PlayerActionsCallbackInterface.OnScroll;
-                @Scroll.performed -= m_Wrapper.m_PlayerActionsCallbackInterface.OnScroll;
-                @Scroll.canceled -= m_Wrapper.m_PlayerActionsCallbackInterface.OnScroll;
-                @NextCard.started -= m_Wrapper.m_PlayerActionsCallbackInterface.OnNextCard;
-                @NextCard.performed -= m_Wrapper.m_PlayerActionsCallbackInterface.OnNextCard;
-                @NextCard.canceled -= m_Wrapper.m_PlayerActionsCallbackInterface.OnNextCard;
-                @PrevCard.started -= m_Wrapper.m_PlayerActionsCallbackInterface.OnPrevCard;
-                @PrevCard.performed -= m_Wrapper.m_PlayerActionsCallbackInterface.OnPrevCard;
-                @PrevCard.canceled -= m_Wrapper.m_PlayerActionsCallbackInterface.OnPrevCard;
-                @Pause.started -= m_Wrapper.m_PlayerActionsCallbackInterface.OnPause;
-                @Pause.performed -= m_Wrapper.m_PlayerActionsCallbackInterface.OnPause;
-                @Pause.canceled -= m_Wrapper.m_PlayerActionsCallbackInterface.OnPause;
+                @Movement.started -= m_Wrapper.m_PlayerSkillsCallbackInterface.OnMovement;
+                @Movement.performed -= m_Wrapper.m_PlayerSkillsCallbackInterface.OnMovement;
+                @Movement.canceled -= m_Wrapper.m_PlayerSkillsCallbackInterface.OnMovement;
+                @Dash.started -= m_Wrapper.m_PlayerSkillsCallbackInterface.OnDash;
+                @Dash.performed -= m_Wrapper.m_PlayerSkillsCallbackInterface.OnDash;
+                @Dash.canceled -= m_Wrapper.m_PlayerSkillsCallbackInterface.OnDash;
+                @UseCard.started -= m_Wrapper.m_PlayerSkillsCallbackInterface.OnUseCard;
+                @UseCard.performed -= m_Wrapper.m_PlayerSkillsCallbackInterface.OnUseCard;
+                @UseCard.canceled -= m_Wrapper.m_PlayerSkillsCallbackInterface.OnUseCard;
+                @Aim.started -= m_Wrapper.m_PlayerSkillsCallbackInterface.OnAim;
+                @Aim.performed -= m_Wrapper.m_PlayerSkillsCallbackInterface.OnAim;
+                @Aim.canceled -= m_Wrapper.m_PlayerSkillsCallbackInterface.OnAim;
+                @Scroll.started -= m_Wrapper.m_PlayerSkillsCallbackInterface.OnScroll;
+                @Scroll.performed -= m_Wrapper.m_PlayerSkillsCallbackInterface.OnScroll;
+                @Scroll.canceled -= m_Wrapper.m_PlayerSkillsCallbackInterface.OnScroll;
+                @NextCard.started -= m_Wrapper.m_PlayerSkillsCallbackInterface.OnNextCard;
+                @NextCard.performed -= m_Wrapper.m_PlayerSkillsCallbackInterface.OnNextCard;
+                @NextCard.canceled -= m_Wrapper.m_PlayerSkillsCallbackInterface.OnNextCard;
+                @PrevCard.started -= m_Wrapper.m_PlayerSkillsCallbackInterface.OnPrevCard;
+                @PrevCard.performed -= m_Wrapper.m_PlayerSkillsCallbackInterface.OnPrevCard;
+                @PrevCard.canceled -= m_Wrapper.m_PlayerSkillsCallbackInterface.OnPrevCard;
+                @Pause.started -= m_Wrapper.m_PlayerSkillsCallbackInterface.OnPause;
+                @Pause.performed -= m_Wrapper.m_PlayerSkillsCallbackInterface.OnPause;
+                @Pause.canceled -= m_Wrapper.m_PlayerSkillsCallbackInterface.OnPause;
             }
-            m_Wrapper.m_PlayerActionsCallbackInterface = instance;
+            m_Wrapper.m_PlayerSkillsCallbackInterface = instance;
             if (instance != null)
             {
                 @Movement.started += instance.OnMovement;
@@ -526,7 +526,7 @@ public partial class @InputActions : IInputActionCollection2, IDisposable
             }
         }
     }
-    public PlayerActions @Player => new PlayerActions(this);
+    public PlayerSkills @Player => new PlayerSkills(this);
 
     // UI
     private readonly InputActionMap m_UI;
@@ -586,7 +586,7 @@ public partial class @InputActions : IInputActionCollection2, IDisposable
             return asset.controlSchemes[m_KeyboardMouseSchemeIndex];
         }
     }
-    public interface IPlayerActions
+    public interface IPlayerSkills
     {
         void OnMovement(InputAction.CallbackContext context);
         void OnDash(InputAction.CallbackContext context);

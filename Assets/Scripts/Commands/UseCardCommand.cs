@@ -4,16 +4,16 @@ using UnityEngine;
 
 public class UseCardCommand : Command
 {
-    private PlayerActions playerActions;
+    private PlayerSkills playerSkills;
 
-    public UseCardCommand(PlayerActions playerActions)
+    public UseCardCommand(PlayerSkills playerSkills)
     {
-        this.playerActions = playerActions;
+        this.playerSkills = playerSkills;
     }
 
     public override void Execute() 
     {
-        playerActions.UseCard();
+        playerSkills.UseCard();
     }
 
     public override void ExecuteWithParameters(params object[] parameters) { throw new System.NotImplementedException(); }

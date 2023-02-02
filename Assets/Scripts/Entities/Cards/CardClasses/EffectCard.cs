@@ -25,21 +25,21 @@ public class EffectCard : Card
 
     private void ModifyPlayerStat()
     {
-        switch(GetData().targetStat)
+        switch(GetData().stat)
         {
-            case TargetStat.SPEED:
+            case Stat.SPEED:
                 PlayerController.instance.ModifySpeed(GetData().statModifier, GetData().duration);
             break;
 
-            case TargetStat.DAMAGE:
+            case Stat.DAMAGE:
                 PlayerController.instance.ModifyExtraDamage(GetData().statModifier, GetData().duration);
             break;
 
-            case TargetStat.COOLDOWN:
+            case Stat.COOLDOWN:
                 PlayerController.instance.ModifyCoolDownReduction(GetData().statModifier, GetData().duration);
             break;
 
-            case TargetStat.HEALTH:
+            case Stat.HEALTH:
                 PlayerController.instance.ModifyLifes((int) GetData().statModifier);
             break;
 
