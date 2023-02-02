@@ -106,6 +106,22 @@ public class UIController : MonoBehaviour
         }
     }
 
+    public void PopPage(UIType type)
+    {
+        UIPage page = GetUIPage(type);
+
+        if(page == null || !IsPageOnTopOfStack(type))
+        {
+            Debug.LogWarning("[WARNING]: You are trying to pop a page which is not in top of the stack");
+        }
+
+        else
+        {
+            PopPage();
+        }
+    }
+
+
 
     public UIPage GetUIPage(UIType type)
     {

@@ -2,5 +2,6 @@ public enum UIType
 {
     HUD,
     LEVEL_UP,
-    PAUSE
+    PAUSE,
+    BULLET_TIME
 }

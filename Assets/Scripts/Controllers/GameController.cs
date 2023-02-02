@@ -9,6 +9,9 @@ public class GameController : MonoBehaviour
 
     private bool isGamePaused;
 
+    [SerializeField][Range(0.2f, 5f)]
+    private float bulletTimeLimit;
+
     public static Action pauseEvent;
     public static Action unPauseEvent;
 
@@ -77,6 +80,30 @@ public class GameController : MonoBehaviour
 
             isGamePaused = false;
         }
+    }
+
+
+    public void EnterBulletTime()
+    {
+        // Slow Down Game
+        Time.timeScale = 0.25f;
+
+        // Start Timer
+        StartCoroutine(BulletTimeTimer());
+    }
+
+    public void ExitBulletTime()
+    {
+        // Return to normal game pace
+        Time.timeScale = 1f;
+    }
+
+    private IEnumerator BulletTimeTimer()
+    {
+        // We divide the time limit by 4 because we have already slowed down the game loop by 4
+        yield return new WaitForSeconds(bulletTimeLimit / 4f);
+
+        UIController.instance.PopPage(UIType.BULLET_TIME);
     }
 
 
