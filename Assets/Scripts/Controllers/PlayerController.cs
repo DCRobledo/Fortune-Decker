@@ -205,7 +205,7 @@ public class PlayerController : MonoBehaviour
         Cursor.visible = !isGamepad;
     }
 
-    public Vector2 GetAimDirection(bool normalize = false)
+    public Vector3 GetAimDirection(bool normalize = false)
     {
         Vector2 aimDirection = inputActions.Player.Aim.ReadValue<Vector2>();
 
@@ -388,7 +388,7 @@ public class PlayerController : MonoBehaviour
         return player.transform;
     }
 
-    public Vector2 GetPlayerPosition()
+    public Vector3 GetPlayerPosition()
     {
         return this.player.transform.position;
     }

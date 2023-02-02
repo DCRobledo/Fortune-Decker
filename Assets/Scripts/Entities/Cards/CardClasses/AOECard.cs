@@ -34,7 +34,7 @@ public class AOECard : Card
     public void CreateAOE()
     {
         // Instantiate the AOE
-        Vector2 targetPosition = GetData().spawnOnPlayer ? PlayerController.instance.GetPlayerPosition() : PlayerController.instance.GetMousePosition();
+        Vector2 targetPosition = GetData().spawnOnPlayer ? PlayerController.instance.GetPlayerPosition() : GameController.instance.GetTooltipPosition();
 
         GameObject AOE = GameObject.Instantiate(GetData().AOEPrefab, targetPosition, Quaternion.identity);
 

@@ -10,14 +10,23 @@ public class GameController : MonoBehaviour
     private bool isGamePaused;
     private bool isBulletTimeOn;
 
-    [SerializeField][Range(0.2f, 5f)]
-    private float bulletTimeLimit;
-
     public static Action pauseEvent;
     public static Action unPauseEvent;
 
+    [Header("Coroutine Service")]
+
     [SerializeField]
     private GameObject coroutineHandlerPrefab;
+
+    [Header("Bullet Time")]
+
+    [SerializeField] [Range(0.2f, 5f)]
+    private float bulletTimeLimit;
+
+    [SerializeField]
+    private GameObject bulletTimeTooltipPrefab;
+
+    private GameObject bulletTimeTooltip;
 
     public static Action enterBulletTimeEvent;
     public static Action exitBulletTimeEvent;
@@ -89,6 +98,9 @@ public class GameController : MonoBehaviour
 
     public void EnterBulletTime(bool showUI = false)
     {
+        // Spawn tooltip
+        bulletTimeTooltip = Instantiate(bulletTimeTooltipPrefab, PlayerController.instance.GetPlayerPosition(), Quaternion.identity);
+
         // Show UI if needed
         if(showUI)
         {
@@ -111,6 +123,9 @@ public class GameController : MonoBehaviour
     {
         if(isBulletTimeOn)
         {
+            //Destroy bullet time tooltip
+            Destroy(bulletTimeTooltip);
+
             // Hide UI if needed
             if(UIController.instance.IsPageOnTopOfStack(UIType.BULLET_TIME))
             {
@@ -142,6 +157,16 @@ public class GameController : MonoBehaviour
         Application.Quit();
     }
 
+
+    public Vector3 GetTooltipPosition()
+    {
+        if(bulletTimeTooltip != null)
+        {
+            return bulletTimeTooltip.transform.position;
+        }
+
+        return Vector3.zero;
+    }
 
     public bool IsGamePaused()
     {

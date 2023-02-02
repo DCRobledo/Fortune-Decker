@@ -1214,6 +1214,10 @@ PrefabInstance:
       propertyPath: bulletTimeLimit
       value: 5
       objectReference: {fileID: 0}
+    - target: {fileID: 5622989132889542410, guid: cb6bab90f4a82604882efb55f163f037, type: 3}
+      propertyPath: bulletTimeTooltipPrefab
+      value: 
+      objectReference: {fileID: 4019797462030716127, guid: 3a64b4bdcebd21e49a0cfa5b3a40c2fa, type: 3}
     - target: {fileID: 5622989132889542644, guid: cb6bab90f4a82604882efb55f163f037, type: 3}
       propertyPath: m_Name
       value: gameController
