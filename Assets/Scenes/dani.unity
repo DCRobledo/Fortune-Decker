@@ -1277,11 +1277,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5320754273458317382, guid: 6f716625a8b61aa4d8d525708d25bd89, type: 3}
       propertyPath: popEvent.m_PersistentCalls.m_Calls.Array.size
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5320754273458317382, guid: 6f716625a8b61aa4d8d525708d25bd89, type: 3}
       propertyPath: pushEvent.m_PersistentCalls.m_Calls.Array.size
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5320754273458317382, guid: 6f716625a8b61aa4d8d525708d25bd89, type: 3}
       propertyPath: popEvent.m_PersistentCalls.m_Calls.Array.data[0].m_Mode

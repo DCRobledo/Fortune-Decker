@@ -17,7 +17,7 @@ public class AOECard : Card
     {
         if(!GetData().spawnOnPlayer)
         {
-            UIController.instance.PushPage(UIType.BULLET_TIME);
+            GameController.instance.EnterBulletTime(true);
 
             GameController.exitBulletTimeEvent += CreateAOE;
             GameController.exitBulletTimeEvent += base.Execute;

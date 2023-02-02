@@ -8,6 +8,7 @@ public class GameController : MonoBehaviour
     public static GameController instance;
 
     private bool isGamePaused;
+    private bool isBulletTimeOn;
 
     [SerializeField][Range(0.2f, 5f)]
     private float bulletTimeLimit;
@@ -86,8 +87,14 @@ public class GameController : MonoBehaviour
     }
 
 
-    public void EnterBulletTime()
+    public void EnterBulletTime(bool showUI = false)
     {
+        // Show UI if needed
+        if(showUI)
+        {
+            UIController.instance.PushPage(UIType.BULLET_TIME);
+        }
+
         // Slow Down Game
         Time.timeScale = 0.25f;
 
@@ -96,15 +103,29 @@ public class GameController : MonoBehaviour
 
         // Invoke event
         enterBulletTimeEvent?.Invoke();
+
+        isBulletTimeOn = true;
     }
 
     public void ExitBulletTime()
     {
-        // Return to normal game pace
-        Time.timeScale = 1f;
+        if(isBulletTimeOn)
+        {
+            // Hide UI if needed
+            if(UIController.instance.IsPageOnTopOfStack(UIType.BULLET_TIME))
+            {
+                UIController.instance.PopPage();
+            }
 
-        // Invoke event
-        exitBulletTimeEvent?.Invoke();
+            // Return to normal game pace
+            Time.timeScale = 1f;
+
+            // Invoke event
+            exitBulletTimeEvent?.Invoke();
+
+            isBulletTimeOn = false;
+        }
+        
     }
 
     private IEnumerator BulletTimeTimer()
@@ -112,7 +133,7 @@ public class GameController : MonoBehaviour
         // We divide the time limit by 4 because we have already slowed down the game loop by 4
         yield return new WaitForSeconds(bulletTimeLimit / 4f);
 
-        UIController.instance.PopPage(UIType.BULLET_TIME);
+        ExitBulletTime();
     }
 
 
