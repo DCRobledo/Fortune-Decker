@@ -15,15 +15,26 @@ public class AOECard : Card
 
     public override void Execute()
     {
-        CreateAOE();
+        if(!GetData().spawnOnPlayer)
+        {
+            GameController.instance.EnterBulletTime(true);
 
-        base.Execute();
+            GameController.exitBulletTimeEvent += CreateAOE;
+            GameController.exitBulletTimeEvent += base.Execute;
+        }
+
+        else
+        {
+            CreateAOE();
+
+            base.Execute();
+        }
     }
 
     public void CreateAOE()
     {
         // Instantiate the AOE
-        Vector2 targetPosition = GetData().spawnOnPlayer ? PlayerController.instance.GetPlayerPosition() : PlayerController.instance.GetMousePosition();
+        Vector2 targetPosition = GetData().spawnOnPlayer ? PlayerController.instance.GetPlayerPosition() : GameController.instance.GetTooltipPosition();
 
         GameObject AOE = GameObject.Instantiate(GetData().AOEPrefab, targetPosition, Quaternion.identity);
 
@@ -54,6 +65,13 @@ public class AOECard : Card
 
         // Initialize its components
         AOE.GetComponent<EntityCollisions>().Init(GetData().isTrigger, delegate { AOE.GetComponent<Animator>().SetTrigger("activate"); });
+
+        // Reset GameController events if needed
+        if(!GetData().spawnOnPlayer)
+        {
+            GameController.exitBulletTimeEvent -= CreateAOE;
+            GameController.exitBulletTimeEvent -= base.Execute;
+        }
     }
 
 

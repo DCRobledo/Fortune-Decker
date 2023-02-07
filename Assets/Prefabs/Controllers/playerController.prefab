@@ -45,6 +45,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f3e49c22263fc2c449510147a8b1271c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  dashModifierCounter: 0
   isGamepad: 0
 --- !u!114 &273393074
 MonoBehaviour:

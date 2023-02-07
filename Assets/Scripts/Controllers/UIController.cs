@@ -45,12 +45,12 @@ public class UIController : MonoBehaviour
 
     private void OnEnable() 
     {
-        PlayerController.levelUpEvent += delegate { PushPage(UIType.LEVEL_UP); };
+        
     }
 
     private void OnDisable() 
     {   
-        PlayerController.levelUpEvent -= delegate { PushPage(UIType.LEVEL_UP); };
+        
     }
 
     private void OnCancel()
@@ -105,6 +105,22 @@ public class UIController : MonoBehaviour
             Debug.LogWarning("[WARNING]: You are trying to pop a page but the UI stack only contains one page!");
         }
     }
+
+    public void PopPage(UIType type)
+    {
+        UIPage page = GetUIPage(type);
+
+        if(page == null || !IsPageOnTopOfStack(type))
+        {
+            Debug.LogWarning("[WARNING]: You are trying to pop a page which is not in top of the stack");
+        }
+
+        else
+        {
+            PopPage();
+        }
+    }
+
 
 
     public UIPage GetUIPage(UIType type)

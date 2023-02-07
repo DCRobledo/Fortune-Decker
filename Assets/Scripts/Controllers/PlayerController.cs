@@ -16,7 +16,7 @@ public class PlayerController : MonoBehaviour
     private Transform aimRotator;
 
     private PlayerMovement playerMovement;
-    private PlayerActions playerActions;
+    private PlayerSkills playerSkills;
     private EntityGraphics playerGraphics;
 
     private Command moveButton;
@@ -24,6 +24,7 @@ public class PlayerController : MonoBehaviour
     private Command useCardButton;
     private Command changeCardButton;
     private Command pauseButton;
+    private Command chooseNewCardButton;
 
     private Command navigateMenuButton;
     private Command confirmOptionButton;
@@ -43,8 +44,8 @@ public class PlayerController : MonoBehaviour
 
     public bool isGamepad;
 
-    private Dictionary<TargetStat, float> statsEffects = new Dictionary<TargetStat, float>();
-    private Dictionary<TargetStat, float> statsValues = new Dictionary<TargetStat, float>();
+    private Dictionary<Stat, float> statsEffects = new Dictionary<Stat, float>();
+    private Dictionary<Stat, float> statsValues = new Dictionary<Stat, float>();
 
     public static Action levelUpEvent;
     public static Action<int> lifesModifiedEvent;
@@ -66,15 +67,16 @@ public class PlayerController : MonoBehaviour
         aimRotator = player.transform.GetChild(0);
 
         playerMovement = player.GetComponent<PlayerMovement>();
-        playerActions = player.GetComponent<PlayerActions>();
+        playerSkills = player.GetComponent<PlayerSkills>();
         playerGraphics = player.GetComponent<EntityGraphics>();
 
         // Construct command objects
         moveButton = new MoveCommand(playerMovement);
         dashButton = new DashCommand(playerMovement);
-        useCardButton = new UseCardCommand(playerActions);
+        useCardButton = new UseCardCommand(playerSkills);
         changeCardButton = new ChangeCardCommand();
         pauseButton = new PauseCommand();
+        chooseNewCardButton = new ChooseNewCardCommand();
 
         navigateMenuButton = new NagivateMenuCommand();
         confirmOptionButton = new ConfirmOptionCommand();
@@ -87,11 +89,16 @@ public class PlayerController : MonoBehaviour
 
         // Subscribe input actions to commands
         inputActions.Player.Dash.performed += context => dashButton.Execute();
+
         inputActions.Player.UseCard.performed += context => useCardButton.Execute();
+        inputActions.Player.UseCard.canceled += context =>  GameController.instance.ExitBulletTime();
+
         inputActions.Player.NextCard.performed += context => changeCardButton.ExecuteWithParameters(1);
         inputActions.Player.PrevCard.performed += context => changeCardButton.ExecuteWithParameters(-1);
         inputActions.Player.Scroll.performed += context => changeCardButton.ExecuteWithParameters(inputActions.Player.Scroll.ReadValue<Vector2>()[1]);
+
         inputActions.Player.Pause.performed += context => pauseButton.Execute();
+        inputActions.Player.ChooseNewCard.performed += context => chooseNewCardButton.Execute();
 
         inputActions.UI.NavigateMenu.performed += context => navigateMenuButton.ExecuteWithParameters(inputActions.UI.NavigateMenu.ReadValue<Vector2>());
         inputActions.UI.ConfirmOption.performed += context => confirmOptionButton.Execute();
@@ -119,6 +126,7 @@ public class PlayerController : MonoBehaviour
         inputActions.Player.NextCard.Enable();
         inputActions.Player.PrevCard.Enable();
         inputActions.Player.Pause.Enable();
+        inputActions.Player.ChooseNewCard.Enable();
     }
 
     private void OnDisable() 
@@ -139,6 +147,7 @@ public class PlayerController : MonoBehaviour
         inputActions.Player.UseCard.Disable();
         inputActions.Player.NextCard.Disable();
         inputActions.Player.PrevCard.Disable();
+        inputActions.Player.ChooseNewCard.Disable();
 
         inputActions.UI.NavigateMenu.Disable();
         inputActions.UI.ConfirmOption.Disable();
@@ -201,7 +210,7 @@ public class PlayerController : MonoBehaviour
         Cursor.visible = !isGamepad;
     }
 
-    public Vector2 GetAimDirection(bool normalize = false)
+    public Vector3 GetAimDirection(bool normalize = false)
     {
         Vector2 aimDirection = inputActions.Player.Aim.ReadValue<Vector2>();
 
@@ -250,24 +259,24 @@ public class PlayerController : MonoBehaviour
     public void ModifySpeed(float modifier, int duration)
     {
         // Store original value
-        statsValues[TargetStat.SPEED] = playerMovement.GetSpeed();
+        statsValues[Stat.SPEED] = playerMovement.GetSpeed();
 
         // Modify the stat
         playerMovement.SetSpeed((int) (playerMovement.GetSpeed() * modifier));
 
         // Record the effect in the dictionary
-        statsEffects[TargetStat.SPEED] = duration + 1;
+        statsEffects[Stat.SPEED] = duration + 1;
 
         // Create delegate for reset
         if(duration > 0)
         {
             CardController.cardDiscartedEvent += delegate 
             {
-                statsEffects[TargetStat.SPEED]--;
+                statsEffects[Stat.SPEED]--;
 
-                if(statsEffects[TargetStat.SPEED] <= 0)
+                if(statsEffects[Stat.SPEED] <= 0)
                 {
-                    playerMovement.SetSpeed((int) statsValues[TargetStat.SPEED]);
+                    playerMovement.SetSpeed((int) statsValues[Stat.SPEED]);
                 }
             };
         }
@@ -276,24 +285,24 @@ public class PlayerController : MonoBehaviour
     public void ModifyExtraDamage(float modifier, int duration)
     {
         // Store original value
-        statsValues[TargetStat.DAMAGE] = this.extraDamage;
+        statsValues[Stat.DAMAGE] = this.extraDamage;
 
         // Modify the stat
         this.extraDamage = modifier;
 
         // Record the effect in the dictionary
-        statsEffects[TargetStat.DAMAGE] = duration + 1;
+        statsEffects[Stat.DAMAGE] = duration + 1;
 
         // Create delegate for reset
         if(duration > 0)
         {
             CardController.cardDiscartedEvent += delegate 
             {
-                statsEffects[TargetStat.DAMAGE]--;
+                statsEffects[Stat.DAMAGE]--;
 
-                if(statsEffects[TargetStat.DAMAGE] <= 0)
+                if(statsEffects[Stat.DAMAGE] <= 0)
                 {
-                    this.extraDamage = statsValues[TargetStat.DAMAGE];
+                    this.extraDamage = statsValues[Stat.DAMAGE];
                 }
             };
         }
@@ -302,24 +311,24 @@ public class PlayerController : MonoBehaviour
     public void ModifyCoolDownReduction(float modifier, int duration)
     {
         // Store original value
-        statsValues[TargetStat.COOLDOWN] = playerActions.GetCoolDownReduction();
+        statsValues[Stat.COOLDOWN] = playerSkills.GetCoolDownReduction();
 
         // Modify the stat
-        playerActions.SetCoolDownReduction((int) (playerActions.GetCoolDownReduction() + modifier));
+        playerSkills.SetCoolDownReduction((int) (playerSkills.GetCoolDownReduction() + modifier));
 
         // Record the effect in the dictionary
-        statsEffects[TargetStat.COOLDOWN] = duration + 1;
+        statsEffects[Stat.COOLDOWN] = duration + 1;
 
         // Create delegate for reset
         if(duration > 0)
         {
             CardController.cardDiscartedEvent += delegate 
             {
-                statsEffects[TargetStat.COOLDOWN]--;
+                statsEffects[Stat.COOLDOWN]--;
 
-                if(statsEffects[TargetStat.COOLDOWN] <= 0)
+                if(statsEffects[Stat.COOLDOWN] <= 0)
                 {
-                    playerActions.SetCoolDownReduction((int) statsValues[TargetStat.COOLDOWN]);
+                    playerSkills.SetCoolDownReduction((int) statsValues[Stat.COOLDOWN]);
                 }
             };
         }
@@ -384,7 +393,7 @@ public class PlayerController : MonoBehaviour
         return player.transform;
     }
 
-    public Vector2 GetPlayerPosition()
+    public Vector3 GetPlayerPosition()
     {
         return this.player.transform.position;
     }

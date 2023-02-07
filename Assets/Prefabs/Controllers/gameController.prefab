@@ -45,3 +45,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   coroutineHandlerPrefab: {fileID: 7631168156326521247, guid: 8486c7c7d11dbd64d896c31a4ebc869b, type: 3}
+  bulletTimeLimit: 5
+  bulletTimeTooltipPrefab: {fileID: 4019797462030716127, guid: 3a64b4bdcebd21e49a0cfa5b3a40c2fa, type: 3}

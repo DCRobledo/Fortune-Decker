@@ -15,7 +15,7 @@ public class EffectCardSO : CardSO
 
     [Space(10)]
 
-    public TargetStat targetStat;
+    public Stat stat;
 
     [Range(0f, 100f)]
     public float statModifier;

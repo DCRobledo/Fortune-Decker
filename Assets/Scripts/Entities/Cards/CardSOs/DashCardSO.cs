@@ -18,7 +18,7 @@ public class DashCardSO : CardSO
 
     [Space(10)]
 
-    public TargetStat targetStat;
+    public Stat stat;
 
     [Space(10)]
 

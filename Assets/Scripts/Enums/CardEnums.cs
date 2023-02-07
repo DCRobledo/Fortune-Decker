@@ -31,7 +31,7 @@ public enum ProjectileRange
     INFINITE = -1
 }
 
-public enum TargetStat 
+public enum Stat 
 {
     SPEED,
     DAMAGE,

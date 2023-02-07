@@ -98,6 +98,15 @@ public partial class @InputActions : IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""ChooseNewCard"",
+                    ""type"": ""Button"",
+                    ""id"": ""99ca4048-38e9-49f4-b5b8-7a9f5fa3f1dc"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -287,6 +296,28 @@ public partial class @InputActions : IInputActionCollection2, IDisposable
                     ""action"": ""Pause"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""bd024ade-4775-4e56-be39-25fb0cf45a2b"",
+                    ""path"": ""<Keyboard>/tab"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""KeyboardMouse"",
+                    ""action"": ""ChooseNewCard"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""f202e8d0-9ea6-4cf9-86b9-6449c7755094"",
+                    ""path"": ""<Gamepad>/select"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""Gamepad"",
+                    ""action"": ""ChooseNewCard"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         },
@@ -379,6 +410,7 @@ public partial class @InputActions : IInputActionCollection2, IDisposable
         m_Player_NextCard = m_Player.FindAction("NextCard", throwIfNotFound: true);
         m_Player_PrevCard = m_Player.FindAction("PrevCard", throwIfNotFound: true);
         m_Player_Pause = m_Player.FindAction("Pause", throwIfNotFound: true);
+        m_Player_ChooseNewCard = m_Player.FindAction("ChooseNewCard", throwIfNotFound: true);
         // UI
         m_UI = asset.FindActionMap("UI", throwIfNotFound: true);
         m_UI_NavigateMenu = m_UI.FindAction("NavigateMenu", throwIfNotFound: true);
@@ -450,6 +482,7 @@ public partial class @InputActions : IInputActionCollection2, IDisposable
     private readonly InputAction m_Player_NextCard;
     private readonly InputAction m_Player_PrevCard;
     private readonly InputAction m_Player_Pause;
+    private readonly InputAction m_Player_ChooseNewCard;
     public struct PlayerActions
     {
         private @InputActions m_Wrapper;
@@ -462,6 +495,7 @@ public partial class @InputActions : IInputActionCollection2, IDisposable
         public InputAction @NextCard => m_Wrapper.m_Player_NextCard;
         public InputAction @PrevCard => m_Wrapper.m_Player_PrevCard;
         public InputAction @Pause => m_Wrapper.m_Player_Pause;
+        public InputAction @ChooseNewCard => m_Wrapper.m_Player_ChooseNewCard;
         public InputActionMap Get() { return m_Wrapper.m_Player; }
         public void Enable() { Get().Enable(); }
         public void Disable() { Get().Disable(); }
@@ -495,6 +529,9 @@ public partial class @InputActions : IInputActionCollection2, IDisposable
                 @Pause.started -= m_Wrapper.m_PlayerActionsCallbackInterface.OnPause;
                 @Pause.performed -= m_Wrapper.m_PlayerActionsCallbackInterface.OnPause;
                 @Pause.canceled -= m_Wrapper.m_PlayerActionsCallbackInterface.OnPause;
+                @ChooseNewCard.started -= m_Wrapper.m_PlayerActionsCallbackInterface.OnChooseNewCard;
+                @ChooseNewCard.performed -= m_Wrapper.m_PlayerActionsCallbackInterface.OnChooseNewCard;
+                @ChooseNewCard.canceled -= m_Wrapper.m_PlayerActionsCallbackInterface.OnChooseNewCard;
             }
             m_Wrapper.m_PlayerActionsCallbackInterface = instance;
             if (instance != null)
@@ -523,6 +560,9 @@ public partial class @InputActions : IInputActionCollection2, IDisposable
                 @Pause.started += instance.OnPause;
                 @Pause.performed += instance.OnPause;
                 @Pause.canceled += instance.OnPause;
+                @ChooseNewCard.started += instance.OnChooseNewCard;
+                @ChooseNewCard.performed += instance.OnChooseNewCard;
+                @ChooseNewCard.canceled += instance.OnChooseNewCard;
             }
         }
     }
@@ -596,6 +636,7 @@ public partial class @InputActions : IInputActionCollection2, IDisposable
         void OnNextCard(InputAction.CallbackContext context);
         void OnPrevCard(InputAction.CallbackContext context);
         void OnPause(InputAction.CallbackContext context);
+        void OnChooseNewCard(InputAction.CallbackContext context);
     }
     public interface IUIActions
     {
