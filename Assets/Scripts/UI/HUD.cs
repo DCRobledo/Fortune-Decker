@@ -14,6 +14,9 @@ public class HUD : MonoBehaviour
     [SerializeField]
     private Image experienceBar;
 
+    [SerializeField]
+    private GameObject levelUpIndicator;
+
     private float experienceBarMaxHeight;
 
     [SerializeField]
@@ -21,6 +24,8 @@ public class HUD : MonoBehaviour
 
     [SerializeField]
     private Transform lifes;
+
+    private int numOfCardsToChoose;
 
 
     private void Awake() 
@@ -35,6 +40,7 @@ public class HUD : MonoBehaviour
         UpdateNumOfCards();
         UpdateExperienceBar();
         UpdateLifes(PlayerController.instance.GetLifes());
+        UpdateLevelUpIndicator(0);
     }
 
     private void OnEnable() 
@@ -42,6 +48,8 @@ public class HUD : MonoBehaviour
         CardController.cardAddedEvent += delegate { UpdateNumOfCards(); };
 
         PlayerController.lifesModifiedEvent += UpdateLifes;
+
+        PlayerController.levelUpEvent += delegate { UpdateLevelUpIndicator(1); };
     }
 
     private void OnDisable() 
@@ -49,6 +57,8 @@ public class HUD : MonoBehaviour
         CardController.cardAddedEvent -= delegate { UpdateNumOfCards(); };
 
         PlayerController.lifesModifiedEvent -= UpdateLifes;
+
+        PlayerController.levelUpEvent -= delegate { UpdateLevelUpIndicator(1); };
     }
 
 
@@ -77,5 +87,19 @@ public class HUD : MonoBehaviour
         float newHeight = experienceBarMaxHeight * PlayerController.instance.GetExperienceProgress();
 
         rectTransform.sizeDelta = new Vector2(rectTransform.sizeDelta.x, newHeight);
+    }
+
+    public void UpdateLevelUpIndicator(int modifier)
+    {
+        numOfCardsToChoose += modifier;
+
+        levelUpIndicator.transform.GetChild(0).GetComponent<TextMeshProUGUI>().text = numOfCardsToChoose.ToString();
+
+        levelUpIndicator.GetComponent<Animator>().SetBool("isOn", numOfCardsToChoose > 0);
+    }
+
+    public int GetNumOfCardsToChoose()
+    {
+        return this.numOfCardsToChoose;
     }
 }

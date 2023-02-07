@@ -45,12 +45,12 @@ public class UIController : MonoBehaviour
 
     private void OnEnable() 
     {
-        PlayerController.levelUpEvent += delegate { PushPage(UIType.LEVEL_UP); };
+        
     }
 
     private void OnDisable() 
     {   
-        PlayerController.levelUpEvent -= delegate { PushPage(UIType.LEVEL_UP); };
+        
     }
 
     private void OnCancel()

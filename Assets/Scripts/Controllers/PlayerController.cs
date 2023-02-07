@@ -24,6 +24,7 @@ public class PlayerController : MonoBehaviour
     private Command useCardButton;
     private Command changeCardButton;
     private Command pauseButton;
+    private Command chooseNewCardButton;
 
     private Command navigateMenuButton;
     private Command confirmOptionButton;
@@ -75,6 +76,7 @@ public class PlayerController : MonoBehaviour
         useCardButton = new UseCardCommand(playerSkills);
         changeCardButton = new ChangeCardCommand();
         pauseButton = new PauseCommand();
+        chooseNewCardButton = new ChooseNewCardCommand();
 
         navigateMenuButton = new NagivateMenuCommand();
         confirmOptionButton = new ConfirmOptionCommand();
@@ -96,6 +98,7 @@ public class PlayerController : MonoBehaviour
         inputActions.Player.Scroll.performed += context => changeCardButton.ExecuteWithParameters(inputActions.Player.Scroll.ReadValue<Vector2>()[1]);
 
         inputActions.Player.Pause.performed += context => pauseButton.Execute();
+        inputActions.Player.ChooseNewCard.performed += context => chooseNewCardButton.Execute();
 
         inputActions.UI.NavigateMenu.performed += context => navigateMenuButton.ExecuteWithParameters(inputActions.UI.NavigateMenu.ReadValue<Vector2>());
         inputActions.UI.ConfirmOption.performed += context => confirmOptionButton.Execute();
@@ -123,6 +126,7 @@ public class PlayerController : MonoBehaviour
         inputActions.Player.NextCard.Enable();
         inputActions.Player.PrevCard.Enable();
         inputActions.Player.Pause.Enable();
+        inputActions.Player.ChooseNewCard.Enable();
     }
 
     private void OnDisable() 
@@ -143,6 +147,7 @@ public class PlayerController : MonoBehaviour
         inputActions.Player.UseCard.Disable();
         inputActions.Player.NextCard.Disable();
         inputActions.Player.PrevCard.Disable();
+        inputActions.Player.ChooseNewCard.Disable();
 
         inputActions.UI.NavigateMenu.Disable();
         inputActions.UI.ConfirmOption.Disable();

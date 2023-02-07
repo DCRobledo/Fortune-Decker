@@ -21,7 +21,13 @@ public class LevelUpUI : MonoBehaviour
     private GameObject selectedOptionBorder;
 
     [SerializeField]
-    private GameObject buttonOverlay;
+    private GameObject confirmButtonOverlay;
+
+    [SerializeField]
+    private GameObject chooseAnotherCardButtonOverlay;
+
+    [SerializeField]
+    private TextMeshProUGUI chooseAnotherCardButtonText;
 
     [SerializeField]
     private TextMeshProUGUI cardDescription;
@@ -51,12 +57,28 @@ public class LevelUpUI : MonoBehaviour
         // Activate gamepad input for UI
         PlayerController.instance.ToggleUIInput(true);
 
+        Init();
+    }
+
+    private void OnDisable() 
+    {
+        // Deactivate gamepad input for UI
+        PlayerController.instance.ToggleUIInput(false);
+    }
+
+
+    private void Init()
+    {
         // Hide or Show UI elements
         optionSelector.SetActive(false);
 
         selectedOptionBorder.SetActive(false);
 
-        buttonOverlay.SetActive(true);
+        confirmButtonOverlay.SetActive(true);
+
+        chooseAnotherCardButtonOverlay.SetActive(true);
+
+        UpdateChooseAnotherCardButton();
         
         cardDescription.text = "";
 
@@ -97,13 +119,6 @@ public class LevelUpUI : MonoBehaviour
             SelectOption(Mathf.RoundToInt(options.transform.childCount / 2));
         }
     }
-
-    private void OnDisable() 
-    {
-        // Deactivate gamepad input for UI
-        PlayerController.instance.ToggleUIInput(false);
-    }
-
 
     private void ShowOptions()
     {
@@ -187,7 +202,12 @@ public class LevelUpUI : MonoBehaviour
         // Allow confirmation
         if(!PlayerController.instance.isGamepad)
         {
-            buttonOverlay.SetActive(false);
+            confirmButtonOverlay.SetActive(false);
+
+            if(HUD.instance.GetNumOfCardsToChoose() > 1)
+            {
+                chooseAnotherCardButtonOverlay.SetActive(false);
+            }
         }
     }
 
@@ -216,15 +236,39 @@ public class LevelUpUI : MonoBehaviour
 
     public void ConfirmOption()
     {
-        if(!buttonOverlay.activeInHierarchy)
+        if(!confirmButtonOverlay.activeInHierarchy)
         {
             for(int i = 0; i < packSize; i++)
             {
                 CardController.instance.AddCardToDeck(optionsSOs[selectedOption]);
             }
+
+            HUD.instance.UpdateLevelUpIndicator(-1);
         
             UIController.instance.PopPage();
         }
+    }
+
+    public void ChooseAnotherCard()
+    {
+        if(!chooseAnotherCardButtonOverlay.activeInHierarchy)
+        {
+            for(int i = 0; i < packSize; i++)
+            {
+                CardController.instance.AddCardToDeck(optionsSOs[selectedOption]);
+            }
+
+            HUD.instance.UpdateLevelUpIndicator(-1);
+        
+            Init();
+        }
+    }
+
+    private void UpdateChooseAnotherCardButton()
+    {
+        int numOfCardsToChoose = HUD.instance.GetNumOfCardsToChoose() - 1;
+
+        chooseAnotherCardButtonText.text = $"ADD ANOTHER CARD ({numOfCardsToChoose.ToString()})";
     }
 
 
@@ -278,11 +322,11 @@ public class LevelUpUI : MonoBehaviour
 
     private void SetIsGamepadOnConfirmButton(bool value)
     {
-        buttonOverlay.SetActive(!value);
+        confirmButtonOverlay.SetActive(!value);
     }
 
     private bool IsGamepadOnConfirmButton()
     {
-        return !buttonOverlay.activeInHierarchy;
+        return !confirmButtonOverlay.activeInHierarchy;
     }
 }
