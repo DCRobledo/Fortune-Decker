@@ -78,6 +78,9 @@ public class InputManager : MonoBehaviour
 
         PauseManager.pauseEvent -= DisableInput;
         PauseManager.unPauseEvent -= EnableInput;
+
+        inputActions.UI.NavigateMenu.Disable();
+        inputActions.UI.ConfirmOption.Disable();
     }
 
 
@@ -103,8 +106,6 @@ public class InputManager : MonoBehaviour
         inputActions.Player.NextCard.Disable();
         inputActions.Player.PrevCard.Disable();
         inputActions.Player.ChooseNewCard.Disable();
-        inputActions.UI.NavigateMenu.Disable();
-        inputActions.UI.ConfirmOption.Disable();
     }
 
 

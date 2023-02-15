@@ -6,7 +6,7 @@ public class ConfirmOptionCommand : Command
 {
     public override void Execute() 
     {
-        LevelUpUI.instance.ConfirmOption();
+        LevelUpUI.instance.ConfirmSelectedButton();
     }
 
     public override void ExecuteWithParameters(params object[] parameters) { throw new System.NotImplementedException(); }

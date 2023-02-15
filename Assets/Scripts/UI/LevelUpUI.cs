@@ -118,7 +118,7 @@ public class LevelUpUI : MonoBehaviour
         // Select default option if gamepad is on
         if (DeviceManager.instance.isGamepad)
         {
-            SelectOption(Mathf.RoundToInt(options.transform.childCount / 2));
+            SelectOption(Mathf.RoundToInt(options.transform.childCount / 4));
         }
     }
 
@@ -196,10 +196,15 @@ public class LevelUpUI : MonoBehaviour
         // Set index for confirm
         selectedOption = optionIndex;
 
-        // Show border
+        // Show border and tooltip
         selectedOptionBorder.SetActive(true);
 
         selectedOptionBorder.GetComponent<RectTransform>().position = options.transform.GetChild(optionIndex).GetComponent<RectTransform>().position;
+
+        optionSelector.SetActive(true);
+
+        // Change card description
+        ChangeCardDescription(optionIndex);
 
         // Allow confirmation
         if(!DeviceManager.instance.isGamepad)
@@ -268,6 +273,19 @@ public class LevelUpUI : MonoBehaviour
         }
     }
 
+    public void ConfirmSelectedButton()
+    {
+        if(IsGamepadOnConfirmButton())
+        {
+            ConfirmOption();
+        }
+
+        else
+        {
+            ChooseAnotherCard();
+        }
+    }
+
     private void UpdateChooseAnotherCardButton()
     {
         int numOfCardsToChoose = HUD.instance.GetNumOfCardsToChoose() - 1;
@@ -286,10 +304,11 @@ public class LevelUpUI : MonoBehaviour
         }
     }
 
+
     public void NavigateOptions(Vector2 navigationDirection)
     {   
         // Navigate between options
-        if(!IsGamepadOnConfirmButton() && navigationDirection.x != 0)
+        if(IsGamePadOnCards() && navigationDirection.x != 0)
         {
             int newSelectedOption = selectedOption + (int) navigationDirection.x;
 
@@ -301,8 +320,8 @@ public class LevelUpUI : MonoBehaviour
             }
         }
 
-        // Navigate to and from confirm button
-        else 
+        // Navigate to and from buttons
+        else if(navigationDirection.y != 0)
         {
             // We are in the confirm button
             if(IsGamepadOnConfirmButton())
@@ -310,10 +329,11 @@ public class LevelUpUI : MonoBehaviour
                 if(navigationDirection.y > 0)
                 {
                     SetIsGamepadOnConfirmButton(false);
+                    SetIsGamepadOnChooseAnotherCardButton(false);
                 }
             }
 
-            // We are not in the confirm buttn
+            // We are not in the confirm button
             else
             {
                 if(navigationDirection.y < 0)
@@ -322,6 +342,28 @@ public class LevelUpUI : MonoBehaviour
                 }
             }
         }
+
+        // Navigate between buttons
+        else if(!IsGamePadOnCards() && navigationDirection.x != 0)
+        {
+            if(IsGamepadOnConfirmButton())
+            {
+                SetIsGamepadOnConfirmButton(false);
+                SetIsGamepadOnChooseAnotherCardButton(true);
+            }
+
+            else
+            {
+                SetIsGamepadOnConfirmButton(true);
+                SetIsGamepadOnChooseAnotherCardButton(false);
+            }
+        }
+    }
+
+
+    private bool IsGamePadOnCards()
+    {
+        return !(IsGamepadOnConfirmButton() || IsGamepadOnChooseAnotherCardButton());
     }
 
     private void SetIsGamepadOnConfirmButton(bool value)
@@ -332,5 +374,15 @@ public class LevelUpUI : MonoBehaviour
     private bool IsGamepadOnConfirmButton()
     {
         return !confirmButtonOverlay.activeInHierarchy;
+    }
+
+    private void SetIsGamepadOnChooseAnotherCardButton(bool value)
+    {
+        chooseAnotherCardButtonOverlay.SetActive(!value);
+    }
+
+    private bool IsGamepadOnChooseAnotherCardButton()
+    {
+        return !chooseAnotherCardButtonOverlay.activeInHierarchy;
     }
 }
