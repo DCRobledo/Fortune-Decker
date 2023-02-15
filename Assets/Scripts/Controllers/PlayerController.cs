@@ -13,7 +13,7 @@ public class PlayerController : MonoBehaviour
 
     private PlayerMovement playerMovement;
     private PlayerSkills playerSkills;
-    private EntityGraphics playerGraphics;
+    private PlayerGraphics playerGraphics;
     private EntityStats playerStats;
 
     private float extraDamage = 1f;
@@ -41,7 +41,7 @@ public class PlayerController : MonoBehaviour
 
         playerMovement = player.GetComponent<PlayerMovement>();
         playerSkills = player.GetComponent<PlayerSkills>();
-        playerGraphics = player.GetComponent<EntityGraphics>();
+        playerGraphics = player.GetComponent<PlayerGraphics>();
         playerStats = player.GetComponent<EntityStats>();
     }
 
@@ -64,19 +64,6 @@ public class PlayerController : MonoBehaviour
         {
             LevelUp();
         }
-    }
-
-    private void FixedUpdate() 
-    {
-        Vector2 movingDirection = InputManager.instance.GetMovingDirection();
-
-        if(movingDirection != Vector2.zero)
-        {
-            playerGraphics.SetAnimatorFloat("horizontal", movingDirection.normalized.x);
-            playerGraphics.SetAnimatorFloat("vertical", movingDirection.normalized.y);
-        }
-        
-        playerGraphics.SetAnimatorBool("isMoving", movingDirection != Vector2.zero);
     }
 
 

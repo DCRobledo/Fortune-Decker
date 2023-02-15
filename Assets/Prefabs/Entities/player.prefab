@@ -131,8 +131,8 @@ GameObject:
   - component: {fileID: 2614277698109662599}
   - component: {fileID: 2147197658}
   - component: {fileID: 2147197664}
+  - component: {fileID: 5711419404143387416}
   - component: {fileID: 2147197665}
-  - component: {fileID: 7293479520294818505}
   - component: {fileID: 2686394072848989512}
   m_Layer: 6
   m_Name: player
@@ -324,6 +324,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9473b56a95177aa47b492cb01c11cd8d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &5711419404143387416
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6218861311271838887}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d271606998824504f97550adf62d686b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!114 &2147197665
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -340,18 +352,6 @@ MonoBehaviour:
   - Enemy
   - Projectile
   adaptColliderToAnimations: 0
---- !u!114 &7293479520294818505
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6218861311271838887}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 84e4e0cffb5a2664ebe2d029e8cee201, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!114 &2686394072848989512
 MonoBehaviour:
   m_ObjectHideFlags: 0
