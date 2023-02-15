@@ -20,6 +20,11 @@ public class EffectCard : Card
             ModifyPlayerStat();
         }
 
+        else
+        {
+            ModifyEnemiesStat();
+        }
+
         base.Execute();
     }
 
@@ -41,6 +46,31 @@ public class EffectCard : Card
 
             case Stat.HEALTH:
                 PlayerController.instance.ModifyLifes((int) GetData().statModifier);
+            break;
+
+            default: break;
+        }
+    }
+
+    // TODO
+    private void ModifyEnemiesStat()
+    {
+        switch(GetData().stat)
+        {
+            case Stat.SPEED:
+                // EnemyController.instance.ModifySpeed(GetData().statModifier, GetData().duration);
+            break;
+
+            case Stat.DAMAGE:
+                // EnemyController.instance.ModifyExtraDamage(GetData().statModifier, GetData().duration);
+            break;
+
+            case Stat.COOLDOWN:
+                // EnemyController.instance.ModifyCoolDownReduction(GetData().statModifier, GetData().duration);
+            break;
+
+            case Stat.HEALTH:
+                // EnemyController.instance.ModifyLifes((int) GetData().statModifier);
             break;
 
             default: break;

@@ -129,10 +129,11 @@ GameObject:
   - component: {fileID: 2614277698109662595}
   - component: {fileID: 2614277698109662596}
   - component: {fileID: 2614277698109662599}
-  - component: {fileID: 7293479520294818505}
   - component: {fileID: 2147197658}
   - component: {fileID: 2147197664}
   - component: {fileID: 2147197665}
+  - component: {fileID: 7293479520294818505}
+  - component: {fileID: 2686394072848989512}
   m_Layer: 6
   m_Name: player
   m_TagString: Player
@@ -293,18 +294,6 @@ Animator:
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorControllerStateOnDisable: 0
---- !u!114 &7293479520294818505
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6218861311271838887}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 84e4e0cffb5a2664ebe2d029e8cee201, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!114 &2147197658
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -351,6 +340,30 @@ MonoBehaviour:
   - Enemy
   - Projectile
   adaptColliderToAnimations: 0
+--- !u!114 &7293479520294818505
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6218861311271838887}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 84e4e0cffb5a2664ebe2d029e8cee201, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &2686394072848989512
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6218861311271838887}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b3d58099e0914884a992f467b73183df, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &8001347488899020169
 GameObject:
   m_ObjectHideFlags: 0

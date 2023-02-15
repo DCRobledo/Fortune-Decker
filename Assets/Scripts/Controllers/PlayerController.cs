@@ -18,6 +18,7 @@ public class PlayerController : MonoBehaviour
     private PlayerMovement playerMovement;
     private PlayerSkills playerSkills;
     private EntityGraphics playerGraphics;
+    private EntityStats playerStats;
 
     private Command moveButton;
     private Command dashButton;
@@ -69,6 +70,7 @@ public class PlayerController : MonoBehaviour
         playerMovement = player.GetComponent<PlayerMovement>();
         playerSkills = player.GetComponent<PlayerSkills>();
         playerGraphics = player.GetComponent<EntityGraphics>();
+        playerStats = player.GetComponent<EntityStats>();
 
         // Construct command objects
         moveButton = new MoveCommand(playerMovement);
@@ -254,84 +256,49 @@ public class PlayerController : MonoBehaviour
 
         levelUpEvent?.Invoke();
     }
+    
+    public int GetPlayerLevel()
+    {
+        return this.playerLevel;
+    }
+
+    public float GetExperienceProgress()
+    {
+        return Mathf.InverseLerp(experiencePerLevel, 0, experience);
+    }
 
 
     public void ModifySpeed(float modifier, int duration)
     {
-        // Store original value
-        statsValues[Stat.SPEED] = playerMovement.GetSpeed();
-
-        // Modify the stat
-        playerMovement.SetSpeed((int) (playerMovement.GetSpeed() * modifier));
-
-        // Record the effect in the dictionary
-        statsEffects[Stat.SPEED] = duration + 1;
-
-        // Create delegate for reset
-        if(duration > 0)
-        {
-            CardController.cardDiscartedEvent += delegate 
-            {
-                statsEffects[Stat.SPEED]--;
-
-                if(statsEffects[Stat.SPEED] <= 0)
-                {
-                    playerMovement.SetSpeed((int) statsValues[Stat.SPEED]);
-                }
-            };
-        }
+        playerStats.ModifyStat(
+            Stat.SPEED,
+            modifier,
+            duration,
+            new EntityStats.SetStatDelegate(playerMovement.SetSpeed),
+            new EntityStats.GetStatDelegate(playerMovement.GetSpeed)
+        );
     }
 
     public void ModifyExtraDamage(float modifier, int duration)
     {
-        // Store original value
-        statsValues[Stat.DAMAGE] = this.extraDamage;
-
-        // Modify the stat
-        this.extraDamage = modifier;
-
-        // Record the effect in the dictionary
-        statsEffects[Stat.DAMAGE] = duration + 1;
-
-        // Create delegate for reset
-        if(duration > 0)
-        {
-            CardController.cardDiscartedEvent += delegate 
-            {
-                statsEffects[Stat.DAMAGE]--;
-
-                if(statsEffects[Stat.DAMAGE] <= 0)
-                {
-                    this.extraDamage = statsValues[Stat.DAMAGE];
-                }
-            };
-        }
+        playerStats.ModifyStat(
+            Stat.DAMAGE,
+            modifier,
+            duration,
+            new EntityStats.SetStatDelegate(SetExtraDamage),
+            new EntityStats.GetStatDelegate(GetExtraDamage)
+        );
     }
 
     public void ModifyCoolDownReduction(float modifier, int duration)
     {
-        // Store original value
-        statsValues[Stat.COOLDOWN] = playerSkills.GetCoolDownReduction();
-
-        // Modify the stat
-        playerSkills.SetCoolDownReduction((int) (playerSkills.GetCoolDownReduction() + modifier));
-
-        // Record the effect in the dictionary
-        statsEffects[Stat.COOLDOWN] = duration + 1;
-
-        // Create delegate for reset
-        if(duration > 0)
-        {
-            CardController.cardDiscartedEvent += delegate 
-            {
-                statsEffects[Stat.COOLDOWN]--;
-
-                if(statsEffects[Stat.COOLDOWN] <= 0)
-                {
-                    playerSkills.SetCoolDownReduction((int) statsValues[Stat.COOLDOWN]);
-                }
-            };
-        }
+        playerStats.ModifyStat(
+            Stat.DAMAGE,
+            modifier,
+            duration,
+            new EntityStats.SetStatDelegate(playerSkills.SetCoolDownReduction),
+            new EntityStats.GetStatDelegate(playerSkills.GetCoolDownReduction)
+        );
     }
 
     public void ModifyLifes(int modifier)
@@ -368,9 +335,9 @@ public class PlayerController : MonoBehaviour
     }
 
 
-    public int GetPlayerLevel()
+    public void SetExtraDamage(float extraDamage)
     {
-        return this.playerLevel;
+        this.extraDamage = extraDamage;
     }
 
     public float GetExtraDamage()
@@ -378,15 +345,12 @@ public class PlayerController : MonoBehaviour
         return this.extraDamage;
     }
 
-    public float GetExperienceProgress()
-    {
-        return Mathf.InverseLerp(experiencePerLevel, 0, experience);
-    }
 
     public int GetLifes()
     {
         return this.lifes;
     }
+
 
     public Transform GetPlayerTransform()
     {
