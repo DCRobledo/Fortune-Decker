@@ -11,6 +11,7 @@ public class EntityStats : MonoBehaviour
     // This dictionary stores the value the stat had before being modified
     private Dictionary<Stat, float> statsValues = new Dictionary<Stat, float>();
 
+    // This dictionary stores the delegates which control when to reset an stat
     private Dictionary<Stat, Action<Card>> statsDelegate = new Dictionary<Stat, Action<Card>>();
 
     public delegate void SetStatDelegate(float value);
