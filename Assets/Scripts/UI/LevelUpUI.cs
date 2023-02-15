@@ -57,6 +57,8 @@ public class LevelUpUI : MonoBehaviour
         // Activate gamepad input for UI
         PlayerController.instance.ToggleUIInput(true);
 
+        PauseManager.instance.Pause();
+
         Init();
     }
 
@@ -64,11 +66,6 @@ public class LevelUpUI : MonoBehaviour
     {
         // Deactivate gamepad input for UI
         PlayerController.instance.ToggleUIInput(false);
-
-        if(HUD.instance.GetNumOfCardsToChoose() <= 0)
-        {
-            PauseManager.instance.UnPause();
-        }
     }
 
 
@@ -251,6 +248,8 @@ public class LevelUpUI : MonoBehaviour
             HUD.instance.UpdateLevelUpIndicator(-1);
         
             UIController.instance.PopPage();
+
+            PauseManager.instance.UnPause();
         }
     }
 
