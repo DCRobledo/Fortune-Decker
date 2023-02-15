@@ -93,7 +93,7 @@ public class PlayerController : MonoBehaviour
         inputActions.Player.Dash.performed += context => dashButton.Execute();
 
         inputActions.Player.UseCard.performed += context => useCardButton.Execute();
-        inputActions.Player.UseCard.canceled += context =>  GameController.instance.ExitBulletTime();
+        inputActions.Player.UseCard.canceled += context =>  BulletTimeManager.instance.ExitBulletTime();
 
         inputActions.Player.NextCard.performed += context => changeCardButton.ExecuteWithParameters(1);
         inputActions.Player.PrevCard.performed += context => changeCardButton.ExecuteWithParameters(-1);

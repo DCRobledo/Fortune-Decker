@@ -17,10 +17,10 @@ public class AOECard : Card
     {
         if(!GetData().spawnOnPlayer)
         {
-            GameController.instance.EnterBulletTime(true);
+            BulletTimeManager.instance.EnterBulletTime(true);
 
-            GameController.exitBulletTimeEvent += CreateAOE;
-            GameController.exitBulletTimeEvent += base.Execute;
+            BulletTimeManager.exitBulletTimeEvent += CreateAOE;
+            BulletTimeManager.exitBulletTimeEvent += base.Execute;
         }
 
         else
@@ -34,7 +34,7 @@ public class AOECard : Card
     public void CreateAOE()
     {
         // Instantiate the AOE
-        Vector2 targetPosition = GetData().spawnOnPlayer ? PlayerController.instance.GetPlayerPosition() : GameController.instance.GetTooltipPosition();
+        Vector2 targetPosition = GetData().spawnOnPlayer ? PlayerController.instance.GetPlayerPosition() : BulletTimeManager.instance.GetTooltipPosition();
 
         GameObject AOE = GameObject.Instantiate(GetData().AOEPrefab, targetPosition, Quaternion.identity);
 
@@ -69,8 +69,8 @@ public class AOECard : Card
         // Reset GameController events if needed
         if(!GetData().spawnOnPlayer)
         {
-            GameController.exitBulletTimeEvent -= CreateAOE;
-            GameController.exitBulletTimeEvent -= base.Execute;
+            BulletTimeManager.exitBulletTimeEvent -= CreateAOE;
+            BulletTimeManager.exitBulletTimeEvent -= base.Execute;
         }
     }
 
