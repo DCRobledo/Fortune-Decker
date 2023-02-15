@@ -246,6 +246,8 @@ public class LevelUpUI : MonoBehaviour
             HUD.instance.UpdateLevelUpIndicator(-1);
         
             UIController.instance.PopPage();
+
+            PauseManager.instance.UnPause();
         }
     }
 

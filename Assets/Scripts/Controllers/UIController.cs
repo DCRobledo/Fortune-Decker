@@ -43,16 +43,6 @@ public class UIController : MonoBehaviour
         }
     }
 
-    private void OnEnable() 
-    {
-        
-    }
-
-    private void OnDisable() 
-    {   
-        
-    }
-
     private void OnCancel()
     {
         if (rootCanvas.enabled && rootCanvas.gameObject.activeInHierarchy)

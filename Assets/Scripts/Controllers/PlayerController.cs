@@ -114,8 +114,8 @@ public class PlayerController : MonoBehaviour
         PlayerMovement.dashEvent += delegate { playerGraphics.SetAnimatorTrigger("dash"); };
 
         // Subscribe pause and unpause events
-        GameController.pauseEvent += DisableInput;
-        GameController.unPauseEvent += EnableInput;
+        PauseManager.pauseEvent += DisableInput;
+        PauseManager.unPauseEvent += EnableInput;
     }
 
     private void EnableInput()
@@ -137,8 +137,8 @@ public class PlayerController : MonoBehaviour
 
         PlayerMovement.dashEvent -= delegate { playerGraphics.SetAnimatorTrigger("dash"); };
 
-        GameController.pauseEvent -= DisableInput;
-        GameController.unPauseEvent -= EnableInput;
+        PauseManager.pauseEvent -= DisableInput;
+        PauseManager.unPauseEvent -= EnableInput;
     }
 
     private void DisableInput()
@@ -171,7 +171,7 @@ public class PlayerController : MonoBehaviour
     private void Update() 
     {
         // Rotate aim point
-        if(!GameController.instance.IsGamePaused() && (!isGamepad || !IsGamepadOnDeadZone()))
+        if(!PauseManager.instance.IsGamePaused() && (!isGamepad || !IsGamepadOnDeadZone()))
         {
             Vector2 aimDirection = GetAimDirection(true);
 

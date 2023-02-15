@@ -6,7 +6,7 @@ public class PauseCommand : Command
 {
     public override void Execute() 
     {
-        GameController.instance.Pause(true);
+        PauseManager.instance.Pause(true);
     }
 
     public override void ExecuteWithParameters(params object[] parameters) { throw new System.NotImplementedException(); }
