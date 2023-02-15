@@ -43,12 +43,8 @@ public class PlayerController : MonoBehaviour
 
     private Vector2 movingDirection;
 
-    public bool isGamepad;
-
-    private Dictionary<Stat, float> statsEffects = new Dictionary<Stat, float>();
-    private Dictionary<Stat, float> statsValues = new Dictionary<Stat, float>();
-
     public static Action levelUpEvent;
+
     public static Action<int> lifesModifiedEvent;
 
 
@@ -170,17 +166,6 @@ public class PlayerController : MonoBehaviour
 
     private void Update() 
     {
-        // Rotate aim point
-        if(!PauseManager.instance.IsGamePaused() && (!isGamepad || !IsGamepadOnDeadZone()))
-        {
-            Vector2 aimDirection = GetAimDirection(true);
-
-            if(aimDirection.x > 0)
-                aimRotator.transform.localRotation = Quaternion.Euler(0, 0, Mathf.Atan(aimDirection.y / aimDirection.x) * Mathf.Rad2Deg);
-            else 
-                aimRotator.transform.localRotation = Quaternion.Euler(0, 0, 180 + Mathf.Atan(aimDirection.y / aimDirection.x) * Mathf.Rad2Deg);
-        }
-
         // PLACEHOLDER
         if (Input.GetKeyDown(KeyCode.Q))
         {
@@ -205,49 +190,6 @@ public class PlayerController : MonoBehaviour
     }
 
 
-    public void OnDeviceChange(PlayerInput playerInput)
-    {
-        isGamepad = playerInput.currentControlScheme == "Gamepad";
-
-        Cursor.visible = !isGamepad;
-    }
-
-    public Vector3 GetAimDirection(bool normalize = false)
-    {
-        Vector2 aimDirection = inputActions.Player.Aim.ReadValue<Vector2>();
-
-        if(!isGamepad)
-        {
-            Camera mainCamera = GameObject.FindGameObjectWithTag("MainCamera").GetComponent<Camera>();
-            Vector3 targetPosition = mainCamera.ScreenToWorldPoint(aimDirection);
-
-            aimDirection = targetPosition -  player.transform.position;
-        }
-
-        if(normalize)
-        {
-            aimDirection.Normalize();
-        }
-
-        return aimDirection;
-    }
-
-    public Vector2 GetMousePosition()
-    {
-        Vector2 aimDirection = inputActions.Player.Aim.ReadValue<Vector2>();
-
-        Camera mainCamera = GameObject.FindGameObjectWithTag("MainCamera").GetComponent<Camera>();
-
-        Vector3 targetPosition = mainCamera.ScreenToWorldPoint(aimDirection);
-
-        return targetPosition;
-    }
-
-    public bool IsGamepadOnDeadZone()
-    {
-        Vector2 aimDirection = inputActions.Player.Aim.ReadValue<Vector2>();
-        return !(Mathf.Abs(aimDirection.x) > .1f || Mathf.Abs(aimDirection.y) > .1f);
-    }
 
 
     private void LevelUp()
@@ -360,5 +302,10 @@ public class PlayerController : MonoBehaviour
     public Vector3 GetPlayerPosition()
     {
         return this.player.transform.position;
+    }
+
+    public InputActions GetInputActions()
+    {
+        return this.inputActions;
     }
 }

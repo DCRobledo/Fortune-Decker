@@ -116,7 +116,7 @@ public class LevelUpUI : MonoBehaviour
         ShowOptions();
 
         // Select default option if gamepad is on
-        if (PlayerController.instance.isGamepad)
+        if (DeviceManager.instance.isGamepad)
         {
             SelectOption(Mathf.RoundToInt(options.transform.childCount / 2));
         }
@@ -202,7 +202,7 @@ public class LevelUpUI : MonoBehaviour
         selectedOptionBorder.GetComponent<RectTransform>().position = options.transform.GetChild(optionIndex).GetComponent<RectTransform>().position;
 
         // Allow confirmation
-        if(!PlayerController.instance.isGamepad)
+        if(!DeviceManager.instance.isGamepad)
         {
             confirmButtonOverlay.SetActive(false);
 

@@ -13,9 +13,9 @@ public class FollowPlayerAim : MonoBehaviour
 
     private void Update()
     {
-        if(PlayerController.instance.isGamepad)
+        if(DeviceManager.instance.isGamepad)
         {
-            Vector3 newPosition = this.transform.position + PlayerController.instance.GetAimDirection() * speed * 0.05f;
+            Vector3 newPosition = this.transform.position + DeviceManager.instance.GetAimDirection() * speed * 0.05f;
 
             if(!IsOutOfRange(newPosition))
             {
@@ -25,7 +25,7 @@ public class FollowPlayerAim : MonoBehaviour
 
         else
         {
-            this.transform.position = PlayerController.instance.GetMousePosition();
+            this.transform.position = DeviceManager.instance.GetMousePosition();
         }
     }
 

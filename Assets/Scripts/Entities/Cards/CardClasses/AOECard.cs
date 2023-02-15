@@ -46,7 +46,7 @@ public class AOECard : Card
         // Rotate it accordingly
         if(GetData().rotateToTarget)
         {
-            Vector2 targetDirection = PlayerController.instance.GetAimDirection();
+            Vector2 targetDirection = DeviceManager.instance.GetAimDirection();
 
             AOE.transform.localRotation = Quaternion.Euler(0, 0, Mathf.Atan(targetDirection.y / targetDirection.x) * Mathf.Rad2Deg);
 
