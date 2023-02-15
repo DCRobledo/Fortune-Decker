@@ -11,6 +11,8 @@ GameObject:
   - component: {fileID: 3956858321513580483}
   - component: {fileID: 3956858321513580482}
   - component: {fileID: 273393074}
+  - component: {fileID: 1959616028}
+  - component: {fileID: 6895044309474634859}
   m_Layer: 0
   m_Name: playerController
   m_TagString: Untagged
@@ -46,7 +48,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   dashModifierCounter: 0
-  isGamepad: 0
 --- !u!114 &273393074
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -71,8 +72,8 @@ MonoBehaviour:
   m_ControlsChangedEvent:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 3956858321513580482}
-        m_TargetAssemblyTypeName: PlayerController, Assembly-CSharp
+      - m_Target: {fileID: 1959616028}
+        m_TargetAssemblyTypeName: DeviceManager, Assembly-CSharp
         m_MethodName: OnDeviceChange
         m_Mode: 0
         m_Arguments:
@@ -124,8 +125,37 @@ MonoBehaviour:
       m_Calls: []
     m_ActionId: 04b891b4-389a-4eed-b3e1-83d9bece35bd
     m_ActionName: UI/ConfirmOption
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 99ca4048-38e9-49f4-b5b8-7a9f5fa3f1dc
+    m_ActionName: Player/ChooseNewCard[/Keyboard/tab,/XInputControllerWindows/select]
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: KeyboardMouse
   m_DefaultActionMap: Player
   m_SplitScreenIndex: -1
   m_Camera: {fileID: 0}
+--- !u!114 &1959616028
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3956858321513580493}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27ad03bccd396f04b858cb5a0ea1246a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  isGamepad: 0
+--- !u!114 &6895044309474634859
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3956858321513580493}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e176fb685f46211499de1e3b19ff3c7e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
