@@ -1,4 +1,4 @@
-using System.Collections;
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -10,6 +10,8 @@ public class EntityStats : MonoBehaviour
 
     // This dictionary stores the value the stat had before being modified
     private Dictionary<Stat, float> statsValues = new Dictionary<Stat, float>();
+
+    private Dictionary<Stat, Action<Card>> statsDelegate = new Dictionary<Stat, Action<Card>>();
 
     public delegate void SetStatDelegate(float value);
     public delegate float GetStatDelegate();
@@ -28,7 +30,8 @@ public class EntityStats : MonoBehaviour
         statsDuration[stat] = duration;
 
         // Create a delegate for reset
-        CardController.cardDiscartedEvent += delegate { CheckStat(stat, setDelegate); };
+        statsDelegate[stat] = delegate { CheckStat(stat, setDelegate); };
+        CardController.cardDiscartedEvent += statsDelegate[stat];
     }
 
     private void CheckStat(Stat stat, SetStatDelegate setDelegate)
@@ -38,6 +41,8 @@ public class EntityStats : MonoBehaviour
         if(statsDuration[stat] <= 0)
         {
             setDelegate(statsValues[stat]);
+
+            CardController.cardDiscartedEvent -= statsDelegate[stat];
         }
     }
 }
