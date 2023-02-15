@@ -108,7 +108,7 @@ public class CardController : MonoBehaviour
             cardAddedEvent?.Invoke(newCard);
 
             // Discard active card
-            DiscardActiveCard();
+            DiscardActiveCard(false);
         }
     }
 
@@ -166,10 +166,13 @@ public class CardController : MonoBehaviour
     }
 
 
-    public void DiscardActiveCard() 
+    public void DiscardActiveCard(bool invokeEvent = true) 
     {   
-        cardDiscartedEvent?.Invoke(deck[0]);
-
+        if(invokeEvent)
+        {
+            cardDiscartedEvent?.Invoke(deck[0]);
+        }
+        
         // Add card to discards if it is not one-shoot
         if(!deck[0].IsExhausted() || !deck[0].GetData().destroyOnDiscard)
         {

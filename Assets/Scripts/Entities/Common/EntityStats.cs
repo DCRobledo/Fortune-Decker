@@ -25,7 +25,7 @@ public class EntityStats : MonoBehaviour
         setDelegate(originalValue * modifier);
 
         // Record the duration
-        statsDuration[stat] = duration + 1; // We add 1 because the card may be discarded when we use it
+        statsDuration[stat] = duration;
 
         // Create a delegate for reset
         CardController.cardDiscartedEvent += delegate { CheckStat(stat, setDelegate); };
