@@ -1193,6 +1193,14 @@ PrefabInstance:
       propertyPath: m_Delegates.Array.data[0].callback.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1222032953}
+    - target: {fileID: 1909637430989732464, guid: 05612e343d645a14c85c00bed9c71d75, type: 3}
+      propertyPath: m_Delegates.Array.data[0].callback.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: OnExitGame
+      objectReference: {fileID: 0}
+    - target: {fileID: 1909637430989732464, guid: 05612e343d645a14c85c00bed9c71d75, type: 3}
+      propertyPath: m_Delegates.Array.data[0].callback.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: GameFlowHandler, Assembly-CSharp
+      objectReference: {fileID: 0}
     - target: {fileID: 8669246499720022332, guid: 05612e343d645a14c85c00bed9c71d75, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5

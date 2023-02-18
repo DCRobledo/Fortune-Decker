@@ -17,10 +17,10 @@ public class AOECard : Card
     {
         if(!GetData().spawnOnPlayer)
         {
-            BulletTimeManager.instance.EnterBulletTime(true);
+            BulletTimeSwitcher.instance.EnterBulletTime(true);
 
-            BulletTimeManager.exitBulletTimeEvent += CreateAOE;
-            BulletTimeManager.exitBulletTimeEvent += base.Execute;
+            BulletTimeSwitcher.exitBulletTimeEvent += CreateAOE;
+            BulletTimeSwitcher.exitBulletTimeEvent += base.Execute;
         }
 
         else
@@ -34,7 +34,7 @@ public class AOECard : Card
     public void CreateAOE()
     {
         // Instantiate the AOE
-        Vector2 targetPosition = GetData().spawnOnPlayer ? PlayerController.instance.GetPlayerPosition() : BulletTimeManager.instance.GetTooltipPosition();
+        Vector2 targetPosition = GetData().spawnOnPlayer ? PlayerController.instance.GetPlayerPosition() : BulletTimeSwitcher.instance.GetBulletTimeTooltipPosition();
 
         GameObject AOE = GameObject.Instantiate(GetData().AOEPrefab, targetPosition, Quaternion.identity);
 
@@ -46,7 +46,7 @@ public class AOECard : Card
         // Rotate it accordingly
         if(GetData().rotateToTarget)
         {
-            Vector2 targetDirection = DeviceManager.instance.GetAimDirection();
+            Vector2 targetDirection = DeviceHandler.instance.GetAimDirection();
 
             AOE.transform.localRotation = Quaternion.Euler(0, 0, Mathf.Atan(targetDirection.y / targetDirection.x) * Mathf.Rad2Deg);
 
@@ -69,8 +69,8 @@ public class AOECard : Card
         // Reset GameController events if needed
         if(!GetData().spawnOnPlayer)
         {
-            BulletTimeManager.exitBulletTimeEvent -= CreateAOE;
-            BulletTimeManager.exitBulletTimeEvent -= base.Execute;
+            BulletTimeSwitcher.exitBulletTimeEvent -= CreateAOE;
+            BulletTimeSwitcher.exitBulletTimeEvent -= base.Execute;
         }
     }
 

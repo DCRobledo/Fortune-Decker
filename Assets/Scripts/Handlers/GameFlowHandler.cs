@@ -2,17 +2,18 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class GameFlowManager : MonoBehaviour
+public class GameFlowHandler : MonoBehaviour
 {
-    public static GameFlowManager instance;
+    public static GameFlowHandler instance;
 
 
     private void Awake() 
     {
         instance = this;
     }
+    
 
-    public void ExitGame()
+    public void OnExitGame()
     {
         Application.Quit();
     }

@@ -6,7 +6,7 @@ public class PauseCommand : Command
 {
     public override void Execute() 
     {
-        PauseManager.instance.Pause(true);
+        PauseSwitcher.instance.Pause(true);
     }
 
     public override void ExecuteWithParameters(params object[] parameters) { throw new System.NotImplementedException(); }

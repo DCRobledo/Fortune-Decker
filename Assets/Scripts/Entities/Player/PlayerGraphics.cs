@@ -6,7 +6,7 @@ public class PlayerGraphics : EntityGraphics
 {
     private void Update() 
     {
-        Vector2 movingDirection = InputManager.instance.GetMovingDirection();
+        Vector2 movingDirection = InputHandler.instance.GetMovingDirection();
 
         if(movingDirection != Vector2.zero)
         {

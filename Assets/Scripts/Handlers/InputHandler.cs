@@ -2,9 +2,9 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class InputManager : MonoBehaviour
+public class InputHandler : MonoBehaviour
 {
-    public static InputManager instance;
+    public static InputHandler instance;
 
     private InputActions inputActions;
 
@@ -50,7 +50,7 @@ public class InputManager : MonoBehaviour
         inputActions.Player.Dash.performed += context => dashButton.Execute();
 
         inputActions.Player.UseCard.performed += context => useCardButton.Execute();
-        inputActions.Player.UseCard.canceled += context =>  BulletTimeManager.instance.ExitBulletTime();
+        inputActions.Player.UseCard.canceled += context =>  BulletTimeSwitcher.instance.ExitBulletTime();
 
         inputActions.Player.NextCard.performed += context => changeCardButton.ExecuteWithParameters(1);
         inputActions.Player.PrevCard.performed += context => changeCardButton.ExecuteWithParameters(-1);
@@ -68,16 +68,16 @@ public class InputManager : MonoBehaviour
         inputActions.UI.Disable();
 
         // Subscribe pause and unpause events
-        PauseManager.pauseEvent += DisableInput;
-        PauseManager.unPauseEvent += EnableInput;
+        PauseSwitcher.pauseEvent += DisableInput;
+        PauseSwitcher.unPauseEvent += EnableInput;
     }
 
     private void OnDisable() 
     {
         DisableInput();
 
-        PauseManager.pauseEvent -= DisableInput;
-        PauseManager.unPauseEvent -= EnableInput;
+        PauseSwitcher.pauseEvent -= DisableInput;
+        PauseSwitcher.unPauseEvent -= EnableInput;
 
         inputActions.UI.NavigateMenu.Disable();
         inputActions.UI.ConfirmOption.Disable();

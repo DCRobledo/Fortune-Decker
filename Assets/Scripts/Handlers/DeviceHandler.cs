@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class DeviceManager : MonoBehaviour
+public class DeviceHandler : MonoBehaviour
 {
-    public static DeviceManager instance;
+    public static DeviceHandler instance;
 
     public bool isGamepad;
 
@@ -29,7 +29,7 @@ public class DeviceManager : MonoBehaviour
     {
         if(!IsGamepadOnDeadZone())
         {
-            aimDirection = InputManager.instance.GetInputActions().Player.Aim.ReadValue<Vector2>();
+            aimDirection = InputHandler.instance.GetInputActions().Player.Aim.ReadValue<Vector2>();
         }
 
         if(!isGamepad)
@@ -50,7 +50,7 @@ public class DeviceManager : MonoBehaviour
 
     public Vector2 GetMousePosition()
     {
-        Vector2 aimDirection = InputManager.instance.GetInputActions().Player.Aim.ReadValue<Vector2>();
+        Vector2 aimDirection = InputHandler.instance.GetInputActions().Player.Aim.ReadValue<Vector2>();
 
         Camera mainCamera = GameObject.FindGameObjectWithTag("MainCamera").GetComponent<Camera>();
 
@@ -61,7 +61,7 @@ public class DeviceManager : MonoBehaviour
 
     public bool IsGamepadOnDeadZone()
     {
-        Vector2 aimDirection = InputManager.instance.GetInputActions().Player.Aim.ReadValue<Vector2>();
+        Vector2 aimDirection = InputHandler.instance.GetInputActions().Player.Aim.ReadValue<Vector2>();
 
         return !(Mathf.Abs(aimDirection.x) > .1f || Mathf.Abs(aimDirection.y) > .1f);
     }

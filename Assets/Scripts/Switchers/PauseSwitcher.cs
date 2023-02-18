@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using UnityEngine;
 
 [DisallowMultipleComponent]
-public class PauseManager : MonoBehaviour
+public class PauseSwitcher : MonoBehaviour
 {
-    public static PauseManager instance;
+    public static PauseSwitcher instance;
 
     private bool isGamePaused;
 

@@ -55,9 +55,9 @@ public class LevelUpUI : MonoBehaviour
     private void OnEnable() 
     {
         // Activate gamepad input for UI
-        InputManager.instance.ToggleUIInput(true);
+        InputHandler.instance.ToggleUIInput(true);
 
-        PauseManager.instance.Pause();
+        PauseSwitcher.instance.Pause();
 
         Init();
     }
@@ -65,7 +65,7 @@ public class LevelUpUI : MonoBehaviour
     private void OnDisable() 
     {
         // Deactivate gamepad input for UI
-        InputManager.instance.ToggleUIInput(false);
+        InputHandler.instance.ToggleUIInput(false);
     }
 
 
@@ -116,7 +116,7 @@ public class LevelUpUI : MonoBehaviour
         ShowOptions();
 
         // Select default option if gamepad is on
-        if (DeviceManager.instance.isGamepad)
+        if (DeviceHandler.instance.isGamepad)
         {
             SelectOption(Mathf.RoundToInt(options.transform.childCount / 4));
         }
@@ -207,7 +207,7 @@ public class LevelUpUI : MonoBehaviour
         ChangeCardDescription(optionIndex);
 
         // Allow confirmation
-        if(!DeviceManager.instance.isGamepad)
+        if(!DeviceHandler.instance.isGamepad)
         {
             confirmButtonOverlay.SetActive(false);
 
@@ -254,7 +254,7 @@ public class LevelUpUI : MonoBehaviour
         
             UIController.instance.PopPage();
 
-            PauseManager.instance.UnPause();
+            PauseSwitcher.instance.UnPause();
         }
     }
 

@@ -2,9 +2,9 @@ using System;
 using System.Collections;
 using UnityEngine;
 
-public class BulletTimeManager : MonoBehaviour
+public class BulletTimeSwitcher : MonoBehaviour
 {
-    public static BulletTimeManager instance;
+    public static BulletTimeSwitcher instance;
 
     private bool isBulletTimeOn;
 
@@ -82,7 +82,7 @@ public class BulletTimeManager : MonoBehaviour
     }
 
 
-    public Vector3 GetTooltipPosition()
+    public Vector3 GetBulletTimeTooltipPosition()
     {
         if(bulletTimeTooltip != null)
         {
