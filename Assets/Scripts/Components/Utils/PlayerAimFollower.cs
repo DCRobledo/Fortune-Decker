@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 [DisallowMultipleComponent]
-public class FollowPlayerAim : MonoBehaviour
+public class PlayerAimFollower : MonoBehaviour
 {
     [SerializeField] [Range(1f, 10f)]
     private float speed;

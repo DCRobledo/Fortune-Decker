@@ -12,7 +12,7 @@ public class GameController : MonoBehaviour
     {
         instance = this;
 
-        ServiceLocator.instance.SetService<ICoroutineService>(new CoroutineProvider());
+        ServiceLocator.instance.SetService<ICoroutineService>(new CoroutineHandler());
         ServiceLocator.instance.SetService<IPauseService>(new PauseSwitcher());
     }
 }

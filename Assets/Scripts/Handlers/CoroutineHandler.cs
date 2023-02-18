@@ -1,16 +1,17 @@
-using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class CoroutineHandler : MonoBehaviour
+public class CoroutineHandler : ICoroutineService
 {
-    private Coroutine coroutine;
+    public CoroutineRunner RunCoroutine(IEnumerator coroutine, float duration)
+    {
+        GameObject coroutineRunner = new GameObject();
 
-    public void RunCoroutine(IEnumerator coroutine, float duration)
-    {  
-        this.coroutine = StartCoroutine(coroutine);
+        CoroutineRunner coroutineComponent = coroutineRunner.AddComponent<CoroutineRunner>();
 
-        Destroy(this.gameObject, duration);
+        coroutineComponent.RunCoroutine(coroutine, duration);
+
+        return coroutineComponent;
     }
 }

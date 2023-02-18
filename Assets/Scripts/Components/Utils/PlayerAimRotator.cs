@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class RotateWithPlayerAim : MonoBehaviour
+public class PlayerAimRotator : MonoBehaviour
 {
     private IPauseService pauseService;
 

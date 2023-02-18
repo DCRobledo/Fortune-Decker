@@ -6,7 +6,7 @@ using UnityEngine;
 [System.Serializable]
 public class ShootCard : Card
 {
-    private CoroutineHandler burstHandler;
+    private CoroutineRunner burstHandler;
 
 
     public ShootCard(CardSO dataSO)
