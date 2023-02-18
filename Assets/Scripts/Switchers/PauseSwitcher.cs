@@ -2,22 +2,12 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-[DisallowMultipleComponent]
-public class PauseSwitcher : MonoBehaviour
+public class PauseSwitcher : IPauseService
 {
-    public static PauseSwitcher instance;
-
     private bool isGamePaused;
 
     public static Action pauseEvent;
     public static Action unPauseEvent;
-
-
-    private void Awake() 
-    {
-        instance = this;
-    }
-
 
     public void Pause(bool showUI = false)
     {

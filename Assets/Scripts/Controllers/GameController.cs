@@ -11,10 +11,8 @@ public class GameController : MonoBehaviour
     private void Awake() 
     {
         instance = this;
-    }
 
-    private void Start() 
-    {
         ServiceLocator.instance.SetService<ICoroutineService>(new CoroutineProvider());
+        ServiceLocator.instance.SetService<IPauseService>(new PauseSwitcher());
     }
 }

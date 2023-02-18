@@ -10,7 +10,6 @@ GameObject:
   m_Component:
   - component: {fileID: 5622989132889542645}
   - component: {fileID: 5622989132889542410}
-  - component: {fileID: 1222032951}
   - component: {fileID: 1222032952}
   - component: {fileID: 1222032953}
   m_Layer: 0
@@ -45,19 +44,6 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6e0bc6e9722e7494198c8d06463089f1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  coroutineHandlerPrefab: {fileID: 7631168156326521247, guid: 8486c7c7d11dbd64d896c31a4ebc869b, type: 3}
---- !u!114 &1222032951
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5622989132889542644}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 661397bc59c3f0d4895a98fee6cc9707, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!114 &1222032952

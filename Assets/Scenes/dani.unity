@@ -1346,7 +1346,8 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 1222032951, guid: cb6bab90f4a82604882efb55f163f037, type: 3}
   m_SourcePrefab: {fileID: 100100000, guid: cb6bab90f4a82604882efb55f163f037, type: 3}
 --- !u!1001 &5627000256239877636
 PrefabInstance:

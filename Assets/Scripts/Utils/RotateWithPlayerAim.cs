@@ -4,9 +4,16 @@ using UnityEngine;
 
 public class RotateWithPlayerAim : MonoBehaviour
 {
+    private IPauseService pauseService;
+
+    private void Start() 
+    {
+        pauseService = ServiceLocator.instance.GetService<IPauseService>();
+    }
+
     private void Update() 
     {
-        if(!PauseSwitcher.instance.IsGamePaused() && (!DeviceHandler.instance.isGamepad || !DeviceHandler.instance.IsGamepadOnDeadZone()))
+        if(!pauseService.IsGamePaused() && (!DeviceHandler.instance.isGamepad || !DeviceHandler.instance.IsGamepadOnDeadZone()))
         {
             Vector2 aimDirection = DeviceHandler.instance.GetAimDirection(true);
 

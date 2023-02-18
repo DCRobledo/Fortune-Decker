@@ -46,6 +46,8 @@ public class LevelUpUI : MonoBehaviour
 
     private int selectedOption;
 
+    private IPauseService pauseService;
+
 
     private void Awake() 
     {
@@ -57,7 +59,12 @@ public class LevelUpUI : MonoBehaviour
         // Activate gamepad input for UI
         InputHandler.instance.ToggleUIInput(true);
 
-        PauseSwitcher.instance.Pause();
+        if(pauseService == null)
+        {
+            pauseService = ServiceLocator.instance.GetService<IPauseService>();
+        }
+
+        pauseService.Pause();
 
         Init();
     }
@@ -254,7 +261,7 @@ public class LevelUpUI : MonoBehaviour
         
             UIController.instance.PopPage();
 
-            PauseSwitcher.instance.UnPause();
+            pauseService.UnPause();
         }
     }
 

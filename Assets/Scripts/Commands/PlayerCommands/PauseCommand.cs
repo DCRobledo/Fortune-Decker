@@ -4,9 +4,16 @@ using UnityEngine;
 
 public class PauseCommand : Command
 {
+    IPauseService pauseService;
+
+    public PauseCommand()
+    {
+        pauseService = ServiceLocator.instance.GetService<IPauseService>();
+    }
+
     public override void Execute() 
     {
-        PauseSwitcher.instance.Pause(true);
+        pauseService.Pause(true);
     }
 
     public override void ExecuteWithParameters(params object[] parameters) { throw new System.NotImplementedException(); }
