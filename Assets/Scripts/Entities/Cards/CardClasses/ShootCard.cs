@@ -21,7 +21,7 @@ public class ShootCard : Card
     {
         if(GetData().burstDuration > 0 && burstHandler == null)
         {
-            burstHandler = GameController.instance.CreateCoroutineHandler(Burst(), GetData().burstDuration);
+            burstHandler = CoroutineLocator.GetCoroutineService().RunCoroutine(Burst(), GetData().burstDuration);
         }
 
         else

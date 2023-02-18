@@ -7,24 +7,14 @@ public class GameController : MonoBehaviour
 {
     public static GameController instance;
 
-    [Header("Coroutine Service")]
-
-    [SerializeField]
-    private GameObject coroutineHandlerPrefab;
 
     private void Awake() 
     {
         instance = this;
     }
 
-    public CoroutineHandler CreateCoroutineHandler(IEnumerator coroutine, float duration)
+    private void Start() 
     {
-        GameObject coroutineHandler = GameObject.Instantiate(coroutineHandlerPrefab, this.transform);
-
-        CoroutineHandler coroutineComponent = coroutineHandler.GetComponent<CoroutineHandler>();
-
-        coroutineComponent.RunCoroutine(coroutine, duration);
-
-        return coroutineComponent;
+        CoroutineLocator.SetCoroutineService(new CoroutineProvider());
     }
 }
