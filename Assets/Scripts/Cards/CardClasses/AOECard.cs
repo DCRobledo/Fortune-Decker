@@ -15,7 +15,7 @@ public class AOECard : Card
 
     public override void Execute()
     {
-        if(!GetData().spawnOnPlayer)
+        if(!GetData().spawnOnPlayer && DeviceHandler.instance.isGamepad)
         {
             BulletTimeSwitcher.instance.EnterBulletTime(true);
 
@@ -34,7 +34,22 @@ public class AOECard : Card
     public void CreateAOE()
     {
         // Instantiate the AOE
-        Vector2 targetPosition = GetData().spawnOnPlayer ? PlayerController.instance.GetPlayerPosition() : BulletTimeSwitcher.instance.GetBulletTimeTooltipPosition();
+        Vector2 targetPosition;
+
+        if(GetData().spawnOnPlayer)
+        {
+            targetPosition = PlayerController.instance.GetPlayerPosition();
+        }
+
+        else if(DeviceHandler.instance.isGamepad)
+        {
+            targetPosition = BulletTimeSwitcher.instance.GetBulletTimeTooltipPosition();
+        }
+
+        else
+        {
+            targetPosition = DeviceHandler.instance.GetMousePosition();
+        }
 
         GameObject AOE = GameObject.Instantiate(GetData().AOEPrefab, targetPosition, Quaternion.identity);
 
