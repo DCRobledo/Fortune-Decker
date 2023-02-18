@@ -15,6 +15,6 @@ public class GameController : MonoBehaviour
 
     private void Start() 
     {
-        CoroutineLocator.SetCoroutineService(new CoroutineProvider());
+        ServiceLocator.instance.SetService<ICoroutineService>(new CoroutineProvider());
     }
 }
