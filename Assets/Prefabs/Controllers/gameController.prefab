@@ -44,4 +44,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6e0bc6e9722e7494198c8d06463089f1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  bulletTimeTooltipPrefab: {fileID: 0}
+  bulletTimeTooltipPrefab: {fileID: 4019797462030716127, guid: 3a64b4bdcebd21e49a0cfa5b3a40c2fa, type: 3}
