@@ -3,11 +3,8 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class DeviceHandler
+public class DeviceHandler : IDeviceService
 {
-    public static DeviceHandler instance { get { if(m_Instance == null) { m_Instance = new DeviceHandler(); } return m_Instance; } }
-    private static DeviceHandler m_Instance;
-
     private bool isGamepad;
 
     private Vector2 aimDirection = Vector2.zero;
@@ -75,7 +72,7 @@ public class DeviceHandler
     }
 
 
-    public bool IsGamePad()
+    public bool IsGamepad()
     {
         return this.isGamepad;
     }

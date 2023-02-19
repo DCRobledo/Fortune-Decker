@@ -48,6 +48,7 @@ public class LevelUpUI : MonoBehaviour
 
     private IPauseService pauseService;
     private IInputService inputService;
+    private IDeviceService deviceService;
 
 
     private void Awake() 
@@ -58,17 +59,19 @@ public class LevelUpUI : MonoBehaviour
     private void Start() 
     {
         inputService = ServiceLocator.instance.GetService<IInputService>();
+        pauseService = ServiceLocator.instance.GetService<IPauseService>();
+        deviceService = ServiceLocator.instance.GetService<IDeviceService>();
     }
 
     private void OnEnable() 
     {
+        if(pauseService == null || inputService == null || deviceService == null)
+        {
+            Start();
+        }
+
         // Activate gamepad input for UI
         inputService.ToggleUIInput(true);
-
-        if(pauseService == null)
-        {
-            pauseService = ServiceLocator.instance.GetService<IPauseService>();
-        }
 
         pauseService.Pause();
 
@@ -129,7 +132,7 @@ public class LevelUpUI : MonoBehaviour
         ShowOptions();
 
         // Select default option if gamepad is on
-        if (DeviceHandler.instance.IsGamePad())
+        if (deviceService.IsGamepad())
         {
             SelectOption(Mathf.RoundToInt(options.transform.childCount / 4));
         }
@@ -220,7 +223,7 @@ public class LevelUpUI : MonoBehaviour
         ChangeCardDescription(optionIndex);
 
         // Allow confirmation
-        if(!DeviceHandler.instance.IsGamePad())
+        if(!deviceService.IsGamepad())
         {
             confirmButtonOverlay.SetActive(false);
 

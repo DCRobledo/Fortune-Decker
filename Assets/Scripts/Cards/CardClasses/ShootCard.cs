@@ -8,10 +8,13 @@ public class ShootCard : Card
 {
     private CoroutineRunner burstHandler;
 
+    private IDeviceService deviceService;
 
     public ShootCard(CardSO dataSO)
     {
         this.dataSO = dataSO;
+
+        deviceService = ServiceLocator.instance.GetService<IDeviceService>();
 
         base.Init();
     }
@@ -46,7 +49,7 @@ public class ShootCard : Card
         // Initialize its components
         projectile.GetComponent<ProjectileCollisions>().Init(true, true, GetData().pierceCharges);
 
-        Vector3 targetDirection = Quaternion.Euler(0, 0, GetData().angle * (projectileIndex - 1)) * DeviceHandler.instance.GetAimDirection();
+        Vector3 targetDirection = Quaternion.Euler(0, 0, GetData().angle * (projectileIndex - 1)) * deviceService.GetAimDirection();
         projectile.GetComponent<ProjectileMovement>().Init(targetDirection, (int) GetData().speed, (int) GetData().range);
     }
 

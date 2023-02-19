@@ -11,11 +11,18 @@ public class PlayerAimFollower : MonoBehaviour
     [SerializeField] [Range(0.5f, 10f)]
     private float maxDistanceFromPlayer;
 
+    private IDeviceService deviceService;
+
+    private void Start() 
+    {
+        deviceService = ServiceLocator.instance.GetService<IDeviceService>();
+    }
+
     private void Update()
     {
-        if(DeviceHandler.instance.IsGamePad())
+        if(deviceService.IsGamepad())
         {
-            Vector3 newPosition = this.transform.position + DeviceHandler.instance.GetAimDirection() * speed * 0.05f;
+            Vector3 newPosition = this.transform.position + deviceService.GetAimDirection() * speed * 0.05f;
 
             if(!IsOutOfRange(newPosition))
             {
@@ -25,7 +32,7 @@ public class PlayerAimFollower : MonoBehaviour
 
         else
         {
-            this.transform.position = DeviceHandler.instance.GetMousePosition();
+            this.transform.position = deviceService.GetMousePosition();
         }
     }
 

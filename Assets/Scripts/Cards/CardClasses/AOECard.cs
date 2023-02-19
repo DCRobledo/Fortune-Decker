@@ -5,9 +5,13 @@ using UnityEngine;
 [System.Serializable]
 public class AOECard : Card
 {
+    private IDeviceService deviceService;
+
     public AOECard(CardSO dataSO)
     {
         this.dataSO = dataSO;
+
+        deviceService = ServiceLocator.instance.GetService<IDeviceService>();
 
         base.Init();
     }
@@ -15,7 +19,7 @@ public class AOECard : Card
 
     public override void Execute()
     {
-        if(!GetData().spawnOnPlayer && DeviceHandler.instance.IsGamePad())
+        if(!GetData().spawnOnPlayer && deviceService.IsGamepad())
         {
             BulletTimeSwitcher.instance.EnterBulletTime(true);
 
@@ -41,14 +45,14 @@ public class AOECard : Card
             targetPosition = PlayerController.instance.GetPlayerPosition();
         }
 
-        else if(DeviceHandler.instance.IsGamePad())
+        else if(deviceService.IsGamepad())
         {
             targetPosition = BulletTimeSwitcher.instance.GetBulletTimeTooltipPosition();
         }
 
         else
         {
-            targetPosition = DeviceHandler.instance.GetMousePosition();
+            targetPosition = deviceService.GetMousePosition();
         }
 
         GameObject AOE = GameObject.Instantiate(GetData().AOEPrefab, targetPosition, Quaternion.identity);
@@ -61,7 +65,7 @@ public class AOECard : Card
         // Rotate it accordingly
         if(GetData().rotateToTarget)
         {
-            Vector2 targetDirection = DeviceHandler.instance.GetAimDirection();
+            Vector2 targetDirection = deviceService.GetAimDirection();
 
             AOE.transform.localRotation = Quaternion.Euler(0, 0, Mathf.Atan(targetDirection.y / targetDirection.x) * Mathf.Rad2Deg);
 

@@ -19,6 +19,8 @@ public class PlayerController : MonoBehaviour
 
     private IInputService inputService;
 
+    private IDeviceService deviceService;
+
     private MoveCommand moveButton;
 
     private float extraDamage = 1f;
@@ -39,12 +41,14 @@ public class PlayerController : MonoBehaviour
         instance = this;
 
         ServiceLocator.instance.SetService<IInputService>(new InputHandler());
+        ServiceLocator.instance.SetService<IDeviceService>(new DeviceHandler());
+
+        inputService = ServiceLocator.instance.GetService<IInputService>();
+        deviceService = ServiceLocator.instance.GetService<IDeviceService>();
     }
 
     private void Start() 
     {
-        this.inputService = ServiceLocator.instance.GetService<IInputService>();
-
         playerMovement = GetPlayerComponent<PlayerMovement>();
         playerSkills =   GetPlayerComponent<PlayerSkills>();
         playerGraphics = GetPlayerComponent<PlayerGraphics>();
@@ -65,7 +69,10 @@ public class PlayerController : MonoBehaviour
 
     public void OnDeviceChange(PlayerInput playerInput)
     {
-        // DeviceHandler.instance.OnDeviceChange(playerInput);
+        if(deviceService != null && inputService != null)
+        {
+            deviceService.OnDeviceChange(playerInput);
+        }
     }
 
 
@@ -81,7 +88,7 @@ public class PlayerController : MonoBehaviour
     private void FixedUpdate() 
     {
         Vector2 movingDirection = inputService.GetMovingDirection();
-        
+
         moveButton.ExecuteWithParameters(new object[] {movingDirection.x, movingDirection.y});
     }
 
