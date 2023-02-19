@@ -635,17 +635,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5622989132889542645, guid: cb6bab90f4a82604882efb55f163f037, type: 3}
   m_PrefabInstance: {fileID: 5622989134139981706}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1222032953 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 1222032953, guid: cb6bab90f4a82604882efb55f163f037, type: 3}
-  m_PrefabInstance: {fileID: 5622989134139981706}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a866549a6604b4543bae265b244d396e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &1481754433
 GameObject:
   m_ObjectHideFlags: 0
@@ -736,6 +725,28 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3956858321513580483, guid: fed9bdf433ee1ea41b415e3d46a56cdc, type: 3}
   m_PrefabInstance: {fileID: 3956858320239301594}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1959616027 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 273393074, guid: fed9bdf433ee1ea41b415e3d46a56cdc, type: 3}
+  m_PrefabInstance: {fileID: 3956858320239301594}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 62899f850307741f2a39c98a8b639597, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &1959616028 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3956858321513580482, guid: fed9bdf433ee1ea41b415e3d46a56cdc, type: 3}
+  m_PrefabInstance: {fileID: 3956858320239301594}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f3e49c22263fc2c449510147a8b1271c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &2087769459
 GameObject:
   m_ObjectHideFlags: 0
@@ -1132,6 +1143,30 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 905090461}
     m_Modifications:
+    - target: {fileID: 273393074, guid: fed9bdf433ee1ea41b415e3d46a56cdc, type: 3}
+      propertyPath: m_ControlsChangedEvent.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 273393074, guid: fed9bdf433ee1ea41b415e3d46a56cdc, type: 3}
+      propertyPath: m_ControlsChangedEvent.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1959616028}
+    - target: {fileID: 273393074, guid: fed9bdf433ee1ea41b415e3d46a56cdc, type: 3}
+      propertyPath: m_ControlsChangedEvent.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: OnDeviceChange
+      objectReference: {fileID: 0}
+    - target: {fileID: 273393074, guid: fed9bdf433ee1ea41b415e3d46a56cdc, type: 3}
+      propertyPath: m_ControlsChangedEvent.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: PlayerController, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 273393074, guid: fed9bdf433ee1ea41b415e3d46a56cdc, type: 3}
+      propertyPath: m_ControlsChangedEvent.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgument
+      value: 
+      objectReference: {fileID: 1959616027}
+    - target: {fileID: 273393074, guid: fed9bdf433ee1ea41b415e3d46a56cdc, type: 3}
+      propertyPath: m_ControlsChangedEvent.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.InputSystem.PlayerInput, Unity.InputSystem
+      objectReference: {fileID: 0}
     - target: {fileID: 3956858321513580483, guid: fed9bdf433ee1ea41b415e3d46a56cdc, type: 3}
       propertyPath: m_RootOrder
       value: 0
@@ -1193,14 +1228,14 @@ PrefabInstance:
     - target: {fileID: 1909637430989732464, guid: 05612e343d645a14c85c00bed9c71d75, type: 3}
       propertyPath: m_Delegates.Array.data[0].callback.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 1222032953}
+      objectReference: {fileID: 1170632342}
     - target: {fileID: 1909637430989732464, guid: 05612e343d645a14c85c00bed9c71d75, type: 3}
       propertyPath: m_Delegates.Array.data[0].callback.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: OnExitGame
+      value: ExitGame
       objectReference: {fileID: 0}
     - target: {fileID: 1909637430989732464, guid: 05612e343d645a14c85c00bed9c71d75, type: 3}
       propertyPath: m_Delegates.Array.data[0].callback.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: GameFlowHandler, Assembly-CSharp
+      value: GameController, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 8669246499720022332, guid: 05612e343d645a14c85c00bed9c71d75, type: 3}
       propertyPath: m_Pivot.x

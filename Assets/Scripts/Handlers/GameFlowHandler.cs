@@ -2,16 +2,19 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class GameFlowHandler : MonoBehaviour
+public class GameFlowHandler : IGameFlowService
 {
-    public static GameFlowHandler instance;
-
-
-    private void Awake() 
+    public void OnStartGame()
     {
-        instance = this;
+        // TODO
+        throw new System.NotImplementedException();
     }
-    
+
+    public void OnEndGame()
+    {
+        // TODO
+        throw new System.NotImplementedException();
+    }
 
     public void OnExitGame()
     {
