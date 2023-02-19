@@ -3,19 +3,14 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class DeviceHandler : MonoBehaviour
+public class DeviceHandler
 {
-    public static DeviceHandler instance;
+    public static DeviceHandler instance { get { if(m_Instance == null) { m_Instance = new DeviceHandler(); } return m_Instance; } }
+    private static DeviceHandler m_Instance;
 
-    public bool isGamepad;
+    private bool isGamepad;
 
     private Vector2 aimDirection = Vector2.zero;
-
-
-    private void Awake() 
-    {
-        instance = this;
-    }
 
 
     public void OnDeviceChange(PlayerInput playerInput)
@@ -66,4 +61,9 @@ public class DeviceHandler : MonoBehaviour
         return !(Mathf.Abs(aimDirection.x) > .1f || Mathf.Abs(aimDirection.y) > .1f);
     }
 
+
+    public bool IsGamePad()
+    {
+        return this.isGamepad;
+    }
 }

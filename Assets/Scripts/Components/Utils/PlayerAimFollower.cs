@@ -13,7 +13,7 @@ public class PlayerAimFollower : MonoBehaviour
 
     private void Update()
     {
-        if(DeviceHandler.instance.isGamepad)
+        if(DeviceHandler.instance.IsGamePad())
         {
             Vector3 newPosition = this.transform.position + DeviceHandler.instance.GetAimDirection() * speed * 0.05f;
 

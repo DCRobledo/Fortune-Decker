@@ -15,7 +15,7 @@ public class AOECard : Card
 
     public override void Execute()
     {
-        if(!GetData().spawnOnPlayer && DeviceHandler.instance.isGamepad)
+        if(!GetData().spawnOnPlayer && DeviceHandler.instance.IsGamePad())
         {
             BulletTimeSwitcher.instance.EnterBulletTime(true);
 
@@ -41,7 +41,7 @@ public class AOECard : Card
             targetPosition = PlayerController.instance.GetPlayerPosition();
         }
 
-        else if(DeviceHandler.instance.isGamepad)
+        else if(DeviceHandler.instance.IsGamePad())
         {
             targetPosition = BulletTimeSwitcher.instance.GetBulletTimeTooltipPosition();
         }

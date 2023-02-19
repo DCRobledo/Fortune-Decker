@@ -56,6 +56,11 @@ public class PlayerController : MonoBehaviour
         PlayerMovement.dashEvent -= delegate { playerGraphics.SetAnimatorTrigger("dash"); };
     }
 
+    public void OnDeviceChange(PlayerInput playerInput)
+    {
+        DeviceHandler.instance.OnDeviceChange(playerInput);
+    }
+
 
     private void Update() 
     {

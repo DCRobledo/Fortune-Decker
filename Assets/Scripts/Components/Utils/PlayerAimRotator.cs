@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
+[DisallowMultipleComponent]
 public class PlayerAimRotator : MonoBehaviour
 {
     private IPauseService pauseService;
@@ -13,7 +14,7 @@ public class PlayerAimRotator : MonoBehaviour
 
     private void Update() 
     {
-        if(!pauseService.IsGamePaused() && (!DeviceHandler.instance.isGamepad || !DeviceHandler.instance.IsGamepadOnDeadZone()))
+        if(!pauseService.IsGamePaused() && (!DeviceHandler.instance.IsGamePad() || !DeviceHandler.instance.IsGamepadOnDeadZone()))
         {
             Vector2 aimDirection = DeviceHandler.instance.GetAimDirection(true);
 
