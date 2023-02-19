@@ -10,7 +10,6 @@ GameObject:
   m_Component:
   - component: {fileID: 5622989132889542645}
   - component: {fileID: 5622989132889542410}
-  - component: {fileID: 1222032952}
   m_Layer: 0
   m_Name: gameController
   m_TagString: Untagged
@@ -45,17 +44,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6e0bc6e9722e7494198c8d06463089f1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &1222032952
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5622989132889542644}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5557015d0e1afc84ebf396475ac1e771, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  bulletTimeLimit: 2.5
-  bulletTimeTooltipPrefab: {fileID: 4019797462030716127, guid: 3a64b4bdcebd21e49a0cfa5b3a40c2fa, type: 3}
+  bulletTimeTooltipPrefab: {fileID: 0}

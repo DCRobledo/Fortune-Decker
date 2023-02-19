@@ -2,34 +2,33 @@ using System;
 using System.Collections;
 using UnityEngine;
 
-public class BulletTimeSwitcher : MonoBehaviour
+public class BulletTimeSwitcher : IBulletTimeService
 {
-    public static BulletTimeSwitcher instance;
-
     private bool isBulletTimeOn;
 
-    [SerializeField] [Range(0.2f, 5f)]
-    private float bulletTimeLimit;
+    private float bulletTimeLimit = 3f;
 
-    [SerializeField]
-    private GameObject bulletTimeTooltipPrefab;
+    private ICoroutineService coroutineService;
 
-    private GameObject bulletTimeTooltip;
+    private GameObject bulletTimeGO;
+    private BulletTimeRunner bulletTimeRunner;
 
     public static Action enterBulletTimeEvent;
     public static Action exitBulletTimeEvent;
 
 
-    private void Awake() 
+    public BulletTimeSwitcher()
     {
-        instance = this;
+        coroutineService = ServiceLocator.instance.GetService<ICoroutineService>();
     }
 
 
     public void EnterBulletTime(bool showUI = false)
     {
         // Spawn tooltip
-        bulletTimeTooltip = Instantiate(bulletTimeTooltipPrefab, PlayerController.instance.GetPlayerPosition(), Quaternion.identity);
+        bulletTimeGO = new GameObject();
+        bulletTimeRunner = bulletTimeGO.AddComponent<BulletTimeRunner>();
+        bulletTimeRunner.CreateBulletTimeTooltip();
 
         // Show UI if needed
         if(showUI)
@@ -41,7 +40,7 @@ public class BulletTimeSwitcher : MonoBehaviour
         Time.timeScale = 0.25f;
 
         // Start Timer
-        StartCoroutine(BulletTimeTimer());
+        coroutineService.RunCoroutine(BulletTimeTimer());
 
         // Invoke event
         enterBulletTimeEvent?.Invoke();
@@ -54,8 +53,8 @@ public class BulletTimeSwitcher : MonoBehaviour
         if(isBulletTimeOn)
         {
             //Destroy bullet time tooltip
-            Destroy(bulletTimeTooltip);
-
+            bulletTimeRunner.DestroyBulletTimeTooltip();
+            
             // Hide UI if needed
             if(UIController.instance.IsPageOnTopOfStack(UIType.BULLET_TIME))
             {
@@ -84,11 +83,6 @@ public class BulletTimeSwitcher : MonoBehaviour
 
     public Vector3 GetBulletTimeTooltipPosition()
     {
-        if(bulletTimeTooltip != null)
-        {
-            return bulletTimeTooltip.transform.position;
-        }
-
-        return Vector3.zero;
+        return bulletTimeRunner.GetBulletTimeTooltipPosition();
     }
 }

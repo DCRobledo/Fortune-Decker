@@ -9,6 +9,9 @@ public class GameController : MonoBehaviour
 
     private IGameFlowService gameFlowService;
 
+    [SerializeField]
+    private GameObject bulletTimeTooltipPrefab;
+
 
     private void Awake() 
     {
@@ -19,6 +22,8 @@ public class GameController : MonoBehaviour
         ServiceLocator.instance.SetService<IPauseService>(new PauseHandler());
 
         ServiceLocator.instance.SetService<IGameFlowService>(new GameFlowHandler());
+
+        ServiceLocator.instance.SetService<IBulletTimeService>(new BulletTimeSwitcher());
     }
 
     private void Start() 
@@ -40,5 +45,10 @@ public class GameController : MonoBehaviour
     public void ExitGame()
     {
         gameFlowService?.OnExitGame();
+    }
+
+    public GameObject GetBulletTimeTooltipPrefab()
+    {
+        return this.bulletTimeTooltipPrefab;
     }
 }

@@ -6,12 +6,14 @@ using UnityEngine;
 public class AOECard : Card
 {
     private IDeviceService deviceService;
+    private IBulletTimeService bulletTimeService;
 
     public AOECard(CardSO dataSO)
     {
         this.dataSO = dataSO;
 
         deviceService = ServiceLocator.instance.GetService<IDeviceService>();
+        bulletTimeService = ServiceLocator.instance.GetService<IBulletTimeService>();
 
         base.Init();
     }
@@ -21,7 +23,7 @@ public class AOECard : Card
     {
         if(!GetData().spawnOnPlayer && deviceService.IsGamepad())
         {
-            BulletTimeSwitcher.instance.EnterBulletTime(true);
+            bulletTimeService.EnterBulletTime(true);
 
             BulletTimeSwitcher.exitBulletTimeEvent += CreateAOE;
             BulletTimeSwitcher.exitBulletTimeEvent += base.Execute;
@@ -47,7 +49,7 @@ public class AOECard : Card
 
         else if(deviceService.IsGamepad())
         {
-            targetPosition = BulletTimeSwitcher.instance.GetBulletTimeTooltipPosition();
+            targetPosition = bulletTimeService.GetBulletTimeTooltipPosition();
         }
 
         else

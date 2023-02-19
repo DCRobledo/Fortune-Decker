@@ -46,7 +46,7 @@ public class InputHandler : IInputService
         inputActions.Player.Dash.performed += context => dashButton.Execute();
 
         inputActions.Player.UseCard.performed += context => useCardButton.Execute();
-        inputActions.Player.UseCard.canceled += context =>  BulletTimeSwitcher.instance.ExitBulletTime();
+        inputActions.Player.UseCard.canceled += context =>  ServiceLocator.instance.GetService<IBulletTimeService>().ExitBulletTime();
 
         inputActions.Player.NextCard.performed += context => changeCardButton.ExecuteWithParameters(1);
         inputActions.Player.PrevCard.performed += context => changeCardButton.ExecuteWithParameters(-1);
