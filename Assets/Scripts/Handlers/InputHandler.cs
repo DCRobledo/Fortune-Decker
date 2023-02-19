@@ -2,10 +2,8 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class InputHandler : MonoBehaviour
+public class InputHandler : IInputService
 {
-    public static InputHandler instance;
-
     private InputActions inputActions;
 
     private Command moveButton;
@@ -20,29 +18,27 @@ public class InputHandler : MonoBehaviour
     private Vector2 movingDirection;
 
 
-    private void Awake() 
+    public InputHandler()
     {
-        instance = this;
-
         // Initialize the input system
         inputActions = new InputActions();
-    }
 
-    private void Start() 
-    {
         // Construct command objects
-        moveButton = new MoveCommand(PlayerController.instance.GetPlayerMovement());
-        dashButton = new DashCommand(PlayerController.instance.GetPlayerMovement());
-        useCardButton = new UseCardCommand(PlayerController.instance.GetPlayerSkills());
+        moveButton = new MoveCommand(PlayerController.instance.GetPlayerComponent<PlayerMovement>());
+        dashButton = new DashCommand(PlayerController.instance.GetPlayerComponent<PlayerMovement>());
+        useCardButton = new UseCardCommand();
         changeCardButton = new ChangeCardCommand();
         pauseButton = new PauseCommand();
         chooseNewCardButton = new ChooseNewCardCommand();
 
         navigateMenuButton = new NagivateMenuCommand();
         confirmOptionButton = new ConfirmOptionCommand();
+
+        OnEnableInput();
     }
 
-    private void OnEnable() 
+
+    public void OnEnableInput() 
     {
         EnableInput();
 
@@ -72,7 +68,7 @@ public class InputHandler : MonoBehaviour
         PauseSwitcher.unPauseEvent += EnableInput;
     }
 
-    private void OnDisable() 
+    public void OnDisableInput() 
     {
         DisableInput();
 
@@ -83,7 +79,51 @@ public class InputHandler : MonoBehaviour
         inputActions.UI.ConfirmOption.Disable();
     }
 
+    public void TogglePlayerInput(bool setActive)
+    {
+        if(setActive)
+        {
+            inputActions.Player.Enable();
+        }
+        else
+        {
+            inputActions.Player.Disable();
+        }
+    }
 
+    public void ToggleUIInput(bool setActive)
+    {
+        if(setActive)
+        {
+            inputActions.UI.Enable();
+        }
+        else
+        {
+            inputActions.UI.Disable();
+        }
+    }
+
+    public Vector2 GetMovingDirection()
+    {
+        return inputActions.Player.Movement.ReadValue<Vector2>();
+    }
+
+    public Vector2 GetAimDirection()
+    {
+        return inputActions.Player.Aim.ReadValue<Vector2>();
+    }
+
+    public InputActions GetInputActions()
+    {
+        return this.inputActions;
+    }
+
+    public MoveCommand GetMoveButton()
+    {
+        return this.moveButton as MoveCommand;
+    }
+
+    
     private void EnableInput()
     {
         inputActions.Player.Movement.Enable();
@@ -108,36 +148,4 @@ public class InputHandler : MonoBehaviour
         inputActions.Player.ChooseNewCard.Disable();
     }
 
-
-    private void FixedUpdate() 
-    {
-        // Move player based on input direction
-        movingDirection = GetMovingDirection();
-
-        moveButton.ExecuteWithParameters(new object[] {movingDirection.x, movingDirection.y});
-    }
-
-
-    public void ToggleUIInput(bool setActive)
-    {
-        if(setActive)
-        {
-            inputActions.UI.Enable();
-        }
-        else
-        {
-            inputActions.UI.Disable();
-        }
-    }
-
-
-    public Vector2 GetMovingDirection()
-    {
-        return inputActions.Player.Movement.ReadValue<Vector2>();
-    }
-
-    public InputActions GetInputActions()
-    {
-        return this.inputActions;
-    }
 }

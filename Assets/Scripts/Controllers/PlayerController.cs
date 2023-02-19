@@ -9,6 +9,7 @@ public class PlayerController : MonoBehaviour
 {
     public static PlayerController instance;
 
+    [SerializeField]
     private GameObject player;
 
     private PlayerMovement playerMovement;
@@ -16,13 +17,17 @@ public class PlayerController : MonoBehaviour
     private PlayerGraphics playerGraphics;
     private EntityStats playerStats;
 
+    private IInputService inputService;
+
+    private MoveCommand moveButton;
+
     private float extraDamage = 1f;
 
     private int lifes = 3;
     private int playerLevel = 1;
     private int experience;
     private int experiencePerLevel;
-    public int dashModifierCounter;
+    private int dashModifierCounter;
 
     public static Action levelUpEvent;
 
@@ -32,22 +37,24 @@ public class PlayerController : MonoBehaviour
     private void Awake() 
     {
         instance = this;
+
+        ServiceLocator.instance.SetService<IInputService>(new InputHandler());
     }
 
     private void Start() 
     {
-        // Get the player game object and its components
-        player = GameObject.Find("player");
+        this.inputService = ServiceLocator.instance.GetService<IInputService>();
 
-        playerMovement = player.GetComponent<PlayerMovement>();
-        playerSkills = player.GetComponent<PlayerSkills>();
-        playerGraphics = player.GetComponent<PlayerGraphics>();
-        playerStats = player.GetComponent<EntityStats>();
+        playerMovement = GetPlayerComponent<PlayerMovement>();
+        playerSkills =   GetPlayerComponent<PlayerSkills>();
+        playerGraphics = GetPlayerComponent<PlayerGraphics>();
+        playerStats =    GetPlayerComponent<EntityStats>();
+
+        moveButton = inputService.GetMoveButton();
     }
 
     private void OnEnable() 
     {
-        // Subscribe graphics to movement events
         PlayerMovement.dashEvent += delegate { playerGraphics.SetAnimatorTrigger("dash"); };
     }
 
@@ -58,7 +65,7 @@ public class PlayerController : MonoBehaviour
 
     public void OnDeviceChange(PlayerInput playerInput)
     {
-        DeviceHandler.instance.OnDeviceChange(playerInput);
+        // DeviceHandler.instance.OnDeviceChange(playerInput);
     }
 
 
@@ -69,6 +76,13 @@ public class PlayerController : MonoBehaviour
         {
             LevelUp();
         }
+    }
+
+    private void FixedUpdate() 
+    {
+        Vector2 movingDirection = inputService.GetMovingDirection();
+        
+        moveButton.ExecuteWithParameters(new object[] {movingDirection.x, movingDirection.y});
     }
 
 
@@ -173,17 +187,10 @@ public class PlayerController : MonoBehaviour
         return this.lifes;
     }
 
-
-    public PlayerMovement GetPlayerMovement()
+    public T GetPlayerComponent<T>()
     {
-        return this.playerMovement;
+        return player.GetComponent<T>();
     }
-
-    public PlayerSkills GetPlayerSkills()
-    {
-        return this.playerSkills;
-    }
-
 
     public Transform GetPlayerTransform()
     {

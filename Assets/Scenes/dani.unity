@@ -635,6 +635,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5622989132889542645, guid: cb6bab90f4a82604882efb55f163f037, type: 3}
   m_PrefabInstance: {fileID: 5622989134139981706}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1453298179 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6218861311271838887, guid: f5ac25deacaac734da5baa95a6914b1c, type: 3}
+  m_PrefabInstance: {fileID: 2147197656}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1481754433
 GameObject:
   m_ObjectHideFlags: 0
@@ -1167,6 +1172,10 @@ PrefabInstance:
       propertyPath: m_ControlsChangedEvent.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.InputSystem.PlayerInput, Unity.InputSystem
       objectReference: {fileID: 0}
+    - target: {fileID: 3956858321513580482, guid: fed9bdf433ee1ea41b415e3d46a56cdc, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 1453298179}
     - target: {fileID: 3956858321513580483, guid: fed9bdf433ee1ea41b415e3d46a56cdc, type: 3}
       propertyPath: m_RootOrder
       value: 0

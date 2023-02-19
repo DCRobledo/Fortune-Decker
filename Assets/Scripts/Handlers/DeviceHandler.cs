@@ -12,9 +12,22 @@ public class DeviceHandler
 
     private Vector2 aimDirection = Vector2.zero;
 
+    private IInputService inputService;
+
+
+    public DeviceHandler()
+    {
+        this.inputService = ServiceLocator.instance.GetService<IInputService>();
+    }
+
 
     public void OnDeviceChange(PlayerInput playerInput)
     {
+        if(inputService == null)
+        {
+            this.inputService = ServiceLocator.instance.GetService<IInputService>();
+        }
+
         isGamepad = playerInput.currentControlScheme == "Gamepad";
 
         Cursor.visible = !isGamepad;
@@ -24,7 +37,7 @@ public class DeviceHandler
     {
         if(!IsGamepadOnDeadZone())
         {
-            aimDirection = InputHandler.instance.GetInputActions().Player.Aim.ReadValue<Vector2>();
+            aimDirection = inputService.GetAimDirection();
         }
 
         if(!isGamepad)
@@ -45,7 +58,7 @@ public class DeviceHandler
 
     public Vector2 GetMousePosition()
     {
-        Vector2 aimDirection = InputHandler.instance.GetInputActions().Player.Aim.ReadValue<Vector2>();
+        Vector2 aimDirection = inputService.GetAimDirection();
 
         Camera mainCamera = GameObject.FindGameObjectWithTag("MainCamera").GetComponent<Camera>();
 
@@ -56,7 +69,7 @@ public class DeviceHandler
 
     public bool IsGamepadOnDeadZone()
     {
-        Vector2 aimDirection = InputHandler.instance.GetInputActions().Player.Aim.ReadValue<Vector2>();
+        Vector2 aimDirection = inputService.GetAimDirection();
 
         return !(Mathf.Abs(aimDirection.x) > .1f || Mathf.Abs(aimDirection.y) > .1f);
     }

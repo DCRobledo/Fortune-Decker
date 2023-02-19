@@ -6,9 +6,9 @@ public class UseCardCommand : Command
 {
     private PlayerSkills playerSkills;
 
-    public UseCardCommand(PlayerSkills playerSkills)
+    public UseCardCommand()
     {
-        this.playerSkills = playerSkills;
+        this.playerSkills = PlayerController.instance.GetPlayerComponent<PlayerSkills>();
     }
 
     public override void Execute() 

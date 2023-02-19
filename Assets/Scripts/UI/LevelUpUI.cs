@@ -47,6 +47,7 @@ public class LevelUpUI : MonoBehaviour
     private int selectedOption;
 
     private IPauseService pauseService;
+    private IInputService inputService;
 
 
     private void Awake() 
@@ -54,10 +55,15 @@ public class LevelUpUI : MonoBehaviour
         instance = this;
     }
 
+    private void Start() 
+    {
+        inputService = ServiceLocator.instance.GetService<IInputService>();
+    }
+
     private void OnEnable() 
     {
         // Activate gamepad input for UI
-        InputHandler.instance.ToggleUIInput(true);
+        inputService.ToggleUIInput(true);
 
         if(pauseService == null)
         {
@@ -72,7 +78,7 @@ public class LevelUpUI : MonoBehaviour
     private void OnDisable() 
     {
         // Deactivate gamepad input for UI
-        InputHandler.instance.ToggleUIInput(false);
+        inputService.ToggleUIInput(false);
     }
 
 
