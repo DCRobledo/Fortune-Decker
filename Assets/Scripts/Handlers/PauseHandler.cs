@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class PauseSwitcher : IPauseService
+public class PauseHandler : IPauseService
 {
     private bool isGamePaused;
 

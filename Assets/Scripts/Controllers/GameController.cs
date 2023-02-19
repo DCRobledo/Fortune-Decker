@@ -16,7 +16,7 @@ public class GameController : MonoBehaviour
 
         ServiceLocator.instance.SetService<ICoroutineService>(new CoroutineHandler());
 
-        ServiceLocator.instance.SetService<IPauseService>(new PauseSwitcher());
+        ServiceLocator.instance.SetService<IPauseService>(new PauseHandler());
 
         ServiceLocator.instance.SetService<IGameFlowService>(new GameFlowHandler());
     }

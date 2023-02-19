@@ -64,16 +64,16 @@ public class InputHandler : IInputService
         inputActions.UI.Disable();
 
         // Subscribe pause and unpause events
-        PauseSwitcher.pauseEvent += DisableInput;
-        PauseSwitcher.unPauseEvent += EnableInput;
+        PauseHandler.pauseEvent += DisableInput;
+        PauseHandler.unPauseEvent += EnableInput;
     }
 
     public void OnDisableInput() 
     {
         DisableInput();
 
-        PauseSwitcher.pauseEvent -= DisableInput;
-        PauseSwitcher.unPauseEvent -= EnableInput;
+        PauseHandler.pauseEvent -= DisableInput;
+        PauseHandler.unPauseEvent -= EnableInput;
 
         inputActions.UI.NavigateMenu.Disable();
         inputActions.UI.ConfirmOption.Disable();
