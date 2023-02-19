@@ -1,4 +1,5 @@
 using System;
+
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "New Shoot Card", menuName = "ScritableObjects/Cards/Create New Shoot Card", order = 1)]

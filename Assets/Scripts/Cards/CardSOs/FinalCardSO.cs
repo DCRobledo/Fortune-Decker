@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "New Final Card", menuName = "ScritableObjects/Cards/Create New Final Card", order = 1)]

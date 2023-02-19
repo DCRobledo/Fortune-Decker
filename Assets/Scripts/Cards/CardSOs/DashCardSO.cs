@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "New Dash Card", menuName = "ScritableObjects/Cards/Create New Dash Card", order = 1)]

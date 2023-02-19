@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "New AOE Card", menuName = "ScritableObjects/Cards/Create New AOE Card", order = 1)]

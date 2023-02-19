@@ -1,4 +1,5 @@
 using System;
+
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "New Effect Card", menuName = "ScritableObjects/Cards/Create New Effect Card", order = 1)]
