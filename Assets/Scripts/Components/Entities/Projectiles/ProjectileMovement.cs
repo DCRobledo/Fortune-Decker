@@ -9,7 +9,31 @@ public class ProjectileMovement : EntityMovement
     private Vector2 targetDirection;
 
 
-    private void Start()
+    public void Init(Vector2 targetDirection, int speed, int range)
+    {
+        this.targetDirection = targetDirection;
+        this.speed = speed;
+        this.range = range;
+    }
+
+    private void Update() 
+    {
+        if(range > 0)
+        {
+            CheckRange();
+        }
+    }
+
+    private void OnEnable()
+    {
+        if(targetDirection != Vector2.zero)
+        {
+            MoveProjectile();
+        }
+    }
+
+
+    private void MoveProjectile()
     {
         // Register initial position
         this.initialPosition = this.transform.position;
@@ -34,27 +58,12 @@ public class ProjectileMovement : EntityMovement
         base.Move(targetDirection.x, targetDirection.y);
     }
 
-    public void Init(Vector2 targetDirection, int speed, int range)
-    {
-        this.targetDirection = targetDirection;
-        this.speed = speed;
-        this.range = range;
-    }
-
-    private void Update() 
-    {
-        if(range > 0)
-        {
-            CheckRange();
-        }
-    }
-
     private void CheckRange()
     {
         // Destroy projectile if it has reached maximum range
         if(Mathf.RoundToInt(Vector2.Distance(initialPosition, this.transform.position)) > this.range)
         {
-            Destroy(this.gameObject);
+            ProjectilesPool.instance.EnqueueProjectile(this.gameObject);
         }
     }
 }

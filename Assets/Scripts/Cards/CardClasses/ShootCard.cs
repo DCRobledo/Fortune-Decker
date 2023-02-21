@@ -40,7 +40,8 @@ public class ShootCard : Card
     private void Shoot(int projectileIndex = 1)
     {
         // Instantiate the projectile
-        GameObject projectile = GameObject.Instantiate(GetData().projectilePrefab, PlayerController.instance.GetPlayerTransform());
+        // GameObject projectile = GameObject.Instantiate(GetData().projectilePrefab, PlayerController.instance.GetPlayerTransform());
+        GameObject projectile = ProjectilesPool.instance.GetProjectile(PlayerController.instance.GetPlayerPosition(), false);
 
         // Change its sprite
         projectile.GetComponent<SpriteRenderer>().sprite = GetData().projectileSprite;
@@ -50,6 +51,9 @@ public class ShootCard : Card
 
         Vector3 targetDirection = Quaternion.Euler(0, 0, GetData().angle * (projectileIndex - 1)) * deviceService.GetAimDirection();
         projectile.GetComponent<ProjectileMovement>().Init(targetDirection, (int) GetData().speed, (int) GetData().range);
+
+        // Activate the projectile
+        projectile.SetActive(true);
     }
 
     private IEnumerator Burst()
