@@ -63,7 +63,7 @@ public class ProjectileMovement : EntityMovement
         // Destroy projectile if it has reached maximum range
         if(Mathf.RoundToInt(Vector2.Distance(initialPosition, this.transform.position)) > this.range)
         {
-            ProjectilesPool.instance.EnqueueProjectile(this.gameObject);
+            ObjectPoolController.instance.GetPool(ObjectPoolType.PROJECTILES).EnqueueObject(this.gameObject);
         }
     }
 }

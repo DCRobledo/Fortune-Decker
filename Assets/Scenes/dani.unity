@@ -599,6 +599,7 @@ Transform:
   - {fileID: 1959616025}
   - {fileID: 679259069}
   - {fileID: 1170632343}
+  - {fileID: 1936189285}
   m_Father: {fileID: 0}
   m_RootOrder: 5
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -708,6 +709,54 @@ Transform:
   m_Father: {fileID: 1481754434}
   m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1936189284
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1936189285}
+  - component: {fileID: 1936189286}
+  m_Layer: 0
+  m_Name: poolController
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1936189285
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1936189284}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 905090461}
+  m_RootOrder: 3
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1936189286
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1936189284}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fdb64eafaa96c0b489ca35a2cdd0cab3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  poolsToCreate:
+  - objectPoolType: 0
+    objectPrefab: {fileID: 77125345702700636, guid: f746c9ee4765e7d4a8b61e3f6890e9ed, type: 3}
+    startSize: 10
 --- !u!4 &1959616025 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3956858321513580483, guid: fed9bdf433ee1ea41b415e3d46a56cdc, type: 3}
@@ -1536,6 +1585,54 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 234055583}
     m_Modifications:
+    - target: {fileID: 578322527, guid: 2748cc2e179c8764d9a03af40e7fb54d, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 578322527, guid: 2748cc2e179c8764d9a03af40e7fb54d, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 578322527, guid: 2748cc2e179c8764d9a03af40e7fb54d, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 578322527, guid: 2748cc2e179c8764d9a03af40e7fb54d, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 704981634, guid: 2748cc2e179c8764d9a03af40e7fb54d, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 704981634, guid: 2748cc2e179c8764d9a03af40e7fb54d, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 704981634, guid: 2748cc2e179c8764d9a03af40e7fb54d, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 704981634, guid: 2748cc2e179c8764d9a03af40e7fb54d, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1637715965, guid: 2748cc2e179c8764d9a03af40e7fb54d, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1637715965, guid: 2748cc2e179c8764d9a03af40e7fb54d, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1637715965, guid: 2748cc2e179c8764d9a03af40e7fb54d, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1637715965, guid: 2748cc2e179c8764d9a03af40e7fb54d, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 211643874260821295, guid: 2748cc2e179c8764d9a03af40e7fb54d, type: 3}
       propertyPath: m_SizeDelta.y
       value: 0

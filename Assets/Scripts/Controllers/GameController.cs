@@ -22,6 +22,8 @@ public class GameController : MonoBehaviour
         ServiceLocator.instance.SetService<IGameFlowService>(new GameFlowHandler());
 
         ServiceLocator.instance.SetService<IBulletTimeService>(new BulletTimeSwitcher());
+
+        ServiceLocator.instance.SetService<IInstantiationService>(new InstantiationHandler());
     }
 
     private void Start() 

@@ -20,7 +20,7 @@ public class ProjectileCollisions : EntityCollisions
     {
         if(pierceCharges <= 0)
         {
-            ProjectilesPool.instance.EnqueueProjectile(this.gameObject);
+            ObjectPoolController.instance.GetPool(ObjectPoolType.PROJECTILES).EnqueueObject(this.gameObject);
         }
         
         pierceCharges--; 
