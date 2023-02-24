@@ -29,17 +29,8 @@ public class GameController : MonoBehaviour
     private void Start() 
     {
         this.gameFlowService = ServiceLocator.instance.GetService<IGameFlowService>();
-    }
 
-
-    public void StartGame()
-    {
         gameFlowService?.OnStartGame();
-    }
-
-    public void EndGame()
-    {
-        gameFlowService?.OnEndGame();
     }
 
     public void ExitGame()

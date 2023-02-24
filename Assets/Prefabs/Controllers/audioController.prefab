@@ -1,0 +1,156 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &8140981375468211878
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8140981375468211877}
+  - component: {fileID: 8140981375468211876}
+  m_Layer: 0
+  m_Name: audioController
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8140981375468211877
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8140981375468211878}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8140981375468211876
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8140981375468211878}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51ddd915798bd114792ff0fe3c0a57ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  audioMixer: {fileID: 24100000, guid: d6b6894b3dcd2734e8f5c6d3e4215185, type: 2}
+  sounds:
+  - name: regular_music
+    clip: {fileID: 8300000, guid: 77ea83b218256ea4cb1f20ec2f80a6da, type: 3}
+    volume: 1
+    pitch: 1
+    loop: 1
+    targetMixer: 1
+  - name: regular_shot
+    clip: {fileID: 8300000, guid: 07059bce4f68afd48b255f76dccf1694, type: 3}
+    volume: 1
+    pitch: 1
+    loop: 0
+    targetMixer: 0
+  - name: piercing_shot
+    clip: {fileID: 8300000, guid: c8b411c73ef84424ab1fb591639a5c58, type: 3}
+    volume: 1
+    pitch: 1
+    loop: 0
+    targetMixer: 0
+  - name: multiple_shot
+    clip: {fileID: 8300000, guid: ee082c9901c2881429d008a7c30f9e30, type: 3}
+    volume: 1
+    pitch: 1
+    loop: 0
+    targetMixer: 0
+  - name: shotgun_shot
+    clip: {fileID: 8300000, guid: 8c437fb79dc38484988676839f1eff98, type: 3}
+    volume: 1
+    pitch: 1
+    loop: 0
+    targetMixer: 0
+  - name: burst_shot
+    clip: {fileID: 8300000, guid: 3f3db82bc3806f0489527e1fd4f0aaa3, type: 3}
+    volume: 1
+    pitch: 1
+    loop: 0
+    targetMixer: 0
+  - name: effect_card
+    clip: {fileID: 8300000, guid: 571561692f7240a49bc0cd60e54cff1d, type: 3}
+    volume: 1
+    pitch: 1
+    loop: 0
+    targetMixer: 0
+  - name: fire_blast
+    clip: {fileID: 8300000, guid: 967f8d41404c4104c89341ca202e8201, type: 3}
+    volume: 1
+    pitch: 1
+    loop: 0
+    targetMixer: 0
+  - name: heal
+    clip: {fileID: 8300000, guid: aa0feb4e7735e70449cdf26a8f8fbdee, type: 3}
+    volume: 1
+    pitch: 1
+    loop: 0
+    targetMixer: 0
+  - name: regular_dash
+    clip: {fileID: 8300000, guid: 1d48f8f2b27da3a4db5b552baf01359e, type: 3}
+    volume: 1
+    pitch: 1
+    loop: 0
+    targetMixer: 0
+  - name: killer_dash
+    clip: {fileID: 8300000, guid: c17a9df1e13046d429913e80c8e875d3, type: 3}
+    volume: 1
+    pitch: 1
+    loop: 0
+    targetMixer: 0
+  - name: level_up
+    clip: {fileID: 8300000, guid: 9be9a4a4a3e4561479f324327883c26b, type: 3}
+    volume: 1
+    pitch: 1
+    loop: 0
+    targetMixer: 0
+  - name: player_hit
+    clip: {fileID: 8300000, guid: 771d82052231b6c4bbb8ec46241dfb42, type: 3}
+    volume: 1
+    pitch: 1
+    loop: 0
+    targetMixer: 0
+  - name: enemy_hit
+    clip: {fileID: 8300000, guid: d6631cee52310a9488966a578c5ff22f, type: 3}
+    volume: 1
+    pitch: 1
+    loop: 0
+    targetMixer: 0
+  - name: hover_UI
+    clip: {fileID: 8300000, guid: 555fd1f9f4d2232478d3ae11ebc65913, type: 3}
+    volume: 1
+    pitch: 1
+    loop: 0
+    targetMixer: 0
+  - name: select_UI
+    clip: {fileID: 8300000, guid: 823919c50041906469cfadc07dde848f, type: 3}
+    volume: 1
+    pitch: 1
+    loop: 0
+    targetMixer: 0
+  - name: pause
+    clip: {fileID: 8300000, guid: b85de351910b0884c9dfeffdc22981d3, type: 3}
+    volume: 1
+    pitch: 1
+    loop: 0
+    targetMixer: 0
+  - name: unpause
+    clip: {fileID: 8300000, guid: 5a0ece0625489ce4298adb3d0056ba71, type: 3}
+    volume: 1
+    pitch: 1
+    loop: 0
+    targetMixer: 0

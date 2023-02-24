@@ -19,8 +19,10 @@ MonoBehaviour:
   damage: 0
   maxUsages: 1
   cooldown: 0.3
+  destroyOnDiscard: 0
   cardSprite: {fileID: 21300000, guid: c337d194a28b0a648a3fcc1c4c3913a1, type: 3}
+  soundName: effect_card
   duration: 2
-  targetStat: 1
+  stat: 0
   statModifier: 2
   targetPlayer: 1

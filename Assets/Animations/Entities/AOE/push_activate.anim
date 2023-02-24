@@ -537,7 +537,7 @@ AnimationClip:
   m_HasMotionFloatCurves: 0
   m_Events:
   - time: 0.38333333
-    functionName: AnimationEventDestroy
+    functionName: AnimationEventDisable
     data: 
     objectReferenceParameter: {fileID: 5808786038972341042, guid: 1ac5d0d0fd991194f980736f426c518e, type: 3}
     floatParameter: 0

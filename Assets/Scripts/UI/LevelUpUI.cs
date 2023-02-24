@@ -50,6 +50,7 @@ public class LevelUpUI : MonoBehaviour
     private IPauseService pauseService;
     private IInputService inputService;
     private IDeviceService deviceService;
+    private IAudioService audioService;
 
 
     private void Awake() 
@@ -62,6 +63,7 @@ public class LevelUpUI : MonoBehaviour
         inputService = ServiceLocator.instance.GetService<IInputService>();
         pauseService = ServiceLocator.instance.GetService<IPauseService>();
         deviceService = ServiceLocator.instance.GetService<IDeviceService>();
+        audioService = ServiceLocator.instance.GetService<IAudioService>();
     }
 
     private void OnEnable() 
@@ -250,6 +252,8 @@ public class LevelUpUI : MonoBehaviour
             selectorPosition.y,
             selectorPosition.z
         );
+
+        audioService.PlaySound("hover_UI");
     }
 
     private void ChangeCardDescription(int optionIndex)
@@ -271,6 +275,8 @@ public class LevelUpUI : MonoBehaviour
         
             UIController.instance.PopPage();
 
+            audioService.PlaySound("select_UI");
+
             pauseService.UnPause();
         }
     }
@@ -285,6 +291,8 @@ public class LevelUpUI : MonoBehaviour
             }
 
             HUD.instance.UpdateLevelUpIndicator(-1);
+
+            audioService.PlaySound("select_UI");
         
             Init();
         }

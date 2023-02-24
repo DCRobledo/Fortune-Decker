@@ -6,8 +6,11 @@ public class PauseHandler : IPauseService
 {
     private bool isGamePaused;
 
+    private IAudioService audioService;
+
     public static Action pauseEvent;
     public static Action unPauseEvent;
+
 
     public void Pause(bool showUI = false)
     {
@@ -51,6 +54,13 @@ public class PauseHandler : IPauseService
 
         pauseEvent?.Invoke();
 
+        if(audioService == null)
+        {
+            audioService = ServiceLocator.instance.GetService<IAudioService>();
+        }
+
+        audioService.PlaySound("pause");
+
         isGamePaused = true;
     }
 
@@ -59,6 +69,13 @@ public class PauseHandler : IPauseService
         Time.timeScale = 1f;
 
         unPauseEvent?.Invoke();
+
+        if(audioService == null)
+        {
+            audioService = ServiceLocator.instance.GetService<IAudioService>();
+        }
+
+        audioService.PlaySound("unpause");
 
         isGamePaused = false;
     }

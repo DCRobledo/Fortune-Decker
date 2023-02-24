@@ -35,4 +35,8 @@ public abstract class CardSO : ScriptableObject
     [Space(10)]
 
     public Sprite cardSprite;
+
+    [Space(10)]
+
+    public String soundName;
 }

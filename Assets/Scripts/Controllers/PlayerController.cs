@@ -17,8 +17,8 @@ public class PlayerController : MonoBehaviour
     private EntityStats playerStats;
 
     private IInputService inputService;
-
     private IDeviceService deviceService;
+    private IAudioService audioService;
 
     private MoveCommand moveButton;
 
@@ -48,6 +48,8 @@ public class PlayerController : MonoBehaviour
 
     private void Start() 
     {
+        audioService = ServiceLocator.instance.GetService<IAudioService>();
+
         playerMovement = GetPlayerComponent<PlayerMovement>();
         playerSkills =   GetPlayerComponent<PlayerSkills>();
         playerGraphics = GetPlayerComponent<PlayerGraphics>();
@@ -95,6 +97,8 @@ public class PlayerController : MonoBehaviour
     private void LevelUp()
     {
         playerLevel++;
+
+        audioService.PlaySound("level_up");
 
         levelUpEvent?.Invoke();
     }
@@ -155,9 +159,11 @@ public class PlayerController : MonoBehaviour
         lifesModifiedEvent?.Invoke(GetLifes());
     }
         
-    public void ModifyDash(RuntimeAnimatorController animatorController, int duration)
+    public void ModifyDash(RuntimeAnimatorController animatorController, int duration, String dashSoundName)
     {
         playerMovement.SetDashAnimator(animatorController);
+
+        playerMovement.SetDashSoundName(dashSoundName);
         
         dashModifierCounter = duration + 1;
 

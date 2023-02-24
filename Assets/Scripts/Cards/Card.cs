@@ -9,10 +9,22 @@ public abstract class Card
 
     protected int usagesCount;
 
+    protected IAudioService audioService;
+
 
     public virtual void Execute()
     {
+        if(audioService == null)
+        {
+            this.audioService = ServiceLocator.instance.GetService<IAudioService>();
+        }
+
         this.usagesCount--;
+
+        if(GetData().soundName.Length > 0)
+        {
+            audioService.PlaySound(GetData().soundName);
+        }
     }
 
 

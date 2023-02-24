@@ -786,7 +786,7 @@ AnimationClip:
   m_HasMotionFloatCurves: 0
   m_Events:
   - time: 2.7666667
-    functionName: AnimationEventDestroy
+    functionName: AnimationEventDisable
     data: 
     objectReferenceParameter: {fileID: 0}
     floatParameter: 0

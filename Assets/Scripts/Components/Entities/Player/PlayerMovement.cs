@@ -22,7 +22,17 @@ public class PlayerMovement : EntityMovement
     private bool canDash = true;
     private bool isDashing = false;
 
+    private IAudioService audioService;
+
+    private String dashSoundName = "regular_dash";
+
     public static Action dashEvent;
+
+
+    private void Start() 
+    {
+        this.audioService = ServiceLocator.instance.GetService<IAudioService>();
+    }
 
 
     public override void Move(float x, float y)
@@ -41,6 +51,8 @@ public class PlayerMovement : EntityMovement
             StartCoroutine(DashCoroutine());
 
             dashGO.SetActive(true);
+
+            audioService.PlaySound(dashSoundName);
 
             dashEvent?.Invoke();
         }
@@ -74,6 +86,11 @@ public class PlayerMovement : EntityMovement
         dashGO.GetComponent<SpriteRenderer>().enabled = true;
 
         dashGO.GetComponent<CircleCollider2D>().enabled = true;
+    }
+
+    public void SetDashSoundName(String dashSoundName)
+    {
+        this.dashSoundName = dashSoundName;
     }
 
     public void ResetDash()

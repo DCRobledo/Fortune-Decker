@@ -21,6 +21,7 @@ MonoBehaviour:
   cooldown: 0.1
   destroyOnDiscard: 0
   cardSprite: {fileID: 21300000, guid: 5d6fe0f111130634ab41d46bd931663d, type: 3}
+  soundName: shotgun_shot
   projectiles: 1
   angle: 0
   speed: 20
