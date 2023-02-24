@@ -61,12 +61,14 @@ public class PlayerMovement : EntityMovement
 
             audioService.PlaySound(dashSoundName);
 
-            if(dashTrailParticlesSystem == null)
-            {
-                dashTrailParticlesSystem = particlesService.CreateParticleSystem(dashTrailParticles);
-            }
-
-            particlesService.PlayParticles(dashTrailParticlesSystem);
+            // [drobledo]: TODO -> Uncomment when particle system has been polished
+            //
+            // if(dashTrailParticlesSystem == null)
+            // {
+            //     dashTrailParticlesSystem = particlesService.CreateParticleSystem(dashTrailParticles);
+            // }
+            //
+            // particlesService.PlayParticles(dashTrailParticlesSystem);
 
             dashEvent?.Invoke();
         }
