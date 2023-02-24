@@ -39,7 +39,7 @@ public class ShootCard : Card
 
     private void Shoot(int projectileIndex = 1)
     {
-        // Instantiate the projectile
+        // Get the projectile
         GameObject projectile = ObjectPoolController.instance.GetPool(ObjectPoolType.PROJECTILES).GetObject(PlayerController.instance.GetPlayerPosition(), false);
 
         // Change its sprite

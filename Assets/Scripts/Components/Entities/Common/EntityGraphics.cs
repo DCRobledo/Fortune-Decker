@@ -26,8 +26,13 @@ public class EntityGraphics : MonoBehaviour
         animator.SetFloat(name, value);
     }
 
-    public void AnimationEventDestroy()
+    public virtual void AnimationEventDestroy()
     {
         Destroy(this.gameObject);
+    }
+
+    public virtual void AnimationEventDisable()
+    {
+        this.gameObject.SetActive(false);
     }
 }

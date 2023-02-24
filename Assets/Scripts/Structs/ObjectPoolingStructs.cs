@@ -4,6 +4,8 @@ using UnityEngine;
 [Serializable]
 public struct ObjectPoolStruct
 {
+    public String name;
+
     public ObjectPoolType objectPoolType;
 
     public GameObject objectPrefab;

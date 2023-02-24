@@ -6,6 +6,7 @@ public class AOECard : Card
     private IDeviceService deviceService;
     private IBulletTimeService bulletTimeService;
 
+
     public AOECard(CardSO dataSO)
     {
         this.dataSO = dataSO;
@@ -55,7 +56,8 @@ public class AOECard : Card
             targetPosition = deviceService.GetMousePosition();
         }
 
-        GameObject AOE = GameObject.Instantiate(GetData().AOEPrefab, targetPosition, Quaternion.identity);
+        GameObject AOE = ObjectPoolController.instance.GetPool(ObjectPoolType.AOE).GetObject(targetPosition);
+
 
         if(GetData().attachToPlayer)
         {

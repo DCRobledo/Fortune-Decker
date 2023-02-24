@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 5808786038972341040}
   - component: {fileID: -3213535727833669650}
   - component: {fileID: 2461392959273531238}
-  - component: {fileID: -6088147749572464438}
+  - component: {fileID: 1861538115959260144}
   m_Layer: 9
   m_Name: AOE
   m_TagString: AOE
@@ -148,7 +148,7 @@ MonoBehaviour:
   canCollideWith:
   - Enemy
   adaptColliderToAnimations: 1
---- !u!114 &-6088147749572464438
+--- !u!114 &1861538115959260144
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -157,6 +157,6 @@ MonoBehaviour:
   m_GameObject: {fileID: 5808786038972341042}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 84e4e0cffb5a2664ebe2d029e8cee201, type: 3}
+  m_Script: {fileID: 11500000, guid: f94d264325dd82a45b043aed4454f531, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 

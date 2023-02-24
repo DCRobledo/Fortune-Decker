@@ -45,6 +45,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   poolsToCreate:
-  - objectPoolType: 0
+  - name: Projectiles Pool
+    objectPoolType: 0
     objectPrefab: {fileID: 77125345702700636, guid: f746c9ee4765e7d4a8b61e3f6890e9ed, type: 3}
     startSize: 10
+  - name: AOE Pool
+    objectPoolType: 1
+    objectPrefab: {fileID: 5808786038972341042, guid: 1ac5d0d0fd991194f980736f426c518e, type: 3}
+    startSize: 5
