@@ -325,6 +325,7 @@ MonoBehaviour:
   dashDuration: 0.5
   dashCooldown: 1
   dashGO: {fileID: 8001347488899020169}
+  dashTrailParticles: {fileID: 0}
 --- !u!114 &2147197664
 MonoBehaviour:
   m_ObjectHideFlags: 0

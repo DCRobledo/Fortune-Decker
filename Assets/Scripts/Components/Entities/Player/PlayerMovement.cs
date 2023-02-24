@@ -23,15 +23,22 @@ public class PlayerMovement : EntityMovement
     private bool isDashing = false;
 
     private IAudioService audioService;
+    private IParticlesService particlesService;
 
     private String dashSoundName = "regular_dash";
 
     public static Action dashEvent;
 
+    [SerializeField]
+    private GameObject dashTrailParticles;
+
+    private ParticleSystem dashTrailParticlesSystem;
+
 
     private void Start() 
     {
         this.audioService = ServiceLocator.instance.GetService<IAudioService>();
+        this.particlesService = ServiceLocator.instance.GetService<IParticlesService>();
     }
 
 
@@ -53,6 +60,13 @@ public class PlayerMovement : EntityMovement
             dashGO.SetActive(true);
 
             audioService.PlaySound(dashSoundName);
+
+            if(dashTrailParticlesSystem == null)
+            {
+                dashTrailParticlesSystem = particlesService.CreateParticleSystem(dashTrailParticles);
+            }
+
+            particlesService.PlayParticles(dashTrailParticlesSystem);
 
             dashEvent?.Invoke();
         }
