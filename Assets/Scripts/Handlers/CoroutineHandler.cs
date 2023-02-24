@@ -6,7 +6,7 @@ public class CoroutineHandler : ICoroutineService
 {
     public CoroutineRunner RunCoroutine(IEnumerator coroutine)
     {
-        CoroutineRunner coroutineComponent = CreateCoroutineRunner();
+        CoroutineRunner coroutineComponent = CreateCoroutineRunner(coroutine.ToString());
 
         coroutineComponent.RunCoroutine(coroutine);
 
@@ -15,16 +15,18 @@ public class CoroutineHandler : ICoroutineService
 
     public CoroutineRunner RunCoroutine(IEnumerator coroutine, float duration)
     {
-        CoroutineRunner coroutineComponent = CreateCoroutineRunner();
+        CoroutineRunner coroutineComponent = CreateCoroutineRunner(coroutine.ToString());
 
         coroutineComponent.RunCoroutine(coroutine, duration);
 
         return coroutineComponent;
     }
 
-    private CoroutineRunner CreateCoroutineRunner()
+    private CoroutineRunner CreateCoroutineRunner(string coroutineName)
     {
         GameObject coroutineRunner = new GameObject();
+
+        coroutineRunner.name = coroutineName;
 
         return coroutineRunner.AddComponent<CoroutineRunner>();
     }

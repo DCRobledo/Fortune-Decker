@@ -40,7 +40,7 @@ public class AudioHandler : IAudioService
 
         if(mySound != null)
         {
-            coroutineService.RunCoroutine(FadeInCoroutine(mySound, duration));
+            coroutineService.RunCoroutine(FadeInCoroutine(mySound, duration), duration);
         }
     }
 
@@ -50,7 +50,7 @@ public class AudioHandler : IAudioService
 
         if(mySound != null)
         {
-            coroutineService.RunCoroutine(FadeOutCoroutine(mySound, duration));
+            coroutineService.RunCoroutine(FadeOutCoroutine(mySound, duration), duration);
         }
     }
 
