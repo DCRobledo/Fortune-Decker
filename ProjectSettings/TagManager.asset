@@ -8,6 +8,7 @@ TagManager:
   - Projectile
   - Enemy
   - AOE
+  - SpawnArea
   layers:
   - Default
   - TransparentFX
