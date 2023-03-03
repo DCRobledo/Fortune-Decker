@@ -3,5 +3,6 @@ public enum UIType
     HUD,
     LEVEL_UP,
     PAUSE,
-    BULLET_TIME
+    BULLET_TIME,
+    START_MENU
 }
