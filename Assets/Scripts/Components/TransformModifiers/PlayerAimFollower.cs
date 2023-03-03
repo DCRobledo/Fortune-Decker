@@ -36,7 +36,6 @@ public class PlayerAimFollower : MonoBehaviour
 
     private bool IsOutOfRange(Vector3 newPosition)
     {
-    
         return Vector3.Distance(newPosition, PlayerController.instance.GetPlayerPosition()) >= maxDistanceFromPlayer;
     }
 }

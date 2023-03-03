@@ -7,6 +7,19 @@ public class GameController : MonoBehaviour
 
     private IGameFlowService gameFlowService;
 
+    [Header("Start Sequence")]
+
+    [SerializeField]
+    private bool playStartSequence = true;
+
+    [SerializeField]
+    private GameObject startCollider;
+
+    [SerializeField]
+    private GameObject startCard;
+
+    [Header("Bullet Time")]
+
     [SerializeField]
     private GameObject bulletTimeTooltipPrefab;
 
@@ -32,16 +45,42 @@ public class GameController : MonoBehaviour
     {
         this.gameFlowService = ServiceLocator.instance.GetService<IGameFlowService>();
 
-        gameFlowService?.OnStartGame();
+         if(playStartSequence)
+        {
+            gameFlowService.OnStartSequence();
+        }
+
+        else
+        {
+            gameFlowService.OnStartGame(true);
+        }
+    }
+
+
+    public void StartGame(bool playStartSequence)
+    {
+        gameFlowService.OnStartGame();
     }
 
     public void ExitGame()
     {
-        gameFlowService?.OnExitGame();
+        gameFlowService.OnExitGame();
     }
+
 
     public GameObject GetBulletTimeTooltipPrefab()
     {
         return this.bulletTimeTooltipPrefab;
+    }
+
+
+    public void SetStartCardActive(bool isActive)
+    {
+        startCard.SetActive(isActive);
+    }
+
+    public void SetStartColliderActive(bool isActive)
+    {
+        startCollider.SetActive(isActive);
     }
 }
