@@ -11,6 +11,16 @@ public class EntityGraphics : MonoBehaviour
         this.animator = this.GetComponent<Animator>();
     }
 
+    public void SetMovingAnimation(Vector2 movingDirection)
+    {
+        if(movingDirection != Vector2.zero)
+        {
+            SetAnimatorFloat("horizontal", movingDirection.normalized.x);
+            SetAnimatorFloat("vertical", movingDirection.normalized.y);
+        }
+        SetAnimatorBool("isMoving", movingDirection != Vector2.zero);
+    }
+
     public void SetAnimatorBool(string name, bool value)
     {
         animator.SetBool(name, value);

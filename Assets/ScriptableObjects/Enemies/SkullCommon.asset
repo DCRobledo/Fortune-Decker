@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ec7e6970bc4ffce4381434ce2062d29d, type: 3}
   m_Name: SkullCommon
   m_EditorClassIdentifier: 
-  speed: 10
+  speed: 2
   speedRandomRange: 0.2
   enemyType: 0
   enemyLevel: 0

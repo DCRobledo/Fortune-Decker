@@ -8,7 +8,7 @@ public class EnemySO : ScriptableObject
     
 
     [Header ("Gameplay Parameters")]
-    public float speed = 10f;
+    public int speed = 10;
 
     [SerializeField] [Range(0, 1f)]
     public float speedRandomRange = .2f;
