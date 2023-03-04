@@ -4,9 +4,11 @@ public interface IGameFlowService
 
     public void OnStartGame(bool byPassStartSequence = false);
 
-    public void OnEndSequence();
+    public void OnEndSequence(bool isWin, int numOfCards);
 
     public void OnEndGame();
+
+    public void OnRetry();
 
     public void OnExitGame();
 

@@ -47,4 +47,6 @@ MonoBehaviour:
   playStartSequence: 1
   startCollider: {fileID: 0}
   startCard: {fileID: 0}
+  retryCard: {fileID: 0}
+  exitCard: {fileID: 0}
   bulletTimeTooltipPrefab: {fileID: 4019797462030716127, guid: 3a64b4bdcebd21e49a0cfa5b3a40c2fa, type: 3}

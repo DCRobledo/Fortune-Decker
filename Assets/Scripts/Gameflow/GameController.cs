@@ -18,6 +18,12 @@ public class GameController : MonoBehaviour
     [SerializeField]
     private GameObject startCard;
 
+    [SerializeField]
+    private GameObject retryCard;
+
+    [SerializeField]
+    private GameObject exitCard;
+
     [Header("Bullet Time")]
 
     [SerializeField]
@@ -47,7 +53,7 @@ public class GameController : MonoBehaviour
 
          if(playStartSequence)
         {
-            gameFlowService.OnStartSequence();
+            PlayStartSequence();
         }
 
         else
@@ -56,10 +62,39 @@ public class GameController : MonoBehaviour
         }
     }
 
+    private void Update() 
+    {
+        // [drobledo]: PLACEHOLDER -> Force Game Over
+        if(Input.GetKeyDown(KeyCode.E))
+        {
+            PlayEndSequence(true);
+        }
+    }
 
-    public void StartGame(bool playStartSequence)
+
+    public void StartGame()
     {
         gameFlowService.OnStartGame();
+    }
+
+    public void PlayStartSequence()
+    {
+        gameFlowService.OnStartSequence();
+    }
+
+    public void EndGame()
+    {
+        gameFlowService.OnEndGame();
+    }
+
+    public void PlayEndSequence(bool isWin)
+    {
+        gameFlowService.OnEndSequence(isWin, CardController.instance.GetNumOfCards());
+    }
+
+    public void Retry()
+    {
+        gameFlowService.OnRetry();
     }
 
     public void ExitGame()
@@ -77,6 +112,16 @@ public class GameController : MonoBehaviour
     public void SetStartCardActive(bool isActive)
     {
         startCard.SetActive(isActive);
+    }
+
+    public void SetRetryCardActive(bool isActive)
+    {
+        retryCard.SetActive(isActive);
+    }
+
+    public void SetExitCardActive(bool isActive)
+    {
+        exitCard.SetActive(isActive);
     }
 
     public void SetStartColliderActive(bool isActive)

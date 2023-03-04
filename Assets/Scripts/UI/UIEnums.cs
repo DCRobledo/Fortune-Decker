@@ -4,5 +4,6 @@ public enum UIType
     LEVEL_UP,
     PAUSE,
     BULLET_TIME,
-    START_MENU
+    START_MENU,
+    END_MENU
 }

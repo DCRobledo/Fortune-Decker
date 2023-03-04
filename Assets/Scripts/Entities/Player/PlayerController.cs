@@ -209,6 +209,11 @@ public class PlayerController : MonoBehaviour
         return player.transform;
     }
 
+    public void SetPlayerPosition(Vector3 target)
+    {
+        player.transform.position = target;
+    }
+
     public Vector3 GetPlayerPosition()
     {
         return this.player.transform.position;
