@@ -82,6 +82,7 @@ public class GameController : MonoBehaviour
         gameFlowService.OnStartSequence();
     }
 
+
     public void EndGame()
     {
         gameFlowService.OnEndGame();
@@ -92,6 +93,7 @@ public class GameController : MonoBehaviour
         gameFlowService.OnEndSequence(isWin, CardController.instance.GetNumOfCards());
     }
 
+    
     public void Retry()
     {
         gameFlowService.OnRetry();
@@ -100,6 +102,11 @@ public class GameController : MonoBehaviour
     public void ExitGame()
     {
         gameFlowService.OnExitGame();
+    }
+
+    public void PlayRetryAndExitSequence(bool isExit)
+    {
+        gameFlowService.OnRetryAndExitSequence(isExit);
     }
 
 

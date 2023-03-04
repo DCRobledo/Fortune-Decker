@@ -60,7 +60,7 @@ public class AudioHandler : IAudioService
         sound.GetSource().Play();
 
         float currentTime = 0;
-        float start = sound.GetSource().volume;
+        float start = 1;
 
         while (currentTime < duration)
         {

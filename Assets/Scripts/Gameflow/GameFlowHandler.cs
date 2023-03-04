@@ -5,8 +5,15 @@ public class GameFlowHandler : IGameFlowService
 {
     private bool isGameStarted;
 
+
     public void OnStartSequence()
     {   
+        // Move player to origin
+        PlayerController.instance.SetPlayerPosition(Vector3.zero);
+
+        // Move camera follow to origin
+        GameObject.Find("cameraFollow").transform.position = Vector3.zero;
+
         // Play music 
         ServiceLocator.instance.GetService<IAudioService>().FadeInSound("regular_music", 2f);
         
@@ -43,6 +50,7 @@ public class GameFlowHandler : IGameFlowService
         isGameStarted = true;
     }
 
+
     public void OnEndGame()
     {
         isGameStarted = false;
@@ -50,9 +58,8 @@ public class GameFlowHandler : IGameFlowService
         // Move player to origin
         PlayerController.instance.SetPlayerPosition(Vector3.zero);
 
-        // Move camera to origin
-        Camera.main.gameObject.transform.position = Vector3.zero;
-        Camera.main.gameObject.GetComponent<CinemachineBrain>().ActiveVirtualCamera.VirtualCameraGameObject.transform.position = Vector3.zero;
+        // Move camera follow to origin
+        GameObject.Find("cameraFollow").transform.position = Vector3.zero;
 
         // Activate start collider
         GameController.instance.SetStartColliderActive(true);
@@ -66,7 +73,7 @@ public class GameFlowHandler : IGameFlowService
     {
         // Play game over music
         ServiceLocator.instance.GetService<IAudioService>().FadeOutSound("regular_music", 2f);
-        // ServiceLocator.instance.GetService<IAudioService>().FadeInSound("game_over_music", 2f);
+        ServiceLocator.instance.GetService<IAudioService>().FadeInSound("game_over_music", 2f);
 
         // Activate end menu
         UIController.instance.PushPage(UIType.END_MENU);
@@ -75,15 +82,34 @@ public class GameFlowHandler : IGameFlowService
         EndMenuUI.instance.OnGameOver(isWin, numOfCards);
     }
 
+
+    public void OnRetryAndExitSequence(bool isExit)
+    {
+        // Fade Out game over music
+        ServiceLocator.instance.GetService<IAudioService>().FadeOutSound("game_over_music", 2f);
+
+        // Set end menu animator parameter
+        UIController.instance.GetUIPage(UIType.END_MENU).GetComponent<Animator>().SetTrigger(isExit ? "exit" : "retry");
+    }
+
     public void OnRetry()
     {
-        // TODO
+        // Deactivate start collider
+        GameController.instance.SetStartColliderActive(false);
+
+        // Deactivate retry and exit cards
+        GameController.instance.SetRetryCardActive(false);
+        GameController.instance.SetExitCardActive(false);
+
+        // Start new game
+        OnStartSequence();
     }
 
     public void OnExitGame()
     {
         Application.Quit();
     }
+
 
     public bool IsGameStarted()
     {

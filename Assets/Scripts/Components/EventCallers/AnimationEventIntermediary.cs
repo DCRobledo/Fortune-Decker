@@ -6,10 +6,10 @@ using UnityEngine.Events;
 [DisallowMultipleComponent]
 public class AnimationEventIntermediary : MonoBehaviour
 {
-    public UnityEvent intermediaryEvent;
+    public List<UnityEvent> intermediaryEvents = new List<UnityEvent>();
 
-    public void InvokeIntermediaryEvent() 
+    public void InvokeIntermediaryEvent(int index) 
     {
-        intermediaryEvent?.Invoke();
+        intermediaryEvents[index]?.Invoke();
     }
 }
