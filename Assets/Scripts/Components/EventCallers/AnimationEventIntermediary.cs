@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.Events;
 
 [DisallowMultipleComponent]
+[RequireComponent(typeof(Animator))]
 public class AnimationEventIntermediary : MonoBehaviour
 {
     public List<AnimationEventStruct> intermediaryEvents = new List<AnimationEventStruct>();
