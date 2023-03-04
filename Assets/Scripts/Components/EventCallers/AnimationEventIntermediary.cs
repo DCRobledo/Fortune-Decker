@@ -6,10 +6,31 @@ using UnityEngine.Events;
 [DisallowMultipleComponent]
 public class AnimationEventIntermediary : MonoBehaviour
 {
-    public List<UnityEvent> intermediaryEvents = new List<UnityEvent>();
+    public List<AnimationEventStruct> intermediaryEvents = new List<AnimationEventStruct>();
 
-    public void InvokeIntermediaryEvent(int index) 
+    private Dictionary<string, UnityEvent> eventsDictionary = new Dictionary<string, UnityEvent>();
+
+
+    private void Start() 
     {
-        intermediaryEvents[index]?.Invoke();
+        foreach(AnimationEventStruct animationEventStruct in intermediaryEvents)
+        {
+            eventsDictionary.Add(animationEventStruct.name.ToLower(), animationEventStruct.m_Event);
+        }
+    }
+
+
+    public void InvokeIntermediaryEvent(string name) 
+    {
+        UnityEvent targetEvent;
+
+        if(!eventsDictionary.TryGetValue(name.ToLower(), out targetEvent))
+        {
+            Debug.LogWarning($"[WARNING]: The event {name} doesn't exist");
+
+            return;
+        }
+
+        targetEvent?.Invoke();
     }
 }

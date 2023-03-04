@@ -584,7 +584,7 @@ AnimationClip:
   m_Events:
   - time: 1.8333334
     functionName: InvokeIntermediaryEvent
-    data: 
+    data: Exit
     objectReferenceParameter: {fileID: 0}
     floatParameter: 0
     intParameter: 2

@@ -746,7 +746,7 @@ AnimationClip:
   m_Events:
   - time: 1
     functionName: InvokeIntermediaryEvent
-    data: 
+    data: EndGame
     objectReferenceParameter: {fileID: 0}
     floatParameter: 0
     intParameter: 0
