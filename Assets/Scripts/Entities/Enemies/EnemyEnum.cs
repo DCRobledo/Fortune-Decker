@@ -1,15 +1,15 @@
 public enum EnemyType
 {
-    Skull,
-    Demon,
-    Boss
+    SKULL,
+    DEMON,
+    BOSS
 }
 
 public enum EnemyLevel
 {
-    Common,
-    Rare,
-    Elite
+    COMMON,
+    RARE,
+    ELITE
 }
 
 public enum EnemySpeed 

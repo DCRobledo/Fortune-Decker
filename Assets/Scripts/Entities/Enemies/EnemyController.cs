@@ -9,47 +9,90 @@ public class EnemyController : MonoBehaviour
 
     private GameObject[] spawnAreas;
     private GameObject enemiesContainer;
+
     private List<GameObject> enemyGOList = new List<GameObject>();
+
+    private List<EnemySO> availableEnemies = new List<EnemySO>();
+
+    private ObjectPool enemyPool;
+
     private float secondsSinceLastSpawnCall = 0;
+
+    private IGameFlowService gameFlowService;
+    private IPauseService pauseService;
 
     [SerializeField] [Range(1, 20)]
     private int spawnCallsPerSecond;
+
 
     private void Awake() 
     {
         instance = this;
     }
 
-    void Start()
+    private void Start()
     {
         this.enemiesContainer = GameObject.Find("enemies");
-        spawnAreas = GameObject.FindGameObjectsWithTag("SpawnArea");
+
+        this.spawnAreas = GameObject.FindGameObjectsWithTag("SpawnArea");
+
+        this.gameFlowService = ServiceLocator.instance.GetService<IGameFlowService>();
+        this.pauseService = ServiceLocator.instance.GetService<IPauseService>();
+
+        this.enemyPool = ObjectPoolController.instance.GetPool(ObjectPoolType.ENEMY);
+
+        UpdateAvailableEnemies();
     }
 
-    void Update()
+    private void FixedUpdate()
     {
-        secondsSinceLastSpawnCall += Time.deltaTime;
-        if (secondsSinceLastSpawnCall > 1 / spawnCallsPerSecond)
+        secondsSinceLastSpawnCall += Time.fixedDeltaTime;
+
+        // [drobledo]: Check if game is started and not paused
+        if(gameFlowService.IsGameStarted() && !pauseService.IsGamePaused())
         {
-            SpawnEnemies();
-            secondsSinceLastSpawnCall = 0;
+            if (secondsSinceLastSpawnCall > 1f / spawnCallsPerSecond)
+            {
+                SpawnEnemies();
+
+                secondsSinceLastSpawnCall = 0f;
+            }
         }
     }
 
+    private void OnEnable() 
+    {
+        // [drobledo]: Only update available enemies when they change
+        PlayerController.levelUpEvent += UpdateAvailableEnemies;
+    }
+
+    private void OnDisable() 
+    {
+        PlayerController.levelUpEvent -= UpdateAvailableEnemies;
+    }
+
+
     private void SpawnEnemies()
     {
-        foreach (EnemySO enemy in EnemyRepository.instance.GetEnemiesAvailableAtLevel(PlayerController.instance.GetPlayerLevel()))
+        foreach (EnemySO enemy in availableEnemies)
         {
-            if(!TrySpawnEnemy(enemy)) continue;
-            Debug.Log("EnemySpawn success after try");
-            Vector2 spawnPosition = GenerateSpawnPosition();
-            if (spawnPosition == Vector2.zero) continue;
-            Debug.Log("EnemySpawn position found");
+            if(TrySpawnEnemy(enemy))
+            {
+                Debug.Log("Hello");
 
-            GameObject enemyGO = ObjectPoolController.instance.GetPool(ObjectPoolType.ENEMY).GetObject(spawnPosition,true);
-            Debug.Log("EnemySpawn GO retrieved from pool");
-            enemyGOList.Add(enemyGO);
-            InitializeEnemySpawned(enemyGO, enemy);
+                Vector2 spawnPosition = Vector2.zero;
+
+                spawnPosition = GenerateSpawnPosition();
+
+                if (spawnPosition != Vector2.zero)
+                {
+                    GameObject enemyGO = enemyPool.GetObject(spawnPosition);
+
+                    enemyGOList.Add(enemyGO);
+
+                    InitializeEnemySpawned(enemyGO, enemy);
+                }
+            }
         }
     }
 
@@ -62,26 +105,45 @@ public class EnemyController : MonoBehaviour
         if(playerLevel <= enemy.maxSpawnRateLevel)
         {
             float t = ((float)playerLevel -  (float)enemy.spawnStartLevel)/((float)enemy.maxSpawnRateLevel - (float)enemy.spawnStartLevel);
+
             enemySpawnChance = Mathf.Lerp(enemy.initialSpawnChance, enemy.maxSpawnChance, t);
         }
+
         else if(playerLevel > enemy.maxSpawnRateLevel)
         {
             float t = ((float)playerLevel -  (float)enemy.maxSpawnRateLevel)/((float)enemy.spawnStopLevel - (float)enemy.maxSpawnRateLevel);
+
             enemySpawnChance = Mathf.Lerp(enemy.maxSpawnChance, 0f, t);
         }
 
         return UnityEngine.Random.Range(0, 100) < enemySpawnChance;
     }
 
+    private void InitializeEnemySpawned(GameObject enemyInstantiated, EnemySO enemySelected)
+    {
+        enemyInstantiated.GetComponent<EnemySkills>().InitializeEnemySkills(enemySelected);
+
+        enemyInstantiated.GetComponent<EnemyMovement>().InitializeEnemyMovement(enemySelected);
+        
+        enemyInstantiated.GetComponent<EnemyGraphics>().InitializeEnemyGraphics(enemySelected);
+    }
+
+
     private Vector2 GenerateSpawnPosition()
     {
         bool spawnPositionInCamera = true;
-        Vector2 spawnPosition = new Vector2(0,0);
+
+        Vector2 spawnPosition = Vector2.zero;
 
         if (spawnAreas.Length == 0)
+        {
             return Vector2.zero;
+        }
 
-        while (spawnPositionInCamera)
+        // [drobledo]: Prevent game from freezing
+        int loopGuard = 0;
+            
+        while (loopGuard <= 1000 && spawnPositionInCamera)
         {
             int spawnAreaselector = UnityEngine.Random.Range(0, spawnAreas.Length);
             
@@ -95,19 +157,28 @@ public class EnemyController : MonoBehaviour
             
             Vector3 spawnPositionViewportCoor = Camera.main.WorldToViewportPoint(spawnPosition);
 
-            spawnPositionInCamera = spawnPositionViewportCoor.x >= 0 && spawnPositionViewportCoor.x <= 1 &&
-                                    spawnPositionViewportCoor.y >= 0 && spawnPositionViewportCoor.y <= 1;
+            spawnPositionInCamera = IsSpawnPositionInCamera(spawnPositionViewportCoor);
+
+            loopGuard++;
         }
 
         return spawnPosition;
     }
 
-    private void InitializeEnemySpawned(GameObject enemyInstantiated, EnemySO enemySelected)
+    private bool IsSpawnPositionInCamera(Vector2 spawnPosition)
     {
-        enemyInstantiated.GetComponent<EnemySkills>().InitializeEnemySkills(enemySelected);
-        enemyInstantiated.GetComponent<EnemyMovement>().InitializeEnemyMovement(enemySelected);
-        enemyInstantiated.GetComponent<EnemyGraphics>().InitializeEnemyGraphics(enemySelected);
+        return spawnPosition.x >= 0 && spawnPosition.x <= 1 &&
+               spawnPosition.y >= 0 && spawnPosition.y <= 1;
     }
 
-    public List<GameObject> GetEnemiesGO() => enemyGOList;
+
+    private void UpdateAvailableEnemies()
+    {
+        availableEnemies = EnemyRepository.instance.GetEnemiesAvailableAtLevel(PlayerController.instance.GetPlayerLevel());
+    }
+
+    public List<GameObject> GetEnemiesGO()
+    {
+        return this.enemyGOList;
+    }
 }

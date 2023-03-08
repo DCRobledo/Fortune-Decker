@@ -3,11 +3,12 @@ using System.Collections.Generic;
 using UnityEngine;
 using Pathfinding;
 
+[DisallowMultipleComponent]
+[RequireComponent(typeof(AIPath))]
 public class EnemyMovement : EntityMovement
 {
-    private GameObject player;
-
     [Header("Pathfinding")]
+
     [SerializeField]
     private AIPath aiPath;
 
@@ -16,27 +17,37 @@ public class EnemyMovement : EntityMovement
 
     private bool isRooted;
 
-    private void Start() {
-        player = GameObject.Find("player");
+
+    private void Start() 
+    {
         UpdateSpeed();
     }
 
-    private void OnEnable() {
-        //EnemyController.enemySpeedModifiedEvent += UpdateSpeed;
+    private void OnEnable() 
+    {
+        // EnemyController.enemySpeedModifiedEvent += UpdateSpeed;
     }
 
-    private void OnDisable() {
-        //EnemyController.enemySpeedModifiedEvent -= UpdateSpeed;
+    private void OnDisable() 
+    {
+        // EnemyController.enemySpeedModifiedEvent -= UpdateSpeed;
     }
 
-    private void UpdateSpeed() {
+
+    private void UpdateSpeed() 
+    {
         aiPath.maxSpeed = speed + Random.Range(speed - speed*speedRandomRange, speed + speed*speedRandomRange);
     }
 
     public void InitializeEnemyMovement(EnemySO enemy)
     {
         this.speed = enemy.speed;
+
         this.speedRandomRange = enemy.speedRandomRange;
-        if(enemy.enemyType == EnemyType.Demon) aiPath.endReachedDistance = demonShootDistance;
+
+        if(enemy.enemyType == EnemyType.DEMON)
+        {
+            aiPath.endReachedDistance = demonShootDistance;
+        } 
     }
 }
