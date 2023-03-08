@@ -1,14 +1,16 @@
 using UnityEngine;
 
 [DisallowMultipleComponent]
-[RequireComponent(typeof(Animator))]
+[RequireComponent(typeof(Animator), typeof(SpriteRenderer))]
 public class EntityGraphics : MonoBehaviour
 {
-    private Animator animator;
+    protected Animator animator;
+    protected SpriteRenderer spriteRenderer;
 
     private void Awake() 
     {
         this.animator = this.GetComponent<Animator>();
+        this.spriteRenderer = this.GetComponent<SpriteRenderer>();
     }
 
     public void SetMovingAnimation(Vector2 movingDirection)

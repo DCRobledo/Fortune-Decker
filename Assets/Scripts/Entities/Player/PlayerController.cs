@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -15,10 +16,12 @@ public class PlayerController : MonoBehaviour
     private PlayerSkills playerSkills;
     private PlayerGraphics playerGraphics;
     private EntityStats playerStats;
+    private EntityCollisions playerCollisions;
 
     private IInputService inputService;
     private IDeviceService deviceService;
     private IAudioService audioService;
+    private IGameFlowService gameFlowService;
 
     private MoveCommand moveButton;
 
@@ -29,6 +32,11 @@ public class PlayerController : MonoBehaviour
     private int experience;
     private int experiencePerLevel;
     private int dashModifierCounter;
+
+    [SerializeField] [Range(0.1f, 5f)]
+    private float recoveryTime = 2f;
+
+    private bool isOnRecovery = false;
 
     public static Action levelUpEvent;
 
@@ -44,16 +52,18 @@ public class PlayerController : MonoBehaviour
 
         inputService = ServiceLocator.instance.GetService<IInputService>();
         deviceService = ServiceLocator.instance.GetService<IDeviceService>();
+        gameFlowService = ServiceLocator.instance.GetService<IGameFlowService>();
+
+        playerMovement =   GetPlayerComponent<PlayerMovement>();
+        playerSkills =     GetPlayerComponent<PlayerSkills>();
+        playerGraphics =   GetPlayerComponent<PlayerGraphics>();
+        playerStats =      GetPlayerComponent<EntityStats>();
+        playerCollisions = GetPlayerComponent<EntityCollisions>();
     }
 
     private void Start() 
     {
         audioService = ServiceLocator.instance.GetService<IAudioService>();
-
-        playerMovement = GetPlayerComponent<PlayerMovement>();
-        playerSkills =   GetPlayerComponent<PlayerSkills>();
-        playerGraphics = GetPlayerComponent<PlayerGraphics>();
-        playerStats =    GetPlayerComponent<EntityStats>();
 
         moveButton = inputService.GetMoveButton();
     }
@@ -61,11 +71,15 @@ public class PlayerController : MonoBehaviour
     private void OnEnable() 
     {
         PlayerMovement.dashEvent += delegate { playerGraphics.SetAnimatorTrigger("dash"); };
+
+        playerCollisions.SubscribeDelegate( delegate { ModifyLifes(-1); } );
     }
 
     private void OnDisable() 
     {
         PlayerMovement.dashEvent -= delegate { playerGraphics.SetAnimatorTrigger("dash"); };
+
+        playerCollisions.UnSubscribeDelegate( delegate { ModifyLifes(-1); } );
     }
 
     public void OnDeviceChange(PlayerInput playerInput)
@@ -79,7 +93,7 @@ public class PlayerController : MonoBehaviour
 
     private void Update() 
     {
-        // PLACEHOLDER
+        // [drobledo]: PLACEHOLDER
         if (Input.GetKeyDown(KeyCode.Q))
         {
             LevelUp();
@@ -149,14 +163,36 @@ public class PlayerController : MonoBehaviour
 
     public void ModifyLifes(int modifier)
     {
+        if(modifier < 0 && isOnRecovery)
+        {
+            return;
+        }
+
         this.lifes += modifier;
 
         if(this.lifes > 3)
         {
             this.lifes = 3;
         }
-
+    
         lifesModifiedEvent?.Invoke(GetLifes());
+
+        if(modifier < 0)
+        {
+            audioService.PlaySound("player_hit");
+
+            if(lifes <= 0)
+            {
+                gameFlowService.OnEndSequence(false, CardController.instance.GetNumOfCards());
+            }
+
+            else
+            {
+                StartCoroutine(Recovery());
+
+                playerGraphics.PlayRecoveryAnimation(recoveryTime);
+            }
+        }
     }
         
     public void ModifyDash(RuntimeAnimatorController animatorController, int duration, String dashSoundName)
@@ -183,6 +219,16 @@ public class PlayerController : MonoBehaviour
     }
 
 
+    private IEnumerator Recovery()
+    {
+        isOnRecovery = true;
+
+        yield return new WaitForSeconds(recoveryTime);
+
+        isOnRecovery = false;
+    }
+
+
     public void SetExtraDamage(float extraDamage)
     {
         this.extraDamage = extraDamage;
@@ -192,7 +238,6 @@ public class PlayerController : MonoBehaviour
     {
         return this.extraDamage;
     }
-
 
     public int GetLifes()
     {

@@ -78,8 +78,6 @@ public class EnemyController : MonoBehaviour
         {
             if(TrySpawnEnemy(enemy))
             {
-                Debug.Log("Hello");
-
                 Vector2 spawnPosition = Vector2.zero;
 
                 spawnPosition = GenerateSpawnPosition();

@@ -152,7 +152,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6c692b64e5b577e4da5789a03237d5bb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speed: 5
+  speed: 2
   smoothingFactor: 0.3
   speedRandomRange: 0.2
   aiPath: {fileID: -4791719478016143035}

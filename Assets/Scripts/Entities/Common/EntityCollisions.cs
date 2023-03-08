@@ -84,6 +84,11 @@ public class EntityCollisions : MonoBehaviour
         collisionEvent += delegate { collisionDelegate(); };
     }
 
+    public void UnSubscribeDelegate(CollisionDelegate collisionDelegate)
+    {
+        collisionEvent -= delegate { collisionDelegate(); };
+    }
+
     public void ChangeColliderType(bool isTrigger)
     {
         this.polygonCollider2D.isTrigger = isTrigger;
