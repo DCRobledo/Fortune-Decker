@@ -48,4 +48,27 @@ public class ObjectPoolController : MonoBehaviour
 
         return objectPool;
     }
+
+    public void ClearAllPools()
+    {
+        foreach(ObjectPoolStruct objectPoolStruct in poolsToCreate)
+        {
+            ClearPool(objectPoolStruct.objectPoolType);
+        }
+    }
+
+    public void ClearPool(ObjectPoolType objectPoolType)
+    {
+        ObjectPool objectPool;
+
+        if(!objectPools.TryGetValue(objectPoolType, out objectPool))
+        {
+            throw new Exception($"[ERROR]: Object Pool for {objectPoolType} not found");
+        }
+
+        while(!objectPool.IsEmpty())
+        {
+            Destroy(objectPool.GetObject(Vector3.zero, false, false));
+        }
+    }
 }

@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class PlayerGraphics : EntityGraphics
@@ -29,11 +30,11 @@ public class PlayerGraphics : EntityGraphics
 
         while(loopGuard <= 1000 && isOnRecovery)
         {
-            spriteRenderer.enabled = false;
+            SetSpriteRendererActive(false, true);
 
             yield return new WaitForSeconds(0.25f);
 
-            spriteRenderer.enabled = true;
+            SetSpriteRendererActive(true, true);
 
             yield return new WaitForSeconds(0.25f);
 

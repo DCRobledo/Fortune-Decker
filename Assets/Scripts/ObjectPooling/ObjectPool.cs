@@ -20,7 +20,7 @@ public class ObjectPool
     }
 
 
-    public GameObject GetObject(Vector3 targetPosition = new Vector3(), bool activateObject = true)
+    public GameObject GetObject(Vector3 targetPosition = new Vector3(), bool activateObject = true, bool createNewIfEmpty = true)
     {
         if(!IsEmpty())
         {
@@ -33,7 +33,7 @@ public class ObjectPool
             return m_Object;
         }
 
-        else
+        else if(createNewIfEmpty)
         {
             GameObject m_Object = ServiceLocator.instance.GetService<IInstantiationService>().InstantiateObject(objectPrefab);
 
@@ -41,6 +41,8 @@ public class ObjectPool
 
             return GetObject(targetPosition, activateObject);
         }
+
+        return null;
     }
 
     public void EnqueueObject(GameObject objectToEnqueue)

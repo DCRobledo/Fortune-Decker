@@ -5,12 +5,15 @@ using UnityEngine;
 public class EntityGraphics : MonoBehaviour
 {
     protected Animator animator;
+
     protected SpriteRenderer spriteRenderer;
+    protected SpriteRenderer[] childrenSpriteRenderers;
 
     private void Awake() 
     {
         this.animator = this.GetComponent<Animator>();
         this.spriteRenderer = this.GetComponent<SpriteRenderer>();
+        this.childrenSpriteRenderers = this.GetComponentsInChildren<SpriteRenderer>();
     }
 
     public void SetMovingAnimation(Vector2 movingDirection)
@@ -46,5 +49,18 @@ public class EntityGraphics : MonoBehaviour
     public virtual void AnimationEventDisable()
     {
         this.gameObject.SetActive(false);
+    }
+
+    public void SetSpriteRendererActive(bool setActive, bool recursive = false)
+    {
+        spriteRenderer.enabled = setActive;
+
+        if(recursive)
+        {
+            foreach(SpriteRenderer childSpriteRenderer in childrenSpriteRenderers)
+            {
+                childSpriteRenderer.enabled = setActive;
+            }
+        }
     }
 }

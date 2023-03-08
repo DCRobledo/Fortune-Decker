@@ -14,8 +14,13 @@ public class ServiceLocator
     }
 
     public void SetService<T>(T service)
-    {
-        services.Add(typeof(T), service);
+    {      
+        var type = typeof(T);
+
+        if (!services.ContainsKey(type))
+        {
+            services.Add(typeof(T), service);
+        }
     }
 
     public T GetService<T>()
@@ -28,5 +33,10 @@ public class ServiceLocator
         }
 
         return (T) service;
+    }
+
+    public void ClearServices()
+    {
+        services.Clear();
     }
 }

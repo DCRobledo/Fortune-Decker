@@ -13,7 +13,7 @@ public class FinalCard : Card
 
     public override void Execute()
     {
-        Debug.Log("FinalCard");
+        ServiceLocator.instance.GetService<IGameFlowService>().OnEndSequence(true, CardController.instance.GetNumOfCards());
 
         base.Execute();
     }

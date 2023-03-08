@@ -49,15 +49,13 @@ public class EnemyController : MonoBehaviour
         secondsSinceLastSpawnCall += Time.fixedDeltaTime;
 
         // [drobledo]: Check if game is started and not paused
-        if(gameFlowService.IsGameStarted() && !pauseService.IsGamePaused())
+        if (gameFlowService.IsGameStarted() && !pauseService.IsGamePaused() && secondsSinceLastSpawnCall > 1f / spawnCallsPerSecond)
         {
-            if (secondsSinceLastSpawnCall > 1f / spawnCallsPerSecond)
-            {
-                SpawnEnemies();
+            SpawnEnemies();
 
-                secondsSinceLastSpawnCall = 0f;
-            }
+            secondsSinceLastSpawnCall = 0f;
         }
+        
     }
 
     private void OnEnable() 
@@ -178,5 +176,13 @@ public class EnemyController : MonoBehaviour
     public List<GameObject> GetEnemiesGO()
     {
         return this.enemyGOList;
+    }
+
+    public void DestroyAllEnemies()
+    {
+        foreach(GameObject enemy in enemyGOList)
+        {
+            Destroy(enemy);
+        }
     }
 }

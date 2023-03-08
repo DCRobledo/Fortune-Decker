@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using Cinemachine;
 
 public class GameFlowHandler : IGameFlowService
@@ -55,6 +56,9 @@ public class GameFlowHandler : IGameFlowService
     {
         isGameStarted = false;
 
+        // Activate player sprite renderer
+        PlayerController.instance.GetPlayerComponent<PlayerGraphics>().SetSpriteRendererActive(true, true);
+
         // Move player to origin
         PlayerController.instance.SetPlayerPosition(Vector3.zero);
 
@@ -67,13 +71,19 @@ public class GameFlowHandler : IGameFlowService
         // Activate retry and exit cards
         GameController.instance.SetRetryCardActive(true);
         GameController.instance.SetExitCardActive(true);
+
+        // Clear object pools
+        ObjectPoolController.instance.ClearAllPools();
+
+        // Destroy all enemies
+        EnemyController.instance.DestroyAllEnemies();
     }
 
     public void OnEndSequence(bool isWin, int numOfCards)
     {
         // Play game over music
         ServiceLocator.instance.GetService<IAudioService>().FadeOutSound("regular_music", 2f);
-        ServiceLocator.instance.GetService<IAudioService>().FadeInSound("game_over_music", 2f);
+        ServiceLocator.instance.GetService<IAudioService>().FadeInSound(isWin ? "win_music" : "game_over_music", 2f);
 
         // Activate end menu
         UIController.instance.PushPage(UIType.END_MENU);
@@ -101,8 +111,11 @@ public class GameFlowHandler : IGameFlowService
         GameController.instance.SetRetryCardActive(false);
         GameController.instance.SetExitCardActive(false);
 
+        // Clear services
+        ServiceLocator.instance.ClearServices();
+
         // Start new game
-        OnStartSequence();
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 
     public void OnExitGame()
