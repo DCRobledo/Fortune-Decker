@@ -12,6 +12,9 @@ public class EntityMovement : MonoBehaviour
     [SerializeField] [Range(0f, 0.5f)]
     protected float smoothingFactor = .3f;
 
+    [SerializeField] [Range(0, 1f)]
+    protected float speedRandomRange = .2f;
+
     protected Vector2 movementVelocity;
 
     protected Vector2 velocity = Vector2.zero;

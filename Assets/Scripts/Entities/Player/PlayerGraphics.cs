@@ -11,14 +11,6 @@ public class PlayerGraphics : EntityGraphics
 
     private void Update() 
     {
-        Vector2 movingDirection = inputService.GetMovingDirection();
-
-        if(movingDirection != Vector2.zero)
-        {
-            SetAnimatorFloat("horizontal", movingDirection.normalized.x);
-            SetAnimatorFloat("vertical", movingDirection.normalized.y);
-        }
-        
-        SetAnimatorBool("isMoving", movingDirection != Vector2.zero);
+        SetMovingAnimation(inputService.GetMovingDirection());
     }
 }

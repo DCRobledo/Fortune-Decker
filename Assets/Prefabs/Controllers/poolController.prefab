@@ -53,3 +53,7 @@ MonoBehaviour:
     objectPoolType: 1
     objectPrefab: {fileID: 5808786038972341042, guid: 1ac5d0d0fd991194f980736f426c518e, type: 3}
     startSize: 5
+  - name: Enemies Pool
+    objectPoolType: 2
+    objectPrefab: {fileID: 2011371187279162771, guid: 05576fba91ed3e44ebb4076bc17944ba, type: 3}
+    startSize: 5

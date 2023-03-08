@@ -1,5 +1,6 @@
 public enum ObjectPoolType
 {
     PROJECTILES,
-    AOE
+    AOE,
+    ENEMY
 }
