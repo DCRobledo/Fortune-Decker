@@ -243,7 +243,7 @@ Rigidbody2D:
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
-  m_Constraints: 0
+  m_Constraints: 4
 --- !u!60 &2614277698109662596
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -321,6 +321,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   speed: 65
   smoothingFactor: 0.3
+  speedRandomRange: 0.2
   dashPower: 250
   dashDuration: 0.5
   dashCooldown: 1
@@ -364,7 +365,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   canCollideWith:
   - Enemy
-  - Projectile
   adaptColliderToAnimations: 0
 --- !u!114 &2686394072848989512
 MonoBehaviour:

@@ -154,3 +154,21 @@ MonoBehaviour:
     pitch: 1
     loop: 0
     targetMixer: 0
+  - name: evil_laugh
+    clip: {fileID: 8300000, guid: 57d6b2a207f89054ea9757ab741e1fb8, type: 3}
+    volume: 1
+    pitch: 1
+    loop: 0
+    targetMixer: 0
+  - name: heart_beat
+    clip: {fileID: 8300000, guid: 15f69cc90c49d1b4aa92a7da7c300193, type: 3}
+    volume: 1
+    pitch: 1
+    loop: 0
+    targetMixer: 0
+  - name: vanish
+    clip: {fileID: 8300000, guid: 1dbe56cfb8d42fd478c0a7417bf82239, type: 3}
+    volume: 1
+    pitch: 1
+    loop: 0
+    targetMixer: 0

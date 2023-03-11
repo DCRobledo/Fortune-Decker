@@ -27,7 +27,7 @@ public class PlayerController : MonoBehaviour
 
     private float extraDamage = 1f;
 
-    private int lifes = 1;
+    private int lifes = 3;
     private int playerLevel = 1;
     private int experience;
     private int experiencePerLevel;

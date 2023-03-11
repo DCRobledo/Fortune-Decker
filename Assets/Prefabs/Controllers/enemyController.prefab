@@ -44,4 +44,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe99381145870a34e9fcf3cfb94f185f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  spawnCallsPerSecond: 2
+  spawnCallsPerSecond: 20
