@@ -178,6 +178,19 @@ public class EnemyController : MonoBehaviour
         return this.enemyGOList;
     }
 
+    public void StopAllEnemies()
+    {
+        foreach(GameObject enemy in enemyGOList)
+        {
+            enemy.GetComponent<EnemyMovement>().SetSpeed(0);
+        }
+    }
+
+    public void DestroyEnemy(GameObject enemy)
+    {
+        Destroy(enemy);
+    }
+
     public void DestroyAllEnemies()
     {
         foreach(GameObject enemy in enemyGOList)

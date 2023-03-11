@@ -50,4 +50,9 @@ public class EnemyMovement : EntityMovement
             aiPath.endReachedDistance = demonShootDistance;
         } 
     }
+
+    public void SetSpeed(int speed)
+    {
+        aiPath.maxSpeed = speed;
+    }
 }

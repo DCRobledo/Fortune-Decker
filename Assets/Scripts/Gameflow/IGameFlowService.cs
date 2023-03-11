@@ -15,7 +15,9 @@ public interface IGameFlowService
     public void OnRetry();
 
     public void OnExitGame();
+    
 
+    public void SetIsGameStarted(bool isGameStarted);
 
     public bool IsGameStarted();
 }

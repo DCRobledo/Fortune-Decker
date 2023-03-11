@@ -26,6 +26,9 @@ public class GameFlowHandler : IGameFlowService
 
         // Activate start card
         GameController.instance.SetStartCardActive(true);
+
+        // Make player look down
+        PlayerController.instance.GetPlayerComponent<PlayerGraphics>().SetMovingAnimation(new Vector2(0, -1f));
     }
 
     public void OnStartGame(bool byPassStartSequence = false)
@@ -59,11 +62,14 @@ public class GameFlowHandler : IGameFlowService
         // Activate player sprite renderer
         PlayerController.instance.GetPlayerComponent<PlayerGraphics>().SetSpriteRendererActive(true, true);
 
+        // Stop player win animation
+        PlayerController.instance.GetPlayerComponent<Animator>().Play("BT_Idle");
+
         // Move player to origin
         PlayerController.instance.SetPlayerPosition(Vector3.zero);
 
-        // Move camera follow to origin
-        GameObject.Find("cameraFollow").transform.position = Vector3.zero;
+        // Enable input
+        ServiceLocator.instance.GetService<IInputService>().OnEnableInput();
 
         // Activate start collider
         GameController.instance.SetStartColliderActive(true);
@@ -121,6 +127,12 @@ public class GameFlowHandler : IGameFlowService
     public void OnExitGame()
     {
         Application.Quit();
+    }
+
+
+    public void SetIsGameStarted(bool isGameStarted)
+    {
+        this.isGameStarted = isGameStarted;
     }
 
 
