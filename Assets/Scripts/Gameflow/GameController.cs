@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 [DisallowMultipleComponent]
@@ -82,6 +83,48 @@ public class GameController : MonoBehaviour
         gameFlowService.OnStartSequence();
     }
 
+    public void GameOver()
+    {
+        StartCoroutine(GameOverSequence());
+    }
+
+    private IEnumerator GameOverSequence()
+    {
+        // Stop game
+        ServiceLocator.instance.GetService<IGameFlowService>().SetIsGameStarted(false);
+
+        // Fade out music
+        ServiceLocator.instance.GetService<IAudioService>().FadeOutSound("regular_music", 1f);
+
+        // Stop both player and enemies movement
+        ServiceLocator.instance.GetService<IInputService>().OnDisableInput();
+        EnemyController.instance.StopAllEnemies();
+
+        // Play player hit SFX
+        ServiceLocator.instance.GetService<IAudioService>().PlaySound("player_hit");
+
+        yield return new WaitForSeconds(2f);
+
+        // Make player look down
+        PlayerController.instance.GetPlayerComponent<PlayerGraphics>().SetMovingAnimation(new Vector2(0, -1f));
+
+        // Play HUD game over animation and SFX
+        HUD.instance.GetComponent<Animator>().enabled = true;
+        ServiceLocator.instance.GetService<IAudioService>().PlaySound("heart_beat");
+
+        float animationDuration = HUD.instance.GetComponent<Animator>().GetCurrentAnimatorClipInfo(0)[0].clip.length;
+        yield return new WaitForSeconds(animationDuration);
+
+        // Play player game over animation and SFX
+        PlayerController.instance.GetPlayerComponent<Animator>().SetTrigger("gameOver");
+        ServiceLocator.instance.GetService<IAudioService>().PlaySound("vanish");
+
+        animationDuration = PlayerController.instance.GetPlayerComponent<Animator>().GetCurrentAnimatorClipInfo(0)[0].clip.length;
+        yield return new WaitForSeconds(animationDuration);
+
+        // End game
+        gameFlowService.OnEndSequence(false, CardController.instance.GetNumOfCards());
+    }
 
     public void EndGame()
     {

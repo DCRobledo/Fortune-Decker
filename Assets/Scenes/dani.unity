@@ -2961,7 +2961,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 8140981375468211876, guid: 12b4fc061696fde44acfb139eea11399, type: 3}
       propertyPath: sounds.Array.size
-      value: 19
+      value: 21
       objectReference: {fileID: 0}
     - target: {fileID: 8140981375468211876, guid: 12b4fc061696fde44acfb139eea11399, type: 3}
       propertyPath: sounds.Array.data[18].clip
@@ -2972,11 +2972,43 @@ PrefabInstance:
       value: evil_laugh
       objectReference: {fileID: 0}
     - target: {fileID: 8140981375468211876, guid: 12b4fc061696fde44acfb139eea11399, type: 3}
+      propertyPath: sounds.Array.data[19].clip
+      value: 
+      objectReference: {fileID: 8300000, guid: 15f69cc90c49d1b4aa92a7da7c300193, type: 3}
+    - target: {fileID: 8140981375468211876, guid: 12b4fc061696fde44acfb139eea11399, type: 3}
+      propertyPath: sounds.Array.data[19].name
+      value: heart_beat
+      objectReference: {fileID: 0}
+    - target: {fileID: 8140981375468211876, guid: 12b4fc061696fde44acfb139eea11399, type: 3}
+      propertyPath: sounds.Array.data[20].clip
+      value: 
+      objectReference: {fileID: 8300000, guid: 1dbe56cfb8d42fd478c0a7417bf82239, type: 3}
+    - target: {fileID: 8140981375468211876, guid: 12b4fc061696fde44acfb139eea11399, type: 3}
+      propertyPath: sounds.Array.data[20].name
+      value: vanish
+      objectReference: {fileID: 0}
+    - target: {fileID: 8140981375468211876, guid: 12b4fc061696fde44acfb139eea11399, type: 3}
       propertyPath: sounds.Array.data[18].pitch
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8140981375468211876, guid: 12b4fc061696fde44acfb139eea11399, type: 3}
+      propertyPath: sounds.Array.data[19].pitch
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8140981375468211876, guid: 12b4fc061696fde44acfb139eea11399, type: 3}
+      propertyPath: sounds.Array.data[20].pitch
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8140981375468211876, guid: 12b4fc061696fde44acfb139eea11399, type: 3}
       propertyPath: sounds.Array.data[18].volume
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8140981375468211876, guid: 12b4fc061696fde44acfb139eea11399, type: 3}
+      propertyPath: sounds.Array.data[19].volume
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8140981375468211876, guid: 12b4fc061696fde44acfb139eea11399, type: 3}
+      propertyPath: sounds.Array.data[20].volume
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8140981375468211877, guid: 12b4fc061696fde44acfb139eea11399, type: 3}
@@ -3498,10 +3530,6 @@ PrefabInstance:
     - target: {fileID: 9023402602081888762, guid: 2748cc2e179c8764d9a03af40e7fb54d, type: 3}
       propertyPath: m_Name
       value: HUD
-      objectReference: {fileID: 0}
-    - target: {fileID: 9023402602600542476, guid: 2748cc2e179c8764d9a03af40e7fb54d, type: 3}
-      propertyPath: m_Enabled
-      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9076970711871378227, guid: 2748cc2e179c8764d9a03af40e7fb54d, type: 3}
       propertyPath: m_AnchorMax.y
