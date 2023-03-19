@@ -3257,17 +3257,9 @@ PrefabInstance:
     - target: {fileID: 5157274296432856832, guid: 7c54aaf9826d7864980fc2c86c8c851c, type: 3}
       propertyPath: intermediaryEvents.Array.data[1].m_Event.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 234055587}
-    - target: {fileID: 5157274296432856832, guid: 7c54aaf9826d7864980fc2c86c8c851c, type: 3}
-      propertyPath: intermediaryEvents.Array.data[1].m_Event.m_PersistentCalls.m_Calls.Array.data[1].m_Target
-      value: 
       objectReference: {fileID: 1170632342}
     - target: {fileID: 5157274296432856832, guid: 7c54aaf9826d7864980fc2c86c8c851c, type: 3}
       propertyPath: intermediaryEvents.Array.data[2].m_Event.m_PersistentCalls.m_Calls.Array.data[0].m_Target
-      value: 
-      objectReference: {fileID: 234055587}
-    - target: {fileID: 5157274296432856832, guid: 7c54aaf9826d7864980fc2c86c8c851c, type: 3}
-      propertyPath: intermediaryEvents.Array.data[2].m_Event.m_PersistentCalls.m_Calls.Array.data[1].m_Target
       value: 
       objectReference: {fileID: 1170632342}
     m_RemovedComponents: []
