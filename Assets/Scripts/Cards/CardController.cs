@@ -10,6 +10,9 @@ public class CardController : MonoBehaviour
 
     private GameObject hand;
 
+    [SerializeField] [Range(1, 5)]
+    private int handSize = 3;
+
     private List<Card> deck = new List<Card>();
 
     private List<Card> discards = new List<Card>();
@@ -149,7 +152,7 @@ public class CardController : MonoBehaviour
     {
         ClearHand();
 
-        for (int i = 0; i < deck.Count && i < 3; i++) 
+        for (int i = 0; i < deck.Count && i < handSize; i++) 
         {
             // Instantiate CardGO
             GameObject handCard = GameObject.Instantiate(cardPrefab, hand.transform);

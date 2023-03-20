@@ -276,7 +276,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9099310258469508702, guid: a85990aa797448942ba000e1d77c8cac, type: 3}
       propertyPath: spawnCallsPerSecond
-      value: 20
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a85990aa797448942ba000e1d77c8cac, type: 3}
@@ -3094,6 +3094,10 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 905090461}
     m_Modifications:
+    - target: {fileID: 992211344273362699, guid: dcaeff6ff3a228348bd88371efa47d02, type: 3}
+      propertyPath: handSize
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 6054102116700422065, guid: dcaeff6ff3a228348bd88371efa47d02, type: 3}
       propertyPath: m_Name
       value: cardController
