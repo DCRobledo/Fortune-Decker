@@ -21,7 +21,7 @@ public class EnemyController : MonoBehaviour
     private IGameFlowService gameFlowService;
     private IPauseService pauseService;
 
-    [SerializeField] [Range(1, 20)]
+    [SerializeField] [Range(0, 20)]
     private int spawnCallsPerSecond;
 
 

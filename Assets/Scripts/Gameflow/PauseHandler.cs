@@ -42,7 +42,7 @@ public class PauseHandler : IPauseService
         }
 
         // Unpause game loop
-        if(!UIController.instance.IsUIActive())
+        if(!UIController.instance.IsPageOnTopOfStack(UIType.LEVEL_UP))
         {
             UnPauseGameLoop();
         }

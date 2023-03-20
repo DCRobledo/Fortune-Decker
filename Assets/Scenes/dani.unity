@@ -270,6 +270,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: enemyController
       objectReference: {fileID: 0}
+    - target: {fileID: 7307650378618269306, guid: a85990aa797448942ba000e1d77c8cac, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9099310258469508702, guid: a85990aa797448942ba000e1d77c8cac, type: 3}
+      propertyPath: spawnCallsPerSecond
+      value: 20
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a85990aa797448942ba000e1d77c8cac, type: 3}
 --- !u!4 &120306214 stripped
@@ -682,10 +690,10 @@ RectTransform:
   m_Children:
   - {fileID: 1721002296}
   - {fileID: 840492933}
-  - {fileID: 3738212509587508151}
   - {fileID: 558449900206577229}
   - {fileID: 3300910036739513831}
   - {fileID: 5157274296432856831}
+  - {fileID: 3738212509587508151}
   - {fileID: 669267189}
   m_Father: {fileID: 0}
   m_RootOrder: 0
@@ -2632,7 +2640,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8669246499720022332, guid: 05612e343d645a14c85c00bed9c71d75, type: 3}
       propertyPath: m_RootOrder
-      value: 2
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 8669246499720022332, guid: 05612e343d645a14c85c00bed9c71d75, type: 3}
       propertyPath: m_AnchorMax.x
@@ -2810,7 +2818,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5320754273458317385, guid: 6f716625a8b61aa4d8d525708d25bd89, type: 3}
       propertyPath: m_RootOrder
-      value: 3
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 5320754273458317385, guid: 6f716625a8b61aa4d8d525708d25bd89, type: 3}
       propertyPath: m_AnchorMax.x
@@ -3283,7 +3291,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6415226809970149003, guid: 83489cacfe2001d43a12dbf6500aa983, type: 3}
       propertyPath: m_RootOrder
-      value: 4
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 6415226809970149003, guid: 83489cacfe2001d43a12dbf6500aa983, type: 3}
       propertyPath: m_AnchorMax.x
@@ -3376,7 +3384,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4352552552237068360, guid: 7c54aaf9826d7864980fc2c86c8c851c, type: 3}
       propertyPath: m_RootOrder
-      value: 5
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 4352552552237068360, guid: 7c54aaf9826d7864980fc2c86c8c851c, type: 3}
       propertyPath: m_AnchorMax.x
