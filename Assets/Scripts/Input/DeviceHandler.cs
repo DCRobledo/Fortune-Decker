@@ -37,7 +37,7 @@ public class DeviceHandler : IDeviceService
 
         if(!isGamepad)
         {
-            Camera mainCamera = GameObject.FindGameObjectWithTag("MainCamera").GetComponent<Camera>();
+            Camera mainCamera = CameraController.instance.GetMainCamera();
             Vector3 targetPosition = mainCamera.ScreenToWorldPoint(aimDirection);
 
             aimDirection = targetPosition - PlayerController.instance.GetPlayerPosition();
@@ -55,8 +55,7 @@ public class DeviceHandler : IDeviceService
     {
         Vector2 aimDirection = inputService.GetAimDirection();
 
-        Camera mainCamera = GameObject.FindGameObjectWithTag("MainCamera").GetComponent<Camera>();
-
+        Camera mainCamera = CameraController.instance.GetMainCamera();
         Vector3 targetPosition = mainCamera.ScreenToWorldPoint(aimDirection);
 
         return targetPosition;

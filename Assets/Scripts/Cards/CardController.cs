@@ -8,6 +8,7 @@ public class CardController : MonoBehaviour
 {
     public static CardController instance;
 
+    [SerializeField]
     private GameObject hand;
 
     [SerializeField] [Range(1, 5)]
@@ -32,8 +33,6 @@ public class CardController : MonoBehaviour
 
     private void Start() 
     {
-        this.hand = GameObject.Find("hand");
-
         // Add starting card
         AddCardToDeck(0);
 
