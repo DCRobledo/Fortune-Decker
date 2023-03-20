@@ -9,11 +9,11 @@ public class GameFlowHandler : IGameFlowService
 
     public void OnStartSequence()
     {   
+        // Set camera to LookAtOrigin
+        ServiceLocator.instance.GetService<ICameraService>().SwitchToCamera("VC_LookAtOrigin");
+
         // Move player to origin
         PlayerController.instance.SetPlayerPosition(Vector3.zero);
-
-        // Move camera follow to origin
-        GameObject.Find("cameraFollow").transform.position = Vector3.zero;
 
         // Play music 
         ServiceLocator.instance.GetService<IAudioService>().FadeInSound("regular_music", 2f);
@@ -51,6 +51,9 @@ public class GameFlowHandler : IGameFlowService
         // Deactivate start card
         GameController.instance.SetStartCardActive(false);
 
+        // Set camera to FollowPlayer
+        ServiceLocator.instance.GetService<ICameraService>().SwitchToCamera("VC_FollowPlayer");
+
         isGameStarted = true;
     }
 
@@ -64,6 +67,9 @@ public class GameFlowHandler : IGameFlowService
 
         // Stop player win animation
         PlayerController.instance.GetPlayerComponent<Animator>().Play("BT_Idle");
+
+        // Set camera to LookAtOrigin
+        ServiceLocator.instance.GetService<ICameraService>().SwitchToCamera("VC_LookAtOrigin");
 
         // Move player to origin
         PlayerController.instance.SetPlayerPosition(Vector3.zero);
