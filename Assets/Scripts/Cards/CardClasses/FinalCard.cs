@@ -44,13 +44,12 @@ public class FinalCard : Card
         // Play final card animation
         GameObject finalCardGO = ServiceLocator.instance.GetService<IInstantiationService>().InstantiateObject(CardController.instance.GetCardPrefab(), HUD.instance.transform);
         finalCardGO.GetComponent<CardGO>().ImportProperties(GetData());
-        finalCardGO.GetComponent<Animator>().enabled = true;
+        finalCardGO.GetComponent<Animator>().SetTrigger("win");
 
         // Play final card SFX
         ServiceLocator.instance.GetService<IAudioService>().PlaySound("evil_laugh");
 
-        float animationDuration = finalCardGO.GetComponent<Animator>().GetCurrentAnimatorClipInfo(0)[0].clip.length;
-        yield return new WaitForSeconds(animationDuration);
+        yield return new WaitForSeconds(3f);
 
         // Play player win animation
         PlayerController.instance.GetPlayerComponent<PlayerGraphics>().SetAnimatorTrigger("win");

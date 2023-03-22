@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 
 using UnityEngine;
@@ -177,6 +178,15 @@ public class CardController : MonoBehaviour
 
     public void DiscardActiveCard(bool invokeEvent = true) 
     {   
+        StartCoroutine(DiscardActiveCardCoroutine(invokeEvent));
+    }
+
+    private IEnumerator DiscardActiveCardCoroutine(bool invokeEvent = true)
+    {
+        float animationDuration = GetActiveCardGO().GetComponent<Animator>().GetCurrentAnimatorClipInfo(0)[0].clip.length;
+
+        yield return new WaitForSeconds(animationDuration);
+
         if(invokeEvent)
         {
             cardDiscartedEvent?.Invoke(deck[0]);
