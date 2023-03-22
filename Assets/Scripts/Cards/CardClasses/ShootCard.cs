@@ -57,7 +57,14 @@ public class ShootCard : Card
         // Attach the particles
         if(GetData().cardParticles != null)
         {
-            SpawnParticles(projectile.transform);
+            GameObject cardParticlesGO = SpawnParticles(projectile.transform);
+
+            foreach(ParticleSystem particleSystem in cardParticlesGO.GetComponentsInChildren<ParticleSystem>())
+            {
+                var particleSystemMain = particleSystem.main;
+
+                particleSystemMain.startSpeed = (float) GetData().speed;
+            }
         }
     }
 

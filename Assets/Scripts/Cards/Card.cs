@@ -59,8 +59,8 @@ public abstract class Card
         return this.usagesCount;
     }
 
-    protected virtual void SpawnParticles(Transform parent)
+    protected virtual GameObject SpawnParticles(Transform parent)
     {
-        ServiceLocator.instance.GetService<IInstantiationService>().InstantiateObject(GetData().cardParticles, parent);
+        return ServiceLocator.instance.GetService<IInstantiationService>().InstantiateObject(GetData().cardParticles, parent);
     }
 }
