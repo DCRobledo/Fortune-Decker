@@ -147,6 +147,7 @@ GameObject:
   - component: {fileID: 5711419404143387416}
   - component: {fileID: 2147197665}
   - component: {fileID: 2686394072848989512}
+  - component: {fileID: 2147197667}
   m_Layer: 6
   m_Name: player
   m_TagString: Player
@@ -378,6 +379,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b3d58099e0914884a992f467b73183df, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &2147197667
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6218861311271838887}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8af22cea9132cc4478e51ef2cbaef08b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  levelUpParticles: {fileID: 4513657876187344210, guid: 87757c5d96415f74690a3e4f877757e6, type: 3}
 --- !u!1 &8001347488899020169
 GameObject:
   m_ObjectHideFlags: 0
