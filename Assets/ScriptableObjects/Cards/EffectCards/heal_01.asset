@@ -22,7 +22,7 @@ MonoBehaviour:
   destroyOnDiscard: 0
   cardSprite: {fileID: 21300000, guid: 48c9f31e09427ff4d8606d22d94127c0, type: 3}
   soundName: heal
-  cardParticles: {fileID: 3560191391407531022, guid: 5b3db1a31a3ca234781e35c9c22d53cb, type: 3}
+  cardParticles: {fileID: 9201053238456688762, guid: 43cde986e23c1544cb6f43e9aafb606e, type: 3}
   duration: 0
   stat: 2
   statModifier: 1
