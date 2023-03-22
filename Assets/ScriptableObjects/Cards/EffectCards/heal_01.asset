@@ -26,3 +26,4 @@ MonoBehaviour:
   stat: 0
   statModifier: 1
   targetPlayer: 1
+  particles: {fileID: 9201053238456688762, guid: 43cde986e23c1544cb6f43e9aafb606e, type: 3}

@@ -24,4 +24,8 @@ public class EffectCardSO : CardSO
     [Space(10)]
 
     public bool targetPlayer;
+
+    [Space(10)]
+
+    public GameObject particles;
 }

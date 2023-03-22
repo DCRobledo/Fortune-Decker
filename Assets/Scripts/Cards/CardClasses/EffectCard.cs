@@ -1,3 +1,5 @@
+using UnityEngine;
+
 [System.Serializable]
 public class EffectCard : Card
 {
@@ -14,6 +16,8 @@ public class EffectCard : Card
         if(GetData().targetPlayer)
         {
             ModifyPlayerStat();
+
+            SpawnParticles(PlayerController.instance.GetPlayerTransform());
         }
 
         else
@@ -73,6 +77,10 @@ public class EffectCard : Card
         }
     }
 
+    private void SpawnParticles(Transform parent)
+    {
+        ServiceLocator.instance.GetService<IInstantiationService>().InstantiateObject(GetData().particles, parent);
+    }
 
     public new EffectCardSO GetData()
     {

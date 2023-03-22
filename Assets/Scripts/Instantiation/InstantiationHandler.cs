@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class InstantiationHandler : IInstantiationService
 {
-    public GameObject InstantiateObject(GameObject original, Transform transform = null)
+    public GameObject InstantiateObject(GameObject original, Transform parent = null)
     {
         GameObject instantiateRunner = new GameObject();
 
@@ -12,7 +12,7 @@ public class InstantiationHandler : IInstantiationService
 
         GameObject resultObject;
 
-        instantiateComponent.InstantiateObject(original, transform, out resultObject);
+        instantiateComponent.InstantiateObject(original, parent, out resultObject);
 
         return resultObject;  
     }
