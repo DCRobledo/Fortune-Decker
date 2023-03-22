@@ -55,7 +55,10 @@ public class ShootCard : Card
         projectile.SetActive(true);
 
         // Attach the particles
-        SpawnParticles(projectile.transform);
+        if(GetData().cardParticles != null)
+        {
+            SpawnParticles(projectile.transform);
+        }
     }
 
     private IEnumerator Burst()
