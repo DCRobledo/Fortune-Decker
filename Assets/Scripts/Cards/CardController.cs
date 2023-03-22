@@ -14,6 +14,9 @@ public class CardController : MonoBehaviour
     [SerializeField] [Range(1, 5)]
     private int handSize = 3;
 
+    [SerializeField] [Range(1, 20)]
+    private int numOfStartingCards = 1;
+
     private List<Card> deck = new List<Card>();
 
     private List<Card> discards = new List<Card>();
@@ -33,8 +36,11 @@ public class CardController : MonoBehaviour
 
     private void Start() 
     {
-        // Add starting card
-        AddCardToDeck(0);
+        // Add starting cards
+        for(int i = 0; i < numOfStartingCards ; ++i)
+        {
+            AddCardToDeck(i);
+        }
 
         ShuffleDeck();
     }
