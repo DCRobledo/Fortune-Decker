@@ -2134,6 +2134,19 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 308154100319112886, guid: f5ac25deacaac734da5baa95a6914b1c, type: 3}
   m_PrefabInstance: {fileID: 2147197656}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &2147197667
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1453298179}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8af22cea9132cc4478e51ef2cbaef08b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  levelUpParticles: {fileID: 4513657876187344210, guid: 87757c5d96415f74690a3e4f877757e6, type: 3}
 --- !u!114 &558449900206577218 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5320754273458317382, guid: 6f716625a8b61aa4d8d525708d25bd89, type: 3}
