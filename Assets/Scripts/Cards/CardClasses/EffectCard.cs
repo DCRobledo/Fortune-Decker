@@ -77,11 +77,6 @@ public class EffectCard : Card
         }
     }
 
-    private void SpawnParticles(Transform parent)
-    {
-        ServiceLocator.instance.GetService<IInstantiationService>().InstantiateObject(GetData().particles, parent);
-    }
-
     public new EffectCardSO GetData()
     {
         return this.dataSO as EffectCardSO;

@@ -22,6 +22,7 @@ MonoBehaviour:
   destroyOnDiscard: 0
   cardSprite: {fileID: 21300000, guid: 3a3d9695349b0704fbae0a2de94ec30e, type: 3}
   soundName: regular_shot
+  cardParticles: {fileID: 7894505691437827569, guid: e8a0ce730c09f9b458a9e33f3170285b, type: 3}
   projectiles: 1
   angle: 0
   speed: 15

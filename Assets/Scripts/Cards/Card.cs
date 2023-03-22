@@ -58,4 +58,9 @@ public abstract class Card
     {
         return this.usagesCount;
     }
+
+    protected virtual void SpawnParticles(Transform parent)
+    {
+        ServiceLocator.instance.GetService<IInstantiationService>().InstantiateObject(GetData().cardParticles, parent);
+    }
 }

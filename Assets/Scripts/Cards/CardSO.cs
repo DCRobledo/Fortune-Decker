@@ -39,4 +39,8 @@ public abstract class CardSO : ScriptableObject
     [Space(10)]
 
     public String soundName;
+
+    [Space(10)]
+
+    public GameObject cardParticles;
 }
