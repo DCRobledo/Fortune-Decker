@@ -29,6 +29,8 @@ public class CardController : MonoBehaviour
     public static Action<Card> cardDiscartedEvent;
     public static Action<Card> activeCardSwitchedEvent;
 
+    private IAudioService audioService;
+
 
     private void Awake() 
     {
@@ -44,6 +46,8 @@ public class CardController : MonoBehaviour
         }
 
         ShuffleDeck();
+
+        audioService = ServiceLocator.instance.GetService<IAudioService>();
     }
 
     private void OnEnable() 
@@ -83,6 +87,11 @@ public class CardController : MonoBehaviour
             deck[i] = deck[randomIndex];
 
             deck[randomIndex] = tmp;
+        }
+
+        if(audioService != null)
+        {
+            audioService.PlaySound("hand_refill");
         }
 
         // Refill hand
@@ -187,6 +196,8 @@ public class CardController : MonoBehaviour
     {
         float animationDuration = GetActiveCardGO().GetComponent<Animator>().GetCurrentAnimatorClipInfo(0)[0].clip.length;
 
+        audioService.PlaySound("hand_next_card");
+
         yield return new WaitForSeconds(animationDuration - 0.2f);
 
         if(invokeEvent)
@@ -252,11 +263,16 @@ public class CardController : MonoBehaviour
                 SwitchCardIndex(0, 1);
             }
 
+            if(audioService != null)
+            {
+                audioService.PlaySound("hand_switch");
+            }
+
             ReFillHand();
 
             GetHandCard(0).GetComponent<Animator>().SetTrigger("right");
             GetHandCard(1).GetComponent<Animator>().SetTrigger("left");
-
+            
             activeCardSwitchedEvent?.Invoke(GetActiveCard());
         }
         

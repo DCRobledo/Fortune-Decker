@@ -172,3 +172,21 @@ MonoBehaviour:
     pitch: 1
     loop: 0
     targetMixer: 0
+  - name: hand_switch
+    clip: {fileID: 8300000, guid: fd675173b56e248478bb14495a532503, type: 3}
+    volume: 1
+    pitch: 1
+    loop: 0
+    targetMixer: 0
+  - name: hand_next_card
+    clip: {fileID: 8300000, guid: 48b23c08fd5f8814facea687cedd8472, type: 3}
+    volume: 0.6
+    pitch: 1
+    loop: 0
+    targetMixer: 0
+  - name: hand_refill
+    clip: {fileID: 8300000, guid: 9f8a5cec066fe7b41bb65951b2b9a609, type: 3}
+    volume: 1
+    pitch: 1
+    loop: 0
+    targetMixer: 0
