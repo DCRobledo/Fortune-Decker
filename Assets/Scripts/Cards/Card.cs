@@ -10,6 +10,7 @@ public abstract class Card
     protected int usagesCount;
 
     protected IAudioService audioService;
+    protected IParticlesService particlesService;
 
 
     public virtual void Execute()
@@ -59,8 +60,13 @@ public abstract class Card
         return this.usagesCount;
     }
 
-    protected virtual GameObject SpawnParticles(Transform parent)
+    protected virtual ParticleSystem SpawnParticles(Transform parent)
     {
-        return ServiceLocator.instance.GetService<IInstantiationService>().InstantiateObject(GetData().cardParticles, parent);
+        if(particlesService == null)
+        {
+            this.particlesService = ServiceLocator.instance.GetService<IParticlesService>();
+        }
+        
+        return particlesService.CreateParticleSystem(GetData().cardParticles, parent, false);
     }
 }

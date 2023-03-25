@@ -46,4 +46,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   hand: {fileID: 0}
   handSize: 2
+  numOfStartingCards: 1
   cardPrefab: {fileID: 4125986646861604394, guid: 1e995998b4f5f2e408df41ce29c2208e, type: 3}

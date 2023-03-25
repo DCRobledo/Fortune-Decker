@@ -8,6 +8,13 @@ public class PlayerVFX : MonoBehaviour
     [SerializeField]
     private GameObject levelUpParticles;
 
+    private IParticlesService particlesService;
+
+
+    private void Start() 
+    {
+        this.particlesService = ServiceLocator.instance.GetService<IParticlesService>();
+    }
 
     private void OnEnable() 
     {
@@ -22,6 +29,6 @@ public class PlayerVFX : MonoBehaviour
 
     private void SpawnParticles(GameObject particles)
     {
-        Instantiate(particles, this.transform);
+        particlesService.CreateParticleSystem(particles, this.transform, false);
     }
 }

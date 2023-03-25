@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 
 using UnityEngine;
@@ -28,6 +29,8 @@ public class CardController : MonoBehaviour
     public static Action<Card> cardDiscartedEvent;
     public static Action<Card> activeCardSwitchedEvent;
 
+    private IAudioService audioService;
+
 
     private void Awake() 
     {
@@ -43,6 +46,8 @@ public class CardController : MonoBehaviour
         }
 
         ShuffleDeck();
+
+        audioService = ServiceLocator.instance.GetService<IAudioService>();
     }
 
     private void OnEnable() 
@@ -84,8 +89,15 @@ public class CardController : MonoBehaviour
             deck[randomIndex] = tmp;
         }
 
+        if(audioService != null)
+        {
+            audioService.PlaySound("hand_refill");
+        }
+
         // Refill hand
         ReFillHand();
+
+        hand.GetComponent<Animator>().SetTrigger("reFill");
     }
 
 
@@ -177,6 +189,17 @@ public class CardController : MonoBehaviour
 
     public void DiscardActiveCard(bool invokeEvent = true) 
     {   
+        StartCoroutine(DiscardActiveCardCoroutine(invokeEvent));
+    }
+
+    private IEnumerator DiscardActiveCardCoroutine(bool invokeEvent = true)
+    {
+        float animationDuration = GetActiveCardGO().GetComponent<Animator>().GetCurrentAnimatorClipInfo(0)[0].clip.length;
+
+        audioService.PlaySound("hand_next_card");
+
+        yield return new WaitForSeconds(animationDuration - 0.2f);
+
         if(invokeEvent)
         {
             cardDiscartedEvent?.Invoke(deck[0]);
@@ -240,8 +263,16 @@ public class CardController : MonoBehaviour
                 SwitchCardIndex(0, 1);
             }
 
+            if(audioService != null)
+            {
+                audioService.PlaySound("hand_switch");
+            }
+
             ReFillHand();
 
+            GetHandCard(0).GetComponent<Animator>().SetTrigger("right");
+            GetHandCard(1).GetComponent<Animator>().SetTrigger("left");
+            
             activeCardSwitchedEvent?.Invoke(GetActiveCard());
         }
         
@@ -254,6 +285,7 @@ public class CardController : MonoBehaviour
         deck[oldIndex] = deck[newIndex];
 
         deck[newIndex] = tmp;
+    
     }
 
     private void UpdateActiveCardChargesText(Card card)
@@ -270,6 +302,13 @@ public class CardController : MonoBehaviour
     public CardGO GetActiveCardGO()
     {
         return hand.transform.GetChild(hand.transform.childCount - 1).GetComponent<CardGO>();
+    }
+
+    public GameObject GetHandCard(int index)
+    {
+        CardGO[] handChildren = hand.transform.GetComponentsInChildren<CardGO>();
+
+        return handChildren[index].gameObject;
     }
 
     public int GetNumOfCards() 

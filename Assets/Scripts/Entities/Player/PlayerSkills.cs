@@ -16,16 +16,24 @@ public class PlayerSkills : EntitySkills
         if(!isOnCoolDown)
         {
             Card card = CardController.instance.GetActiveCard();
+            CardGO cardGO = CardController.instance.GetActiveCardGO();
 
             if(card != null)
             {
                 card.Execute();
-
+                
                 cardUsedEvent?.Invoke(card);
 
                 if(card.IsExhausted())
                 {
+                    cardGO.GetComponent<Animator>().SetTrigger("discard");
+
                     card.Discard();
+                }
+
+                else
+                {
+                    cardGO.GetComponent<Animator>().SetTrigger("execute");
                 }
 
                 float coolDown = card.GetData().cooldown * (1 - coolDownReduction);
