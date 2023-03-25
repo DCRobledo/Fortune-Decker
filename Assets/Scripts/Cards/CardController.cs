@@ -87,6 +87,8 @@ public class CardController : MonoBehaviour
 
         // Refill hand
         ReFillHand();
+
+        hand.GetComponent<Animator>().SetTrigger("reFill");
     }
 
 
@@ -185,7 +187,7 @@ public class CardController : MonoBehaviour
     {
         float animationDuration = GetActiveCardGO().GetComponent<Animator>().GetCurrentAnimatorClipInfo(0)[0].clip.length;
 
-        yield return new WaitForSeconds(animationDuration);
+        yield return new WaitForSeconds(animationDuration - 0.2f);
 
         if(invokeEvent)
         {
@@ -252,6 +254,9 @@ public class CardController : MonoBehaviour
 
             ReFillHand();
 
+            GetHandCard(0).GetComponent<Animator>().SetTrigger("right");
+            GetHandCard(1).GetComponent<Animator>().SetTrigger("left");
+
             activeCardSwitchedEvent?.Invoke(GetActiveCard());
         }
         
@@ -264,6 +269,7 @@ public class CardController : MonoBehaviour
         deck[oldIndex] = deck[newIndex];
 
         deck[newIndex] = tmp;
+    
     }
 
     private void UpdateActiveCardChargesText(Card card)
@@ -280,6 +286,13 @@ public class CardController : MonoBehaviour
     public CardGO GetActiveCardGO()
     {
         return hand.transform.GetChild(hand.transform.childCount - 1).GetComponent<CardGO>();
+    }
+
+    public GameObject GetHandCard(int index)
+    {
+        CardGO[] handChildren = hand.transform.GetComponentsInChildren<CardGO>();
+
+        return handChildren[index].gameObject;
     }
 
     public int GetNumOfCards() 
