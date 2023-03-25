@@ -16,7 +16,7 @@ MonoBehaviour:
   cardType: 0
   rarity: 0
   level: 1
-  damage: 10
+  damage: 5
   maxUsages: 4
   cooldown: 0.2
   destroyOnDiscard: 0

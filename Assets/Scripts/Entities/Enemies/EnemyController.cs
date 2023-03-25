@@ -122,6 +122,8 @@ public class EnemyController : MonoBehaviour
         enemyInstantiated.GetComponent<EnemyMovement>().InitializeEnemyMovement(enemySelected);
         
         enemyInstantiated.GetComponent<EnemyGraphics>().InitializeEnemyGraphics(enemySelected);
+
+        enemyInstantiated.GetComponent<EnemyCollisions>().InitializeEnemyCollisions(enemySelected);
     }
 
 

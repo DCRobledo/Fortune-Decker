@@ -5,12 +5,18 @@ using UnityEngine;
 public class ProjectileCollisions : EntityCollisions
 {
     private int pierceCharges;
+    private int damage;
 
-    public void Init(bool isTrigger, bool isPlayerProjectile, int pierceCharges)
+    private bool isPlayerProjectile;
+
+    public void Init(bool isTrigger, bool isPlayerProjectile, int pierceCharges, int damage)
     {
         this.pierceCharges = pierceCharges;
+        this.damage = damage;
+        this.isPlayerProjectile = isPlayerProjectile;
 
         canCollideWith.Clear();
+
         canCollideWith.Add(isPlayerProjectile ? "Enemy" : "Player");
 
         base.Init(isTrigger, CheckCollision);
@@ -24,5 +30,15 @@ public class ProjectileCollisions : EntityCollisions
         }
         
         pierceCharges--; 
+    }
+
+    public int GetDamage()
+    {
+        return this.damage;
+    }
+
+    public bool IsPlayerProjectile()
+    {
+        return this.isPlayerProjectile;
     }
 }

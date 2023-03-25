@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: SkullCommon
   m_EditorClassIdentifier: 
   speed: 2
+  health: 20
+  experiencePoints: 2
   speedRandomRange: 0.2
   enemyType: 0
   enemyLevel: 0
-  health: 20
-  experiencePoints: 10
   shootFrequency: 1
   spawnStartLevel: 1
   spawnStopLevel: 10

@@ -1,0 +1,49 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class EnemyCollisions : EntityCollisions
+{
+    private float health;
+    
+    private int experiencePoints;
+
+    private IAudioService audioService;
+
+    public void InitializeEnemyCollisions(EnemySO enemyData)
+    {
+        this.health = enemyData.health;
+        this.experiencePoints = enemyData.experiencePoints;
+
+        audioService = ServiceLocator.instance.GetService<IAudioService>();
+    }
+
+    private void OnEnable() 
+    {
+        this.collisionEvent += OnEnemyHit;
+    }
+
+    private void OnDisable() 
+    {
+        this.collisionEvent -= OnEnemyHit;
+    }
+
+    private void OnEnemyHit(GameObject hitter)
+    {
+        ProjectileCollisions projectileCollisions;
+
+        if(hitter.TryGetComponent<ProjectileCollisions>(out projectileCollisions) && projectileCollisions.IsPlayerProjectile())
+        {
+            health -= projectileCollisions.GetDamage();
+
+            audioService.PlaySound("enemy_hit");
+
+            if(health <= 0)
+            {
+                PlayerController.instance.GainExperience(experiencePoints);
+
+                Destroy(this.gameObject);
+            }
+        }
+    }
+}

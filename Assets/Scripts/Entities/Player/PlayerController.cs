@@ -30,7 +30,7 @@ public class PlayerController : MonoBehaviour
     private int lifes = 3;
     private int playerLevel = 1;
     private int experience;
-    private int experiencePerLevel;
+    private int experiencePerLevel = 10;
     private int dashModifierCounter;
 
     [SerializeField] [Range(0.1f, 5f)]
@@ -122,9 +122,25 @@ public class PlayerController : MonoBehaviour
         return this.playerLevel;
     }
 
+    public void GainExperience(int experience)
+    {
+        this.experience += experience;
+
+        if(this.experience >= experiencePerLevel)
+        {
+            this.experience = 0;
+
+            this.experiencePerLevel += 2;
+
+            LevelUp();
+        }
+
+        HUD.instance.UpdateExperienceBar();
+    }
+
     public float GetExperienceProgress()
     {
-        return Mathf.InverseLerp(experiencePerLevel, 0, experience);
+        return Mathf.InverseLerp(experience, 0, experiencePerLevel);
     }
 
 
