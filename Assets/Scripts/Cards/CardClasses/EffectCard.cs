@@ -58,7 +58,7 @@ public class EffectCard : Card
         switch(GetData().stat)
         {
             case Stat.SPEED:
-                // EnemyController.instance.ModifySpeed(GetData().statModifier, GetData().duration);
+                EnemyController.instance.ModifySpeed(GetData().statModifier, GetData().duration);
             break;
 
             case Stat.DAMAGE:

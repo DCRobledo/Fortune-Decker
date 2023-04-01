@@ -169,6 +169,23 @@ public class EnemyController : MonoBehaviour
         return spawnPosition;
     }
 
+    public void ModifySpeed(float modifier, int duration)
+    {
+        foreach(GameObject enemyGO in enemyGOList)
+        {
+            EntityStats enemyStats = enemyGO.GetComponent<EntityStats>();
+            EnemyMovement enemyMovement = enemyGO.GetComponent<EnemyMovement>();
+
+            enemyStats.ModifyStat(
+                Stat.SPEED,
+                modifier,
+                duration,
+                new EntityStats.SetStatDelegate(enemyMovement.SetSpeed),
+                new EntityStats.GetStatDelegate(enemyMovement.GetSpeed)
+            );
+        }
+    }
+
     private bool IsSpawnPositionInCamera(Vector2 spawnPosition)
     {
         return spawnPosition.x >= 0 && spawnPosition.x <= 1 &&

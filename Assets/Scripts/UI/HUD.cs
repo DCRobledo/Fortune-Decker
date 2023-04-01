@@ -85,8 +85,6 @@ public class HUD : MonoBehaviour
 
         float newHeight = experienceBarMaxHeight * PlayerController.instance.GetExperienceProgress();
 
-        Debug.Log(PlayerController.instance.GetExperienceProgress());
-
         rectTransform.sizeDelta = new Vector2(rectTransform.sizeDelta.x, newHeight);
     }
 

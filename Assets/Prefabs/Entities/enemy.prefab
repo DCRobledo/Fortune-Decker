@@ -20,6 +20,7 @@ GameObject:
   - component: {fileID: 2817464046486961792}
   - component: {fileID: 993131875097493802}
   - component: {fileID: 2929903504707481243}
+  - component: {fileID: -1560544466963912298}
   m_Layer: 7
   m_Name: enemy
   m_TagString: Enemy
@@ -307,3 +308,15 @@ MonoBehaviour:
   - Projectile
   - AOE
   adaptColliderToAnimations: 0
+--- !u!114 &-1560544466963912298
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2011371187279162771}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b3d58099e0914884a992f467b73183df, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

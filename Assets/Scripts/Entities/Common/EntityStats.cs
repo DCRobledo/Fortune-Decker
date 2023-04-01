@@ -29,7 +29,7 @@ public class EntityStats : MonoBehaviour
         setDelegate(originalValue * modifier);
 
         // Record the duration
-        statsDuration[stat] = duration;
+        statsDuration[stat] = duration + 1;
 
         // Create a delegate for reset
         statsDelegate[stat] = delegate { CheckStat(stat, setDelegate); };

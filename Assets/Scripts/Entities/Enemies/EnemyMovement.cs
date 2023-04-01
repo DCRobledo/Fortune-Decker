@@ -51,8 +51,15 @@ public class EnemyMovement : EntityMovement
         } 
     }
 
-    public void SetSpeed(int speed)
+    public override void SetSpeed(float speed)
     {
         aiPath.maxSpeed = speed;
+
+        base.SetSpeed(speed);
+    }
+
+    public override float GetSpeed()
+    {
+        return aiPath.maxSpeed;
     }
 }
