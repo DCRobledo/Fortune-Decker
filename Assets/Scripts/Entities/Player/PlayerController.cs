@@ -140,7 +140,7 @@ public class PlayerController : MonoBehaviour
 
     public float GetExperienceProgress()
     {
-        return Mathf.InverseLerp(experience, 0, experiencePerLevel);
+        return Mathf.InverseLerp(0, experiencePerLevel, experience);
     }
 
 
