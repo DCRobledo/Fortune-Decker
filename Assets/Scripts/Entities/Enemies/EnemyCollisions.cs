@@ -42,7 +42,7 @@ public class EnemyCollisions : EntityCollisions
             {
                 PlayerController.instance.GainExperience(experiencePoints);
 
-                Destroy(this.gameObject);
+                ObjectPoolController.instance.GetPool(ObjectPoolType.ENEMY).EnqueueObject(this.gameObject);
             }
         }
     }

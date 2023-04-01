@@ -270,6 +270,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: enemyController
       objectReference: {fileID: 0}
+    - target: {fileID: 9099310258469508702, guid: a85990aa797448942ba000e1d77c8cac, type: 3}
+      propertyPath: spawnCallsPerSecond
+      value: 20
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a85990aa797448942ba000e1d77c8cac, type: 3}
 --- !u!4 &120306214 stripped
@@ -2740,6 +2744,10 @@ PrefabInstance:
       propertyPath: startCollider
       value: 
       objectReference: {fileID: 907912355}
+    - target: {fileID: 5622989132889542410, guid: cb6bab90f4a82604882efb55f163f037, type: 3}
+      propertyPath: playStartSequence
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5622989132889542644, guid: cb6bab90f4a82604882efb55f163f037, type: 3}
       propertyPath: m_Name
       value: gameController

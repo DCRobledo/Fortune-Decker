@@ -55,6 +55,12 @@ public class EnemyController : MonoBehaviour
 
             secondsSinceLastSpawnCall = 0f;
         }
+
+        // [drobledo]: PLACEHOLDER - Spawn enemy with input
+        if(Input.GetKeyDown(KeyCode.P))
+        {
+            SpawnEnemies(true);
+        }
         
     }
 
@@ -70,11 +76,11 @@ public class EnemyController : MonoBehaviour
     }
 
 
-    private void SpawnEnemies()
+    private void SpawnEnemies(bool forceSpawn = false)
     {
         foreach (EnemySO enemy in availableEnemies)
         {
-            if(TrySpawnEnemy(enemy))
+            if(TrySpawnEnemy(enemy) || forceSpawn)
             {
                 Vector2 spawnPosition = Vector2.zero;
 
