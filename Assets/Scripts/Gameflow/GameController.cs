@@ -63,6 +63,16 @@ public class GameController : MonoBehaviour
         }
     }
 
+    private void OnEnable() 
+    {
+        PlayerController.playerDeathEvent += GameOver;
+    }
+
+    private void OnDisable() 
+    {
+        PlayerController.playerDeathEvent -= GameOver;
+    }
+
     private void Update() 
     {
         // [drobledo]: PLACEHOLDER -> Force Game Over

@@ -39,8 +39,11 @@ public class PlayerController : MonoBehaviour
     private bool isOnRecovery = false;
 
     public static Action levelUpEvent;
+    public static Action playerDeathEvent;
 
     public static Action<int> lifesModifiedEvent;
+
+    public static Action<float> experienceModifiedEvent;
 
 
     private void Awake() 
@@ -135,7 +138,7 @@ public class PlayerController : MonoBehaviour
             LevelUp();
         }
 
-        HUD.instance.UpdateExperienceBar();
+        experienceModifiedEvent?.Invoke(GetExperienceProgress());
     }
 
     public float GetExperienceProgress()
@@ -197,7 +200,7 @@ public class PlayerController : MonoBehaviour
 
             if(lifes <= 0)
             {
-                GameController.instance.GameOver();
+                playerDeathEvent?.Invoke();
             }
 
             else

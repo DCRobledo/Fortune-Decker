@@ -273,8 +273,6 @@ public class LevelUpUI : MonoBehaviour
             {
                 confirmEvent?.Invoke(optionsSOs[selectedOption]);
             }
-
-            HUD.instance.UpdateLevelUpIndicator(-1);
         
             UIController.instance.PopPage();
 
@@ -292,8 +290,6 @@ public class LevelUpUI : MonoBehaviour
             {
                 confirmEvent?.Invoke(optionsSOs[selectedOption]);
             }
-
-            HUD.instance.UpdateLevelUpIndicator(-1);
 
             audioService.PlaySound("select_UI");
         

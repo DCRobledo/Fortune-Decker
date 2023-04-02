@@ -37,7 +37,7 @@ public class HUD : MonoBehaviour
         experienceBarMaxHeight = experienceBar.GetComponent<RectTransform>().sizeDelta.y;
 
         UpdateNumOfCards();
-        UpdateExperienceBar();
+        UpdateExperienceBar(0f);
         UpdateLifes(PlayerController.instance.GetLifes());
         UpdateLevelUpIndicator(0);
     }
@@ -46,18 +46,22 @@ public class HUD : MonoBehaviour
     {
         CardController.cardAddedEvent += delegate { UpdateNumOfCards(); };
 
-        PlayerController.lifesModifiedEvent += UpdateLifes;
+        LevelUpUI.confirmEvent += delegate { UpdateLevelUpIndicator(-1); };
 
+        PlayerController.lifesModifiedEvent += UpdateLifes;
         PlayerController.levelUpEvent += delegate { UpdateLevelUpIndicator(1); };
+        PlayerController.experienceModifiedEvent += UpdateExperienceBar;
     }
 
     private void OnDisable() 
     {
         CardController.cardAddedEvent -= delegate { UpdateNumOfCards(); };
 
-        PlayerController.lifesModifiedEvent -= UpdateLifes;
+        LevelUpUI.confirmEvent -= delegate { UpdateLevelUpIndicator(-1); };
 
+        PlayerController.lifesModifiedEvent -= UpdateLifes;
         PlayerController.levelUpEvent -= delegate { UpdateLevelUpIndicator(1); };
+        PlayerController.experienceModifiedEvent -= UpdateExperienceBar;
     }
 
 
@@ -79,11 +83,11 @@ public class HUD : MonoBehaviour
         numOfCards.text = $"{CardController.instance.GetNumOfCards()}";
     }
 
-    public void UpdateExperienceBar() 
+    public void UpdateExperienceBar(float experienceProgress) 
     {
         RectTransform rectTransform = experienceBar.transform as RectTransform;
 
-        float newHeight = experienceBarMaxHeight * PlayerController.instance.GetExperienceProgress();
+        float newHeight = experienceBarMaxHeight * experienceProgress;
 
         rectTransform.sizeDelta = new Vector2(rectTransform.sizeDelta.x, newHeight);
     }
