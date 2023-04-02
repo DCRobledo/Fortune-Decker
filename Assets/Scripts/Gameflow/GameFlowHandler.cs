@@ -91,7 +91,7 @@ public class GameFlowHandler : IGameFlowService
         EnemyController.instance.DestroyAllEnemies();
     }
 
-    public void OnEndSequence(bool isWin, int numOfCards)
+    public void OnEndSequence(bool isWin)
     {
         // Play game over music
         ServiceLocator.instance.GetService<IAudioService>().FadeOutSound("regular_music", 2f);
@@ -101,7 +101,7 @@ public class GameFlowHandler : IGameFlowService
         UIController.instance.PushPage(UIType.END_MENU);
 
         // Set End Menu elements
-        EndMenuUI.instance.OnGameOver(isWin, numOfCards);
+        EndMenuUI.instance.OnGameOver(isWin, CardController.instance.GetNumOfCards());
     }
 
 

@@ -5,7 +5,7 @@ public interface IGameFlowService
     public void OnStartGame(bool byPassStartSequence = false);
 
 
-    public void OnEndSequence(bool isWin, int numOfCards);
+    public void OnEndSequence(bool isWin);
 
     public void OnEndGame();
 

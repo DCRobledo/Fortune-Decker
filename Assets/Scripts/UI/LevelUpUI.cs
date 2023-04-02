@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 
 using TMPro;
@@ -51,6 +52,8 @@ public class LevelUpUI : MonoBehaviour
     private IInputService inputService;
     private IDeviceService deviceService;
     private IAudioService audioService;
+
+    public static Action<CardSO> confirmEvent;
 
 
     private void Awake() 
@@ -268,7 +271,7 @@ public class LevelUpUI : MonoBehaviour
         {
             for(int i = 0; i < packSize; i++)
             {
-                CardController.instance.AddCardToDeck(optionsSOs[selectedOption]);
+                confirmEvent?.Invoke(optionsSOs[selectedOption]);
             }
 
             HUD.instance.UpdateLevelUpIndicator(-1);
@@ -287,7 +290,7 @@ public class LevelUpUI : MonoBehaviour
         {
             for(int i = 0; i < packSize; i++)
             {
-                CardController.instance.AddCardToDeck(optionsSOs[selectedOption]);
+                confirmEvent?.Invoke(optionsSOs[selectedOption]);
             }
 
             HUD.instance.UpdateLevelUpIndicator(-1);

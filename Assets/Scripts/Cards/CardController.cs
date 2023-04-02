@@ -53,11 +53,15 @@ public class CardController : MonoBehaviour
     private void OnEnable() 
     {
         PlayerSkills.cardUsedEvent += UpdateActiveCardChargesText;
+
+        LevelUpUI.confirmEvent += AddCardToDeck;
     }
 
     private void OnDisable() 
     {
         PlayerSkills.cardUsedEvent -= UpdateActiveCardChargesText;
+
+        LevelUpUI.confirmEvent -= AddCardToDeck;
     }
 
 
@@ -117,7 +121,7 @@ public class CardController : MonoBehaviour
         }
     }
 
-    public void AddCardToDeck(CardSO cardSO)
+    private void AddCardToDeck(CardSO cardSO)
     {
         if (cardSO != null)
         {
@@ -146,6 +150,8 @@ public class CardController : MonoBehaviour
             case CardType.DASH:    newCard = new DashCard(cardSO);  break;
             case CardType.FINAL:   newCard = new FinalCard(cardSO);   break;
         }
+
+        newCard.discardEvent += delegate { DiscardActiveCard(); };
 
         return newCard;
     }
@@ -187,7 +193,7 @@ public class CardController : MonoBehaviour
     }
 
 
-    public void DiscardActiveCard(bool invokeEvent = true) 
+    private void DiscardActiveCard(bool invokeEvent = true) 
     {   
         StartCoroutine(DiscardActiveCardCoroutine(invokeEvent));
     }

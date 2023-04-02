@@ -12,6 +12,8 @@ public abstract class Card
     protected IAudioService audioService;
     protected IParticlesService particlesService;
 
+    public Action discardEvent;
+
 
     public virtual void Execute()
     {
@@ -36,7 +38,7 @@ public abstract class Card
 
     public virtual void Discard()
     {
-        CardController.instance.DiscardActiveCard();
+        discardEvent?.Invoke();
     }
 
     public virtual void Reset() 

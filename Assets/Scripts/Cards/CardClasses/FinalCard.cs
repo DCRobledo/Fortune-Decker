@@ -67,7 +67,7 @@ public class FinalCard : Card
         }
 
         // End game
-        ServiceLocator.instance.GetService<IGameFlowService>().OnEndSequence(true, CardController.instance.GetNumOfCards());
+        ServiceLocator.instance.GetService<IGameFlowService>().OnEndSequence(true);
     }
 
 

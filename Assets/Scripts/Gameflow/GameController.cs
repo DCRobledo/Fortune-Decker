@@ -123,7 +123,7 @@ public class GameController : MonoBehaviour
         yield return new WaitForSeconds(animationDuration);
 
         // End game
-        gameFlowService.OnEndSequence(false, CardController.instance.GetNumOfCards());
+        gameFlowService.OnEndSequence(false);
     }
 
     public void EndGame()
@@ -133,7 +133,7 @@ public class GameController : MonoBehaviour
 
     public void PlayEndSequence(bool isWin)
     {
-        gameFlowService.OnEndSequence(isWin, CardController.instance.GetNumOfCards());
+        gameFlowService.OnEndSequence(isWin);
     }
 
     
