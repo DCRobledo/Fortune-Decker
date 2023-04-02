@@ -98,4 +98,9 @@ public class EntityCollisions : MonoBehaviour
     {
         return 0;
     }
+
+    public virtual float GetSpeedModifier() 
+    {
+        return 1f;
+    }
 }

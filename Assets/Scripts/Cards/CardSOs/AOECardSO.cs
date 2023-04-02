@@ -19,6 +19,9 @@ public class AOECardSO : CardSO
 
     public bool isTrigger;
 
+    [Range(0f, 2f)]
+    public float speedModifier;
+
     [Space(10)]
 
     public RuntimeAnimatorController AOEAnimator;

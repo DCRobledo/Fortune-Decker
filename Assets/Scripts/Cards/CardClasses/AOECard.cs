@@ -85,7 +85,13 @@ public class AOECard : Card
         AOE.GetComponent<Animator>().runtimeAnimatorController = GetData().AOEAnimator;
 
         // Initialize its components
-        AOE.GetComponent<AOECollisions>().Init(GetData().isTrigger, delegate { AOE.GetComponent<Animator>().SetTrigger("activate"); }, GetData().damage);
+        AOE.GetComponent<AOECollisions>().Init
+        (
+            GetData().isTrigger,
+            delegate { AOE.GetComponent<Animator>().SetTrigger("activate"); },
+            GetData().damage,
+            GetData().speedModifier
+        );
 
         // Reset GameController events if needed
         if(!GetData().spawnOnPlayer)

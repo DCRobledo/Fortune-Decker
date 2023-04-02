@@ -5,6 +5,9 @@ using UnityEngine;
 public class EnemyCollisions : EntityCollisions
 {
     private float health;
+    private float speed;
+
+    private bool isOnRoot;
     
     private int experiencePoints;
 
@@ -45,8 +48,33 @@ public class EnemyCollisions : EntityCollisions
                     PlayerController.instance.GainExperience(experiencePoints);
 
                     ObjectPoolController.instance.GetPool(ObjectPoolType.ENEMY).EnqueueObject(this.gameObject);
+
+                    return;
+                }
+
+                if(entityCollisions.GetSpeedModifier() <= 0 && !isOnRoot)
+                {
+                    OnRootBeggin();
                 }
             }
         }
+    }
+
+    private void OnRootBeggin()
+    {
+        this.speed = this.GetComponent<EnemyMovement>().GetSpeed();
+
+        this.GetComponent<EnemyMovement>().SetSpeed(0f);
+
+        this.GetComponent<EnemyGraphics>().SetAnimatorTrigger("root");
+
+        isOnRoot = true;
+    }
+
+    public void OnRootEnd()
+    {
+        this.GetComponent<EnemyMovement>().SetSpeed(speed);
+
+        isOnRoot = false;
     }
 }
