@@ -93,4 +93,9 @@ public class EntityCollisions : MonoBehaviour
     {
         this.polygonCollider2D.isTrigger = isTrigger;
     }
+
+    public virtual int GetDamage() 
+    {
+        return 0;
+    }
 }

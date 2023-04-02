@@ -30,19 +30,22 @@ public class EnemyCollisions : EntityCollisions
 
     private void OnEnemyHit(GameObject hitter)
     {
-        ProjectileCollisions projectileCollisions;
+        EntityCollisions entityCollisions;
 
-        if(hitter.TryGetComponent<ProjectileCollisions>(out projectileCollisions) && projectileCollisions.IsPlayerProjectile())
+        if(hitter.TryGetComponent<EntityCollisions>(out entityCollisions))
         {
-            health -= projectileCollisions.GetDamage();
-
-            audioService.PlaySound("enemy_hit");
-
-            if(health <= 0)
+            if(hitter.tag.Equals("AOE") || (hitter.GetComponent<ProjectileCollisions>().IsPlayerProjectile()))
             {
-                PlayerController.instance.GainExperience(experiencePoints);
+                health -= entityCollisions.GetDamage();
 
-                ObjectPoolController.instance.GetPool(ObjectPoolType.ENEMY).EnqueueObject(this.gameObject);
+                audioService.PlaySound("enemy_hit");
+
+                if(health <= 0)
+                {
+                    PlayerController.instance.GainExperience(experiencePoints);
+
+                    ObjectPoolController.instance.GetPool(ObjectPoolType.ENEMY).EnqueueObject(this.gameObject);
+                }
             }
         }
     }

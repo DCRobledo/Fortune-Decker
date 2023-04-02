@@ -32,7 +32,7 @@ public class ProjectileCollisions : EntityCollisions
         pierceCharges--; 
     }
 
-    public int GetDamage()
+    public override int GetDamage()
     {
         return this.damage;
     }
