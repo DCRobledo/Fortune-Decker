@@ -21,9 +21,12 @@ MonoBehaviour:
   cooldown: 0.5
   destroyOnDiscard: 0
   cardSprite: {fileID: 21300000, guid: 41d75dc90da265c4ea18a78d434ae70a, type: 3}
+  soundName: 
+  cardParticles: {fileID: 0}
   spawnOnPlayer: 0
   attachToPlayer: 0
-  shouldCollide: 0
-  activateOnCollision: 0
+  rotateToTarget: 0
+  isTrigger: 1
+  speedModifier: 0
   AOEAnimator: {fileID: 9100000, guid: 12b85af8cafa13c4d9ced3f243a49414, type: 2}
   AOEPrefab: {fileID: 5808786038972341042, guid: 1ac5d0d0fd991194f980736f426c518e, type: 3}

@@ -16,7 +16,7 @@ MonoBehaviour:
   cardType: 1
   rarity: 1
   level: 2
-  damage: 10
+  damage: 30
   maxUsages: 1
   cooldown: 0.75
   destroyOnDiscard: 0
@@ -27,5 +27,6 @@ MonoBehaviour:
   attachToPlayer: 0
   rotateToTarget: 0
   isTrigger: 0
+  speedModifier: 1
   AOEAnimator: {fileID: 9100000, guid: a5afc49dc62a3bf499a276b00db3a688, type: 2}
   AOEPrefab: {fileID: 5808786038972341042, guid: 1ac5d0d0fd991194f980736f426c518e, type: 3}
