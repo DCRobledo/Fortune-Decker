@@ -2,7 +2,7 @@ using UnityEngine;
 
 public interface IBulletTimeService
 {
-    public void EnterBulletTime(bool showUI = false);
+    public void EnterBulletTime();
 
     public void ExitBulletTime();
 

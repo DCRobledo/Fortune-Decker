@@ -22,9 +22,11 @@ public class EndMenuUI : MonoBehaviour
     }
 
 
-    public void OnGameOver(bool isWin, int numOfCards)
+    public void OnGameOver(bool isWin)
     {
         gameOverText.text = isWin ? "YOU WON!" : "GAME OVER";
+
+        int numOfCards = CardController.instance.GetNumOfCards();
 
         numOfCardsText.text = $"{numOfCards}/100";
     }

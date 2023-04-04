@@ -24,18 +24,12 @@ public class BulletTimeSwitcher : IBulletTimeService
     }
 
 
-    public void EnterBulletTime(bool showUI = false)
+    public void EnterBulletTime()
     {
         // Spawn tooltip
         bulletTimeGO = new GameObject();
         bulletTimeRunner = bulletTimeGO.AddComponent<BulletTimeRunner>();
         bulletTimeRunner.CreateBulletTimeTooltip();
-
-        // Show UI if needed
-        if(showUI)
-        {
-            UIController.instance.PushPage(UIType.BULLET_TIME);
-        }
 
         // Slow Down Game
         Time.timeScale = 0.25f;
@@ -55,12 +49,6 @@ public class BulletTimeSwitcher : IBulletTimeService
         {
             //Destroy bullet time tooltip
             bulletTimeRunner.DestroyBulletTimeTooltip();
-            
-            // Hide UI if needed
-            if(UIController.instance.IsPageOnTopOfStack(UIType.BULLET_TIME))
-            {
-                UIController.instance.PopPage();
-            }
 
             // Return to normal game pace
             Time.timeScale = 1f;

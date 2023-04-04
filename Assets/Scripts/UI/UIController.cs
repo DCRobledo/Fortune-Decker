@@ -42,6 +42,18 @@ public class UIController : MonoBehaviour
         }
     }
 
+    private void OnEnable() 
+    {
+        BulletTimeSwitcher.enterBulletTimeEvent += delegate { PushPage(UIType.BULLET_TIME); };
+        BulletTimeSwitcher.exitBulletTimeEvent  += delegate { PopPage(UIType.BULLET_TIME);  };
+    }
+
+    private void OnDisable() 
+    {
+        BulletTimeSwitcher.enterBulletTimeEvent -= delegate { PushPage(UIType.BULLET_TIME); };
+        BulletTimeSwitcher.exitBulletTimeEvent  -= delegate { PopPage(UIType.BULLET_TIME);  };
+    }
+
     private void OnCancel()
     {
         if (rootCanvas.enabled && rootCanvas.gameObject.activeInHierarchy)

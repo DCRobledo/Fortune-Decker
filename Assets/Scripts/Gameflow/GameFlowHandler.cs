@@ -101,7 +101,7 @@ public class GameFlowHandler : IGameFlowService
         UIController.instance.PushPage(UIType.END_MENU);
 
         // Set End Menu elements
-        EndMenuUI.instance.OnGameOver(isWin, CardController.instance.GetNumOfCards());
+        EndMenuUI.instance.OnGameOver(isWin);
     }
 
 

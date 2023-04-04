@@ -20,9 +20,9 @@ public class AOECard : Card
 
     public override void Execute()
     {
-        if(!GetData().spawnOnPlayer && deviceService.IsGamepad())
+        if(!GetData().spawnOnPlayer /*&& deviceService.IsGamepad()*/)
         {
-            bulletTimeService.EnterBulletTime(true);
+            bulletTimeService.EnterBulletTime();
 
             BulletTimeSwitcher.exitBulletTimeEvent += CreateAOE;
             BulletTimeSwitcher.exitBulletTimeEvent += base.Execute;
