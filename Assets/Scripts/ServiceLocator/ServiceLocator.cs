@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using UnityEngine;
 
 public class ServiceLocator
 {
@@ -29,7 +30,7 @@ public class ServiceLocator
 
         if (!services.TryGetValue(type, out var service))
         {
-            throw new Exception($"[ERROR]: Service {type} not found");
+            Debug.LogError($"[ERROR]: Service {type} not found");
         }
 
         return (T) service;

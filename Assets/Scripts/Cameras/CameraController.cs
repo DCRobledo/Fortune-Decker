@@ -24,8 +24,6 @@ public class CameraController : MonoBehaviour
 
     private void Start() 
     {
-        ServiceLocator.instance.SetService<ICameraService>(new CameraSwitcher());
-
         cameraService = ServiceLocator.instance.GetService<ICameraService>();
 
         foreach(CinemachineVirtualCamera virtualCamera in virtualCameras)

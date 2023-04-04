@@ -34,18 +34,6 @@ public class GameController : MonoBehaviour
     private void Awake() 
     {
         instance = this;
-
-        ServiceLocator.instance.SetService<ICoroutineService>(new CoroutineHandler());
-
-        ServiceLocator.instance.SetService<IPauseService>(new PauseHandler());
-
-        ServiceLocator.instance.SetService<IGameFlowService>(new GameFlowHandler());
-
-        ServiceLocator.instance.SetService<IBulletTimeService>(new BulletTimeSwitcher());
-
-        ServiceLocator.instance.SetService<IInstantiationService>(new InstantiationHandler());
-
-        ServiceLocator.instance.SetService<IParticlesService>(new ParticlesHandler());
     }
 
     private void Start() 

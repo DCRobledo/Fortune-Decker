@@ -12,7 +12,7 @@ public class ObjectPoolController : MonoBehaviour
     private Dictionary<ObjectPoolType, ObjectPool> objectPools;
 
 
-    private void Awake() 
+    private void Start() 
     {
         instance = this;
 

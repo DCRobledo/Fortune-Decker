@@ -29,12 +29,6 @@ public class AudioController : MonoBehaviour
         }
     }
 
-    private void Start() 
-    {
-        ServiceLocator.instance.SetService<IAudioService>(new AudioHandler());
-    }
-
-
     public Sound GetSound(string name)
     {
         Sound mySound = Array.Find(sounds, sound => sound.GetName().ToLower() == name.ToLower());

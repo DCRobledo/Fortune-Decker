@@ -50,13 +50,6 @@ public class PlayerController : MonoBehaviour
     {
         instance = this;
 
-        ServiceLocator.instance.SetService<IInputService>(new InputHandler());
-        ServiceLocator.instance.SetService<IDeviceService>(new DeviceHandler());
-
-        inputService = ServiceLocator.instance.GetService<IInputService>();
-        deviceService = ServiceLocator.instance.GetService<IDeviceService>();
-        gameFlowService = ServiceLocator.instance.GetService<IGameFlowService>();
-
         playerMovement =   GetPlayerComponent<PlayerMovement>();
         playerSkills =     GetPlayerComponent<PlayerSkills>();
         playerGraphics =   GetPlayerComponent<PlayerGraphics>();
@@ -66,6 +59,9 @@ public class PlayerController : MonoBehaviour
 
     private void Start() 
     {
+        inputService = ServiceLocator.instance.GetService<IInputService>();
+        deviceService = ServiceLocator.instance.GetService<IDeviceService>();
+        gameFlowService = ServiceLocator.instance.GetService<IGameFlowService>();
         audioService = ServiceLocator.instance.GetService<IAudioService>();
 
         moveButton = inputService.GetMoveButton();
