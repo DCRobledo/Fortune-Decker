@@ -1,5 +1,4 @@
-using System.Collections;
-using System.Collections.Generic;
+using System;
 using UnityEngine;
 
 public class EnemyCollisions : EntityCollisions
@@ -12,6 +11,8 @@ public class EnemyCollisions : EntityCollisions
     private int experiencePoints;
 
     private IAudioService audioService;
+
+    public static Action<int> enemyDeathEvent;
 
     public void InitializeEnemyCollisions(EnemySO enemyData)
     {
@@ -45,7 +46,7 @@ public class EnemyCollisions : EntityCollisions
 
                 if(health <= 0)
                 {
-                    PlayerController.instance.GainExperience(experiencePoints);
+                    enemyDeathEvent?.Invoke(experiencePoints);
 
                     ObjectPoolController.instance.GetPool(ObjectPoolType.ENEMY).EnqueueObject(this.gameObject);
 
