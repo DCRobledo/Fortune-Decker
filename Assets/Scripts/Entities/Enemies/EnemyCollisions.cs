@@ -48,6 +48,11 @@ public class EnemyCollisions : EntityCollisions
                 {
                     enemyDeathEvent?.Invoke(experiencePoints);
 
+                    if(isOnRoot)
+                    {
+                        OnRootEnd();
+                    }
+
                     ObjectPoolController.instance.GetPool(ObjectPoolType.ENEMY).EnqueueObject(this.gameObject);
 
                     return;
@@ -75,6 +80,8 @@ public class EnemyCollisions : EntityCollisions
     public void OnRootEnd()
     {
         this.GetComponent<EnemyMovement>().SetSpeed(speed);
+
+        this.transform.GetChild(0).gameObject.SetActive(false);
 
         isOnRoot = false;
     }

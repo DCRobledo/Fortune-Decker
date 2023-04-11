@@ -20,19 +20,18 @@ public class AOECard : Card
 
     public override void Execute()
     {
-        if(!GetData().spawnOnPlayer /*&& deviceService.IsGamepad()*/)
+        if(!GetData().spawnOnPlayer && deviceService.IsGamepad())
         {
+            this.usagesCount--;
+
             bulletTimeService.EnterBulletTime();
 
-            BulletTimeSwitcher.exitBulletTimeEvent += CreateAOE;
-            BulletTimeSwitcher.exitBulletTimeEvent += base.Execute;
+            BulletTimeSwitcher.exitBulletTimeEvent += CreateAOE; 
         }
 
         else
         {
             CreateAOE();
-
-            base.Execute();
         }
     }
 
@@ -97,8 +96,9 @@ public class AOECard : Card
         if(!GetData().spawnOnPlayer)
         {
             BulletTimeSwitcher.exitBulletTimeEvent -= CreateAOE;
-            BulletTimeSwitcher.exitBulletTimeEvent -= base.Execute;
         }
+
+        base.Execute();
     }
 
 

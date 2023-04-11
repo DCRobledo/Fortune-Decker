@@ -7,28 +7,42 @@ public class PauseHandler : IPauseService
     private bool isGamePaused;
 
     private IAudioService audioService;
+    private IBulletTimeService bulletTimeService;
 
     public static Action pauseEvent;
     public static Action unPauseEvent;
 
+    public PauseHandler()
+    {
+         
+    }
+
 
     public void Pause(bool showUI = false)
     {
-        // Check for toggle
-        if(UIController.instance.IsPageOnTopOfStack(UIType.PAUSE))
+        if(bulletTimeService == null)
         {
-            UnPause();
+            bulletTimeService = ServiceLocator.instance.GetService<IBulletTimeService>();
         }
 
-        else 
+        if(!bulletTimeService.IsBulletTimeOn())
         {
-            // Pause game loop
-            PauseGameLoop();
-
-            // Show pause UI
-            if(showUI)
+            // Check for toggle
+            if(UIController.instance.IsPageOnTopOfStack(UIType.PAUSE))
             {
-                UIController.instance.PushPage(UIType.PAUSE);
+                UnPause();
+            }
+
+            else 
+            {
+                // Pause game loop
+                PauseGameLoop();
+
+                // Show pause UI
+                if(showUI)
+                {
+                    UIController.instance.PushPage(UIType.PAUSE);
+                }
             }
         }
     }

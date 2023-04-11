@@ -7,4 +7,6 @@ public interface IBulletTimeService
     public void ExitBulletTime();
 
     public Vector3 GetBulletTimeTooltipPosition();
+
+    public bool IsBulletTimeOn();
 }

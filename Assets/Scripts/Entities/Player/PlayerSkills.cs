@@ -40,7 +40,7 @@ public class PlayerSkills : EntitySkills
 
                 if(coolDown > 0)
                 {
-                    StartCoroutine(CoolDown(card.GetData().cooldown));
+                    StartCoroutine(CoolDown(coolDown));
                 }
             }
         }

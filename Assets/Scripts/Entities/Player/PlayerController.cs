@@ -127,8 +127,6 @@ public class PlayerController : MonoBehaviour
 
     public void GainExperience(int experience)
     {
-        Debug.Log(experience);
-
         this.experience += experience;
 
         if(this.experience >= experiencePerLevel)
