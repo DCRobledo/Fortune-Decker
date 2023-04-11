@@ -64,6 +64,11 @@ public abstract class Card
 
     protected virtual ParticleSystem SpawnParticles(Transform parent)
     {
+        if(GetData().cardParticles == null)
+        {
+            return null;
+        }
+
         if(particlesService == null)
         {
             this.particlesService = ServiceLocator.instance.GetService<IParticlesService>();

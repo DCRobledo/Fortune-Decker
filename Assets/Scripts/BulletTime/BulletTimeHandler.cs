@@ -45,7 +45,6 @@ public class BulletTimeSwitcher : IBulletTimeService
 
     public void ExitBulletTime()
     {
-        Debug.Log("Hello");
         if(isBulletTimeOn)
         {
             //Destroy bullet time tooltip

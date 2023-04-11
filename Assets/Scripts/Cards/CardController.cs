@@ -15,7 +15,7 @@ public class CardController : MonoBehaviour
     [SerializeField] [Range(1, 5)]
     private int handSize = 3;
 
-    [SerializeField] [Range(1, 20)]
+    [SerializeField] [Range(1, 35)]
     private int numOfStartingCards = 1;
 
     private List<Card> deck = new List<Card>();
