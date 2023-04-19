@@ -9,6 +9,8 @@ public class EntityMovement : MonoBehaviour
     [SerializeField] [Range(0, 100)]
     protected int speed = 50;
 
+    private int maxSpeed = 100;
+
     [SerializeField] [Range(0f, 0.5f)]
     protected float smoothingFactor = .3f;
 
@@ -46,7 +48,10 @@ public class EntityMovement : MonoBehaviour
 
     public virtual void SetSpeed(float speed)
     {
-        this.speed = (int) speed;
+        if(speed <= maxSpeed)
+        {
+            this.speed = (int) speed;
+        }
     }
 
     public virtual float GetSpeed()
