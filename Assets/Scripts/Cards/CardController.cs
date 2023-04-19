@@ -31,6 +31,8 @@ public class CardController : MonoBehaviour
 
     private IAudioService audioService;
 
+    private bool isOnDiscardAnimation = false;
+
 
     private void Awake() 
     {
@@ -200,11 +202,15 @@ public class CardController : MonoBehaviour
 
     private IEnumerator DiscardActiveCardCoroutine(bool invokeEvent = true)
     {
+        isOnDiscardAnimation = true;
+
         float animationDuration = GetActiveCardGO().GetComponent<Animator>().GetCurrentAnimatorClipInfo(0)[0].clip.length;
 
         audioService.PlaySound("hand_next_card");
 
         yield return new WaitForSeconds(animationDuration - 0.2f);
+
+        isOnDiscardAnimation = false;
 
         if(invokeEvent)
         {
@@ -330,5 +336,10 @@ public class CardController : MonoBehaviour
     public GameObject GetCardPrefab()
     {
         return this.cardPrefab;
+    }
+
+    public bool IsOnDiscardAnimation()
+    {
+        return this.isOnDiscardAnimation;
     }
 }

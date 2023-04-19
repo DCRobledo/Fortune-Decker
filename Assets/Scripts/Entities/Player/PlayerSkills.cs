@@ -5,7 +5,7 @@ using UnityEngine;
 
 public class PlayerSkills : EntitySkills
 {
-    private bool isOnCoolDown;
+    public bool isOnCoolDown;
 
     private float coolDownReduction;
 
@@ -13,7 +13,7 @@ public class PlayerSkills : EntitySkills
 
     public void UseCard()
     {
-        if(!isOnCoolDown)
+        if(!isOnCoolDown && !CardController.instance.IsOnDiscardAnimation())
         {
             Card card = CardController.instance.GetActiveCard();
             CardGO cardGO = CardController.instance.GetActiveCardGO();
