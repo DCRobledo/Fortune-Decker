@@ -135,7 +135,7 @@ public class CardController : MonoBehaviour
             cardAddedEvent?.Invoke(newCard);
 
             // Discard active card
-            DiscardActiveCard(false);
+            DiscardActiveCard(false, true);
         }
     }
 
@@ -195,9 +195,42 @@ public class CardController : MonoBehaviour
     }
 
 
-    private void DiscardActiveCard(bool invokeEvent = true) 
+
+    private void DiscardActiveCard(bool invokeEvent = true, bool instantChange = false) 
     {   
-        StartCoroutine(DiscardActiveCardCoroutine(invokeEvent));
+        if(!instantChange)
+        {
+            StartCoroutine(DiscardActiveCardCoroutine(invokeEvent));
+        }
+        
+        else
+        {
+            // Add card to discards if it is not one-shoot
+            if(!deck[0].IsExhausted() || !deck[0].GetData().destroyOnDiscard)
+            {
+                discards.Add(deck[0]);
+            }
+
+            // Reset card usages
+            deck[0].Reset();
+
+            // Remove card from deck
+            deck.RemoveAt(0);
+
+            // Remove card from hand
+            Destroy(hand.transform.GetChild(0).gameObject);
+
+            // Shuffle deck if needed
+            if(IsDeckEmpty())
+            {
+                ShuffleDeck();
+            }
+
+            // Refill hand
+            ReFillHand();
+            
+            activeCardSwitchedEvent?.Invoke(GetActiveCard());
+        }
     }
 
     private IEnumerator DiscardActiveCardCoroutine(bool invokeEvent = true)
@@ -217,6 +250,11 @@ public class CardController : MonoBehaviour
             cardDiscartedEvent?.Invoke(deck[0]);
         }
         
+        AfterDiscardActiveCard();
+    }
+
+    private void AfterDiscardActiveCard()
+    {
         // Add card to discards if it is not one-shoot
         if(!deck[0].IsExhausted() || !deck[0].GetData().destroyOnDiscard)
         {
