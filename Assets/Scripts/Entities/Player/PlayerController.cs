@@ -69,8 +69,6 @@ public class PlayerController : MonoBehaviour
 
     private void OnEnable() 
     {
-        PlayerMovement.dashEvent += delegate { playerGraphics.SetAnimatorTrigger("dash"); };
-
         playerCollisions.SubscribeDelegate( delegate { ModifyLifes(-1); } );
 
         EnemyCollisions.enemyDeathEvent += GainExperience;
@@ -78,11 +76,11 @@ public class PlayerController : MonoBehaviour
 
     private void OnDisable() 
     {
-        PlayerMovement.dashEvent -= delegate { playerGraphics.SetAnimatorTrigger("dash"); };
-
         playerCollisions.UnSubscribeDelegate( delegate { ModifyLifes(-1); } );
 
         EnemyCollisions.enemyDeathEvent -= GainExperience;
+
+        inputService.OnDisableInput();
     }
 
     public void OnDeviceChange(PlayerInput playerInput)

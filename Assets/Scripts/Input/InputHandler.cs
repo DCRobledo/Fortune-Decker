@@ -68,6 +68,21 @@ public class InputHandler : IInputService
 
     public void OnDisableInput() 
     {
+        inputActions.Player.Dash.performed -= context => dashButton.Execute();
+
+        inputActions.Player.UseCard.performed -= context => useCardButton.Execute();
+        inputActions.Player.UseCard.canceled -= context =>  ServiceLocator.instance.GetService<IBulletTimeService>().ExitBulletTime();
+
+        inputActions.Player.NextCard.performed -= context => changeCardButton.ExecuteWithParameters(1);
+        inputActions.Player.PrevCard.performed -= context => changeCardButton.ExecuteWithParameters(-1);
+        inputActions.Player.Scroll.performed -= context => changeCardButton.ExecuteWithParameters(inputActions.Player.Scroll.ReadValue<Vector2>()[1]);
+
+        inputActions.Player.Pause.performed -= context => pauseButton.Execute();
+        inputActions.Player.ChooseNewCard.performed -= context => chooseNewCardButton.Execute();
+
+        inputActions.UI.NavigateMenu.performed -= context => navigateMenuButton.ExecuteWithParameters(inputActions.UI.NavigateMenu.ReadValue<Vector2>());
+        inputActions.UI.ConfirmOption.performed -= context => confirmOptionButton.Execute();
+
         DisableInput();
 
         PauseHandler.pauseEvent -= DisableInput;

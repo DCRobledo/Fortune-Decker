@@ -14,6 +14,16 @@ public class PlayerGraphics : EntityGraphics
         inputService = ServiceLocator.instance.GetService<IInputService>();
     }
 
+    private void OnEnable() 
+    {
+        PlayerMovement.dashEvent += OnPlayerDash;
+    }
+
+    private void OnDisable() 
+    {
+        PlayerMovement.dashEvent -= OnPlayerDash;
+    }
+
     private void Update() 
     {
         SetMovingAnimation(inputService.GetMovingDirection());
@@ -51,5 +61,10 @@ public class PlayerGraphics : EntityGraphics
         yield return new WaitForSeconds(duration);
 
         isOnRecovery = false;
+    }
+
+    private void OnPlayerDash()
+    {
+        SetAnimatorTrigger("dash");
     }
 }
