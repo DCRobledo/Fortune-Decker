@@ -2809,7 +2809,7 @@ PrefabInstance:
       objectReference: {fileID: 907912355}
     - target: {fileID: 5622989132889542410, guid: cb6bab90f4a82604882efb55f163f037, type: 3}
       propertyPath: playStartSequence
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5622989132889542644, guid: cb6bab90f4a82604882efb55f163f037, type: 3}
       propertyPath: m_Name
@@ -2965,146 +2965,6 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 519798668}
     m_Modifications:
-    - target: {fileID: 247086400, guid: 910c2c5c4e776de438c7e4608efa4a6d, type: 3}
-      propertyPath: availableCards.Array.data[0]
-      value: 
-      objectReference: {fileID: 11400000, guid: e1c590c76a088d2499287581a8a0976f, type: 2}
-    - target: {fileID: 247086400, guid: 910c2c5c4e776de438c7e4608efa4a6d, type: 3}
-      propertyPath: availableCards.Array.data[1]
-      value: 
-      objectReference: {fileID: 11400000, guid: 96bc11c1df145084ca15a2b84bbd05e2, type: 2}
-    - target: {fileID: 247086400, guid: 910c2c5c4e776de438c7e4608efa4a6d, type: 3}
-      propertyPath: availableCards.Array.data[2]
-      value: 
-      objectReference: {fileID: 11400000, guid: 8f2bd75e2a0b15b4d9bc5381d49b2e8a, type: 2}
-    - target: {fileID: 247086400, guid: 910c2c5c4e776de438c7e4608efa4a6d, type: 3}
-      propertyPath: availableCards.Array.data[3]
-      value: 
-      objectReference: {fileID: 11400000, guid: 562d24e7d92d38146b4a28cc3a948e36, type: 2}
-    - target: {fileID: 247086400, guid: 910c2c5c4e776de438c7e4608efa4a6d, type: 3}
-      propertyPath: availableCards.Array.data[4]
-      value: 
-      objectReference: {fileID: 11400000, guid: 9092355d57563774c827a11bde092697, type: 2}
-    - target: {fileID: 247086400, guid: 910c2c5c4e776de438c7e4608efa4a6d, type: 3}
-      propertyPath: availableCards.Array.data[5]
-      value: 
-      objectReference: {fileID: 11400000, guid: 74854738d8ac43e49b5a50f0f9ed5877, type: 2}
-    - target: {fileID: 247086400, guid: 910c2c5c4e776de438c7e4608efa4a6d, type: 3}
-      propertyPath: availableCards.Array.data[6]
-      value: 
-      objectReference: {fileID: 11400000, guid: fe70631da5e7c9442a5b6f30edb7e8f6, type: 2}
-    - target: {fileID: 247086400, guid: 910c2c5c4e776de438c7e4608efa4a6d, type: 3}
-      propertyPath: availableCards.Array.data[7]
-      value: 
-      objectReference: {fileID: 11400000, guid: 4090f7efb3b029b4281e6b46dfc713e3, type: 2}
-    - target: {fileID: 247086400, guid: 910c2c5c4e776de438c7e4608efa4a6d, type: 3}
-      propertyPath: availableCards.Array.data[8]
-      value: 
-      objectReference: {fileID: 11400000, guid: 5d89ea3dae17adb469c408330629481b, type: 2}
-    - target: {fileID: 247086400, guid: 910c2c5c4e776de438c7e4608efa4a6d, type: 3}
-      propertyPath: availableCards.Array.data[9]
-      value: 
-      objectReference: {fileID: 11400000, guid: fcdd7026734f32f41a0d4261a942e5ab, type: 2}
-    - target: {fileID: 247086400, guid: 910c2c5c4e776de438c7e4608efa4a6d, type: 3}
-      propertyPath: availableCards.Array.data[10]
-      value: 
-      objectReference: {fileID: 11400000, guid: 07fd4bd3e24ebd741abc8721a73f9210, type: 2}
-    - target: {fileID: 247086400, guid: 910c2c5c4e776de438c7e4608efa4a6d, type: 3}
-      propertyPath: availableCards.Array.data[11]
-      value: 
-      objectReference: {fileID: 11400000, guid: 659bf4c0801fac44ba2d01037e98dd4e, type: 2}
-    - target: {fileID: 247086400, guid: 910c2c5c4e776de438c7e4608efa4a6d, type: 3}
-      propertyPath: availableCards.Array.data[12]
-      value: 
-      objectReference: {fileID: 11400000, guid: 186cfcb4c86835a4cbbf1f3475f71dab, type: 2}
-    - target: {fileID: 247086400, guid: 910c2c5c4e776de438c7e4608efa4a6d, type: 3}
-      propertyPath: availableCards.Array.data[13]
-      value: 
-      objectReference: {fileID: 11400000, guid: ee94a34cdd3a87d499ebea16f2b5b45a, type: 2}
-    - target: {fileID: 247086400, guid: 910c2c5c4e776de438c7e4608efa4a6d, type: 3}
-      propertyPath: availableCards.Array.data[14]
-      value: 
-      objectReference: {fileID: 11400000, guid: 488c496342de13341af99a03e55da79e, type: 2}
-    - target: {fileID: 247086400, guid: 910c2c5c4e776de438c7e4608efa4a6d, type: 3}
-      propertyPath: availableCards.Array.data[15]
-      value: 
-      objectReference: {fileID: 11400000, guid: 13ad6136e8a502f4592e85843a161bc0, type: 2}
-    - target: {fileID: 247086400, guid: 910c2c5c4e776de438c7e4608efa4a6d, type: 3}
-      propertyPath: availableCards.Array.data[16]
-      value: 
-      objectReference: {fileID: 11400000, guid: 9f71032055200fa4d98a9bdabf2780d2, type: 2}
-    - target: {fileID: 247086400, guid: 910c2c5c4e776de438c7e4608efa4a6d, type: 3}
-      propertyPath: availableCards.Array.data[17]
-      value: 
-      objectReference: {fileID: 11400000, guid: 50c339a4a6270c244be1421599b05f86, type: 2}
-    - target: {fileID: 247086400, guid: 910c2c5c4e776de438c7e4608efa4a6d, type: 3}
-      propertyPath: availableCards.Array.data[18]
-      value: 
-      objectReference: {fileID: 11400000, guid: 621eaf59f129d904eae96859628c127b, type: 2}
-    - target: {fileID: 247086400, guid: 910c2c5c4e776de438c7e4608efa4a6d, type: 3}
-      propertyPath: availableCards.Array.data[19]
-      value: 
-      objectReference: {fileID: 11400000, guid: db77996093e1ada47a063cc922d928b3, type: 2}
-    - target: {fileID: 247086400, guid: 910c2c5c4e776de438c7e4608efa4a6d, type: 3}
-      propertyPath: availableCards.Array.data[20]
-      value: 
-      objectReference: {fileID: 11400000, guid: fcb3519882fa68440949bfaa044234bf, type: 2}
-    - target: {fileID: 247086400, guid: 910c2c5c4e776de438c7e4608efa4a6d, type: 3}
-      propertyPath: availableCards.Array.data[21]
-      value: 
-      objectReference: {fileID: 11400000, guid: 5d899c6362d6e7444a0987541cfa08ea, type: 2}
-    - target: {fileID: 247086400, guid: 910c2c5c4e776de438c7e4608efa4a6d, type: 3}
-      propertyPath: availableCards.Array.data[22]
-      value: 
-      objectReference: {fileID: 11400000, guid: c7bfdf9c5b3beb94fb94662a80aa8853, type: 2}
-    - target: {fileID: 247086400, guid: 910c2c5c4e776de438c7e4608efa4a6d, type: 3}
-      propertyPath: availableCards.Array.data[23]
-      value: 
-      objectReference: {fileID: 11400000, guid: c59345e0c80e90d4f904ad125b3cd14d, type: 2}
-    - target: {fileID: 247086400, guid: 910c2c5c4e776de438c7e4608efa4a6d, type: 3}
-      propertyPath: availableCards.Array.data[24]
-      value: 
-      objectReference: {fileID: 11400000, guid: 5d5e1f6e3d0f81445bf57d39e6112399, type: 2}
-    - target: {fileID: 247086400, guid: 910c2c5c4e776de438c7e4608efa4a6d, type: 3}
-      propertyPath: availableCards.Array.data[25]
-      value: 
-      objectReference: {fileID: 11400000, guid: 1f5b6052e0f2d0b45a95759096fb5b99, type: 2}
-    - target: {fileID: 247086400, guid: 910c2c5c4e776de438c7e4608efa4a6d, type: 3}
-      propertyPath: availableCards.Array.data[26]
-      value: 
-      objectReference: {fileID: 11400000, guid: 20bccafdf381c484992df057d3a743d5, type: 2}
-    - target: {fileID: 247086400, guid: 910c2c5c4e776de438c7e4608efa4a6d, type: 3}
-      propertyPath: availableCards.Array.data[27]
-      value: 
-      objectReference: {fileID: 11400000, guid: f876ce9bf176451429e2ac8a2f11d138, type: 2}
-    - target: {fileID: 247086400, guid: 910c2c5c4e776de438c7e4608efa4a6d, type: 3}
-      propertyPath: availableCards.Array.data[28]
-      value: 
-      objectReference: {fileID: 11400000, guid: d36eed5d8ca0b15428308c41fc5c31ba, type: 2}
-    - target: {fileID: 247086400, guid: 910c2c5c4e776de438c7e4608efa4a6d, type: 3}
-      propertyPath: availableCards.Array.data[29]
-      value: 
-      objectReference: {fileID: 11400000, guid: 0f72fb003bd1c014596f519e46a6f8ca, type: 2}
-    - target: {fileID: 247086400, guid: 910c2c5c4e776de438c7e4608efa4a6d, type: 3}
-      propertyPath: availableCards.Array.data[30]
-      value: 
-      objectReference: {fileID: 11400000, guid: c32978fe91925c448b0dd50e82d65fc1, type: 2}
-    - target: {fileID: 247086400, guid: 910c2c5c4e776de438c7e4608efa4a6d, type: 3}
-      propertyPath: availableCards.Array.data[31]
-      value: 
-      objectReference: {fileID: 11400000, guid: 2245fd71fd9cfc54fa23b7ff474fa6f3, type: 2}
-    - target: {fileID: 247086400, guid: 910c2c5c4e776de438c7e4608efa4a6d, type: 3}
-      propertyPath: availableCards.Array.data[32]
-      value: 
-      objectReference: {fileID: 11400000, guid: 7f83bc99c4ab604469426a54e74cb947, type: 2}
-    - target: {fileID: 247086400, guid: 910c2c5c4e776de438c7e4608efa4a6d, type: 3}
-      propertyPath: availableCards.Array.data[33]
-      value: 
-      objectReference: {fileID: 11400000, guid: 6985c2e456311a84194eeb22ce1caccd, type: 2}
-    - target: {fileID: 247086400, guid: 910c2c5c4e776de438c7e4608efa4a6d, type: 3}
-      propertyPath: availableCards.Array.data[34]
-      value: 
-      objectReference: {fileID: 11400000, guid: d0bcce1065078034cb013f6282563cba, type: 2}
     - target: {fileID: 3939542898333666376, guid: 910c2c5c4e776de438c7e4608efa4a6d, type: 3}
       propertyPath: m_RootOrder
       value: 0
@@ -3166,10 +3026,6 @@ PrefabInstance:
       propertyPath: hand
       value: 
       objectReference: {fileID: 675148066}
-    - target: {fileID: 992211344273362699, guid: dcaeff6ff3a228348bd88371efa47d02, type: 3}
-      propertyPath: numOfStartingCards
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 6054102116700422065, guid: dcaeff6ff3a228348bd88371efa47d02, type: 3}
       propertyPath: m_Name
       value: cardController
@@ -3227,6 +3083,254 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 905090461}
     m_Modifications:
+    - target: {fileID: 8140981375468211876, guid: 12b4fc061696fde44acfb139eea11399, type: 3}
+      propertyPath: sounds.Array.size
+      value: 26
+      objectReference: {fileID: 0}
+    - target: {fileID: 8140981375468211876, guid: 12b4fc061696fde44acfb139eea11399, type: 3}
+      propertyPath: sounds.Array.data[1].clip
+      value: 
+      objectReference: {fileID: 8300000, guid: a71df025e0405b74e87ef7d249de314a, type: 3}
+    - target: {fileID: 8140981375468211876, guid: 12b4fc061696fde44acfb139eea11399, type: 3}
+      propertyPath: sounds.Array.data[1].loop
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8140981375468211876, guid: 12b4fc061696fde44acfb139eea11399, type: 3}
+      propertyPath: sounds.Array.data[1].name
+      value: win_music
+      objectReference: {fileID: 0}
+    - target: {fileID: 8140981375468211876, guid: 12b4fc061696fde44acfb139eea11399, type: 3}
+      propertyPath: sounds.Array.data[2].clip
+      value: 
+      objectReference: {fileID: 8300000, guid: 79df030848037dd4196bc1516a5b44aa, type: 3}
+    - target: {fileID: 8140981375468211876, guid: 12b4fc061696fde44acfb139eea11399, type: 3}
+      propertyPath: sounds.Array.data[2].loop
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8140981375468211876, guid: 12b4fc061696fde44acfb139eea11399, type: 3}
+      propertyPath: sounds.Array.data[2].name
+      value: game_over_music
+      objectReference: {fileID: 0}
+    - target: {fileID: 8140981375468211876, guid: 12b4fc061696fde44acfb139eea11399, type: 3}
+      propertyPath: sounds.Array.data[3].clip
+      value: 
+      objectReference: {fileID: 8300000, guid: 07059bce4f68afd48b255f76dccf1694, type: 3}
+    - target: {fileID: 8140981375468211876, guid: 12b4fc061696fde44acfb139eea11399, type: 3}
+      propertyPath: sounds.Array.data[3].name
+      value: regular_shot
+      objectReference: {fileID: 0}
+    - target: {fileID: 8140981375468211876, guid: 12b4fc061696fde44acfb139eea11399, type: 3}
+      propertyPath: sounds.Array.data[4].clip
+      value: 
+      objectReference: {fileID: 8300000, guid: c8b411c73ef84424ab1fb591639a5c58, type: 3}
+    - target: {fileID: 8140981375468211876, guid: 12b4fc061696fde44acfb139eea11399, type: 3}
+      propertyPath: sounds.Array.data[4].name
+      value: piercing_shot
+      objectReference: {fileID: 0}
+    - target: {fileID: 8140981375468211876, guid: 12b4fc061696fde44acfb139eea11399, type: 3}
+      propertyPath: sounds.Array.data[5].clip
+      value: 
+      objectReference: {fileID: 8300000, guid: ee082c9901c2881429d008a7c30f9e30, type: 3}
+    - target: {fileID: 8140981375468211876, guid: 12b4fc061696fde44acfb139eea11399, type: 3}
+      propertyPath: sounds.Array.data[5].name
+      value: multiple_shot
+      objectReference: {fileID: 0}
+    - target: {fileID: 8140981375468211876, guid: 12b4fc061696fde44acfb139eea11399, type: 3}
+      propertyPath: sounds.Array.data[6].clip
+      value: 
+      objectReference: {fileID: 8300000, guid: 8c437fb79dc38484988676839f1eff98, type: 3}
+    - target: {fileID: 8140981375468211876, guid: 12b4fc061696fde44acfb139eea11399, type: 3}
+      propertyPath: sounds.Array.data[6].name
+      value: shotgun_shot
+      objectReference: {fileID: 0}
+    - target: {fileID: 8140981375468211876, guid: 12b4fc061696fde44acfb139eea11399, type: 3}
+      propertyPath: sounds.Array.data[7].clip
+      value: 
+      objectReference: {fileID: 8300000, guid: 3f3db82bc3806f0489527e1fd4f0aaa3, type: 3}
+    - target: {fileID: 8140981375468211876, guid: 12b4fc061696fde44acfb139eea11399, type: 3}
+      propertyPath: sounds.Array.data[7].name
+      value: burst_shot
+      objectReference: {fileID: 0}
+    - target: {fileID: 8140981375468211876, guid: 12b4fc061696fde44acfb139eea11399, type: 3}
+      propertyPath: sounds.Array.data[8].clip
+      value: 
+      objectReference: {fileID: 8300000, guid: 571561692f7240a49bc0cd60e54cff1d, type: 3}
+    - target: {fileID: 8140981375468211876, guid: 12b4fc061696fde44acfb139eea11399, type: 3}
+      propertyPath: sounds.Array.data[8].name
+      value: effect_card
+      objectReference: {fileID: 0}
+    - target: {fileID: 8140981375468211876, guid: 12b4fc061696fde44acfb139eea11399, type: 3}
+      propertyPath: sounds.Array.data[9].clip
+      value: 
+      objectReference: {fileID: 8300000, guid: 967f8d41404c4104c89341ca202e8201, type: 3}
+    - target: {fileID: 8140981375468211876, guid: 12b4fc061696fde44acfb139eea11399, type: 3}
+      propertyPath: sounds.Array.data[9].name
+      value: fire_blast
+      objectReference: {fileID: 0}
+    - target: {fileID: 8140981375468211876, guid: 12b4fc061696fde44acfb139eea11399, type: 3}
+      propertyPath: sounds.Array.data[10].clip
+      value: 
+      objectReference: {fileID: 8300000, guid: aa0feb4e7735e70449cdf26a8f8fbdee, type: 3}
+    - target: {fileID: 8140981375468211876, guid: 12b4fc061696fde44acfb139eea11399, type: 3}
+      propertyPath: sounds.Array.data[10].name
+      value: heal
+      objectReference: {fileID: 0}
+    - target: {fileID: 8140981375468211876, guid: 12b4fc061696fde44acfb139eea11399, type: 3}
+      propertyPath: sounds.Array.data[11].clip
+      value: 
+      objectReference: {fileID: 8300000, guid: 1d48f8f2b27da3a4db5b552baf01359e, type: 3}
+    - target: {fileID: 8140981375468211876, guid: 12b4fc061696fde44acfb139eea11399, type: 3}
+      propertyPath: sounds.Array.data[11].name
+      value: regular_dash
+      objectReference: {fileID: 0}
+    - target: {fileID: 8140981375468211876, guid: 12b4fc061696fde44acfb139eea11399, type: 3}
+      propertyPath: sounds.Array.data[12].clip
+      value: 
+      objectReference: {fileID: 8300000, guid: c17a9df1e13046d429913e80c8e875d3, type: 3}
+    - target: {fileID: 8140981375468211876, guid: 12b4fc061696fde44acfb139eea11399, type: 3}
+      propertyPath: sounds.Array.data[12].name
+      value: killer_dash
+      objectReference: {fileID: 0}
+    - target: {fileID: 8140981375468211876, guid: 12b4fc061696fde44acfb139eea11399, type: 3}
+      propertyPath: sounds.Array.data[13].clip
+      value: 
+      objectReference: {fileID: 8300000, guid: 9be9a4a4a3e4561479f324327883c26b, type: 3}
+    - target: {fileID: 8140981375468211876, guid: 12b4fc061696fde44acfb139eea11399, type: 3}
+      propertyPath: sounds.Array.data[13].name
+      value: level_up
+      objectReference: {fileID: 0}
+    - target: {fileID: 8140981375468211876, guid: 12b4fc061696fde44acfb139eea11399, type: 3}
+      propertyPath: sounds.Array.data[14].clip
+      value: 
+      objectReference: {fileID: 8300000, guid: 771d82052231b6c4bbb8ec46241dfb42, type: 3}
+    - target: {fileID: 8140981375468211876, guid: 12b4fc061696fde44acfb139eea11399, type: 3}
+      propertyPath: sounds.Array.data[14].name
+      value: player_hit
+      objectReference: {fileID: 0}
+    - target: {fileID: 8140981375468211876, guid: 12b4fc061696fde44acfb139eea11399, type: 3}
+      propertyPath: sounds.Array.data[15].clip
+      value: 
+      objectReference: {fileID: 8300000, guid: d6631cee52310a9488966a578c5ff22f, type: 3}
+    - target: {fileID: 8140981375468211876, guid: 12b4fc061696fde44acfb139eea11399, type: 3}
+      propertyPath: sounds.Array.data[15].name
+      value: enemy_hit
+      objectReference: {fileID: 0}
+    - target: {fileID: 8140981375468211876, guid: 12b4fc061696fde44acfb139eea11399, type: 3}
+      propertyPath: sounds.Array.data[16].clip
+      value: 
+      objectReference: {fileID: 8300000, guid: 555fd1f9f4d2232478d3ae11ebc65913, type: 3}
+    - target: {fileID: 8140981375468211876, guid: 12b4fc061696fde44acfb139eea11399, type: 3}
+      propertyPath: sounds.Array.data[16].name
+      value: hover_UI
+      objectReference: {fileID: 0}
+    - target: {fileID: 8140981375468211876, guid: 12b4fc061696fde44acfb139eea11399, type: 3}
+      propertyPath: sounds.Array.data[17].clip
+      value: 
+      objectReference: {fileID: 8300000, guid: 823919c50041906469cfadc07dde848f, type: 3}
+    - target: {fileID: 8140981375468211876, guid: 12b4fc061696fde44acfb139eea11399, type: 3}
+      propertyPath: sounds.Array.data[17].name
+      value: select_UI
+      objectReference: {fileID: 0}
+    - target: {fileID: 8140981375468211876, guid: 12b4fc061696fde44acfb139eea11399, type: 3}
+      propertyPath: sounds.Array.data[18].clip
+      value: 
+      objectReference: {fileID: 8300000, guid: b85de351910b0884c9dfeffdc22981d3, type: 3}
+    - target: {fileID: 8140981375468211876, guid: 12b4fc061696fde44acfb139eea11399, type: 3}
+      propertyPath: sounds.Array.data[18].name
+      value: pause
+      objectReference: {fileID: 0}
+    - target: {fileID: 8140981375468211876, guid: 12b4fc061696fde44acfb139eea11399, type: 3}
+      propertyPath: sounds.Array.data[19].clip
+      value: 
+      objectReference: {fileID: 8300000, guid: 5a0ece0625489ce4298adb3d0056ba71, type: 3}
+    - target: {fileID: 8140981375468211876, guid: 12b4fc061696fde44acfb139eea11399, type: 3}
+      propertyPath: sounds.Array.data[19].name
+      value: unpause
+      objectReference: {fileID: 0}
+    - target: {fileID: 8140981375468211876, guid: 12b4fc061696fde44acfb139eea11399, type: 3}
+      propertyPath: sounds.Array.data[20].clip
+      value: 
+      objectReference: {fileID: 8300000, guid: 57d6b2a207f89054ea9757ab741e1fb8, type: 3}
+    - target: {fileID: 8140981375468211876, guid: 12b4fc061696fde44acfb139eea11399, type: 3}
+      propertyPath: sounds.Array.data[20].name
+      value: evil_laugh
+      objectReference: {fileID: 0}
+    - target: {fileID: 8140981375468211876, guid: 12b4fc061696fde44acfb139eea11399, type: 3}
+      propertyPath: sounds.Array.data[21].clip
+      value: 
+      objectReference: {fileID: 8300000, guid: 15f69cc90c49d1b4aa92a7da7c300193, type: 3}
+    - target: {fileID: 8140981375468211876, guid: 12b4fc061696fde44acfb139eea11399, type: 3}
+      propertyPath: sounds.Array.data[21].name
+      value: heart_beat
+      objectReference: {fileID: 0}
+    - target: {fileID: 8140981375468211876, guid: 12b4fc061696fde44acfb139eea11399, type: 3}
+      propertyPath: sounds.Array.data[22].clip
+      value: 
+      objectReference: {fileID: 8300000, guid: 1dbe56cfb8d42fd478c0a7417bf82239, type: 3}
+    - target: {fileID: 8140981375468211876, guid: 12b4fc061696fde44acfb139eea11399, type: 3}
+      propertyPath: sounds.Array.data[22].name
+      value: vanish
+      objectReference: {fileID: 0}
+    - target: {fileID: 8140981375468211876, guid: 12b4fc061696fde44acfb139eea11399, type: 3}
+      propertyPath: sounds.Array.data[23].clip
+      value: 
+      objectReference: {fileID: 8300000, guid: fd675173b56e248478bb14495a532503, type: 3}
+    - target: {fileID: 8140981375468211876, guid: 12b4fc061696fde44acfb139eea11399, type: 3}
+      propertyPath: sounds.Array.data[23].name
+      value: hand_switch
+      objectReference: {fileID: 0}
+    - target: {fileID: 8140981375468211876, guid: 12b4fc061696fde44acfb139eea11399, type: 3}
+      propertyPath: sounds.Array.data[24].clip
+      value: 
+      objectReference: {fileID: 8300000, guid: 48b23c08fd5f8814facea687cedd8472, type: 3}
+    - target: {fileID: 8140981375468211876, guid: 12b4fc061696fde44acfb139eea11399, type: 3}
+      propertyPath: sounds.Array.data[24].name
+      value: hand_next_card
+      objectReference: {fileID: 0}
+    - target: {fileID: 8140981375468211876, guid: 12b4fc061696fde44acfb139eea11399, type: 3}
+      propertyPath: sounds.Array.data[25].clip
+      value: 
+      objectReference: {fileID: 8300000, guid: 9f8a5cec066fe7b41bb65951b2b9a609, type: 3}
+    - target: {fileID: 8140981375468211876, guid: 12b4fc061696fde44acfb139eea11399, type: 3}
+      propertyPath: sounds.Array.data[25].name
+      value: hand_refill
+      objectReference: {fileID: 0}
+    - target: {fileID: 8140981375468211876, guid: 12b4fc061696fde44acfb139eea11399, type: 3}
+      propertyPath: sounds.Array.data[1].volume
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8140981375468211876, guid: 12b4fc061696fde44acfb139eea11399, type: 3}
+      propertyPath: sounds.Array.data[24].pitch
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8140981375468211876, guid: 12b4fc061696fde44acfb139eea11399, type: 3}
+      propertyPath: sounds.Array.data[25].pitch
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8140981375468211876, guid: 12b4fc061696fde44acfb139eea11399, type: 3}
+      propertyPath: sounds.Array.data[22].volume
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8140981375468211876, guid: 12b4fc061696fde44acfb139eea11399, type: 3}
+      propertyPath: sounds.Array.data[23].volume
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8140981375468211876, guid: 12b4fc061696fde44acfb139eea11399, type: 3}
+      propertyPath: sounds.Array.data[24].volume
+      value: 0.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 8140981375468211876, guid: 12b4fc061696fde44acfb139eea11399, type: 3}
+      propertyPath: sounds.Array.data[25].volume
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8140981375468211876, guid: 12b4fc061696fde44acfb139eea11399, type: 3}
+      propertyPath: sounds.Array.data[1].targetMixer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8140981375468211876, guid: 12b4fc061696fde44acfb139eea11399, type: 3}
+      propertyPath: sounds.Array.data[2].targetMixer
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8140981375468211877, guid: 12b4fc061696fde44acfb139eea11399, type: 3}
       propertyPath: m_RootOrder
       value: 4
